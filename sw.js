@@ -1,5 +1,5 @@
 const prefix='flickdrop:'+self.registration.scope+':';
-const cacheName=prefix+'5.5.0';
+const cacheName=prefix+'5.6.0';
 const root=new URL('./',self.location);
 const files=['index.html','icon.png','app.webmanifest'].map(p=>new URL(p,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -14,15 +14,20 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
- const u=new URL(req.url);u.search='';
+ const u=new URL(req.url);u.search='';u.hash='';
  const key=u.href===root.href?files[0]:u.href;
  if(!files.includes(key))return;
- // A new worker version installs a complete fresh copy. Open cached pages
- // immediately, including on Wi-Fi that has no route to the internet.
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName);
-  const cached=await cache.match(key);
-  if(cached)return cached;
+  // A navigation checks for fresh HTML while online, with a bounded offline fallback.
+  if(key===files[0]&&req.mode==='navigate'){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2500);
+   try{
+    const response=await fetch(key,{cache:'no-cache',signal:controller.signal});
+    if(response.ok){await cache.put(key,response.clone());return response}
+   }catch{}finally{clearTimeout(timer)}
+  }
+  const cached=await cache.match(key);if(cached)return cached;
   const response=await fetch(key,{cache:'no-cache'});
   if(response.ok)await cache.put(key,response.clone());
   return response;
