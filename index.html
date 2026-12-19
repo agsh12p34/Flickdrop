@@ -148,6 +148,22 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:11px}
 .physical button[aria-pressed="true"]{background:#ece5ff;color:#5836b5;border-color:#8e74df}
 .physical small{display:block;text-align:center;line-height:1.45;font-size:12px;color:var(--muted,#6c6581)}
 .physical[hidden]{display:none}
+
+.version{display:block;font-size:11px;opacity:.7;text-align:center;margin-top:5px}
+.instant{margin:0 0 12px;align-items:center;gap:12px;background:rgba(255,255,255,.76);padding:11px 14px;border-radius:16px;border:1px solid rgba(120,108,173,.15)}
+.instant span{display:flex;flex-direction:column;gap:2px}
+.instant strong{font-size:14px}
+.instant small{font-size:11px;font-weight:500;line-height:1.35;color:var(--muted,#6c6581)}
+.arrival{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:15px}
+.arrival[hidden]{display:none}
+.arrival .row{justify-content:space-between}
+#arrivalPreview{display:grid;place-items:center;min-height:76px;overflow:hidden;border-radius:18px;background:#eeeafd}
+#arrivalPreview img{max-width:100%;max-height:270px;object-fit:contain;display:block}
+#arrivalPreview>.icon{width:52px;height:52px;margin:20px;color:#8062e2}
+#arrivalName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.motionMeter{height:6px;background:#e8e2f7;border-radius:30px;overflow:hidden}
+.motionMeter[hidden]{display:none}
+#motionLevel{height:100%;width:0;background:linear-gradient(90deg,#9372f1,#24b9b2);border-radius:30px;transition:width .08s linear}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
@@ -229,6 +245,8 @@ FlickDrop</div><button id="help" class="round" aria-label="Help and privacy" dat
 </section>
 <section id="desk" hidden>
 <div class="row connected"><div class="row"><span class="dot"></span><div><strong id="peer">Connected</strong><small>Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
+<label id="instantRow" class="instant check"><input id="instantReceive" type="checkbox"><span><strong>Instant receive</strong><small>Accept files from this connected device for this session only.</small></span></label>
+<div id="arrival" class="panel arrival" hidden><div class="row"><span class="tag">Received</span><button id="arrivalDismiss" class="round" data-icon="x" aria-label="Dismiss preview"></button></div><div id="arrivalPreview"></div><strong id="arrivalName"></strong><button id="arrivalSave" class="primary" data-icon="folder">Save received file</button></div>
 <div id="activity" class="panel" hidden>
 <div class="tag" id="direction"></div><div id="parcel"><div id="package" data-icon="file"></div>
 <h2 id="fileTitle"></h2></div><p id="stats"></p>
@@ -247,9 +265,11 @@ FlickDrop</div><button id="help" class="round" aria-label="Help and privacy" dat
 <div id="preview"></div><strong id="filename"></strong><small id="filesize"></small><div class="grip"></div>
 </div>
 <div class="row"><button id="remove" class="link">Remove</button><button id="send" class="primary" data-icon="send">Send</button></div>
-<div id="physical" class="physical" hidden>
+<div id="physical" class="physical">
 <button id="physicalArm" class="soft" data-icon="motion" aria-pressed="false"><span id="physicalLabel">Physical flick</span></button>
-<small id="physicalStatus" role="status">Tilt your phone gently instead of swiping.</small>
+<small id="physicalStatus" role="status">Use a gentle wrist flick instead of swiping.</small>
+<div id="motionMeter" class="motionMeter" hidden><div id="motionLevel"></div></div>
+<small id="sensorStatus" hidden></small>
 </div>
 </div>
 <div class="row pick"><button id="choosePhotos" class="soft" data-icon="photo">Photos</button><button id="chooseFiles" class="soft" data-icon="folder">Files</button></div>
@@ -267,18 +287,18 @@ FlickDrop</div><button id="help" class="round" aria-label="Help and privacy" dat
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v5.2</small></footer>
 <dialog id="guide"><div class="row"><h2>Using FlickDrop</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
 <h3>Find devices</h3><p>Open Nearby mode on both devices on the same trusted Wi-Fi. Tap the other device, accept the request, and compare the verification code on both screens. Discovery uses your public IP and temporary device identifiers. It may also find devices sharing an internet address; only connect to a device you recognise. Discovery pauses after five minutes. QR mode needs no discovery service.</p>
 <h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 <h3>Send either way</h3><p>Choose one or more files. Flick the front card up or right, or tap Send. Accept on the other screen. Repeat for the next card. Leave both screens awake and open.</p>
-<h3>Physical flick</h3><p>Choose a file and tap <b>Physical flick</b>. Allow motion access if prompted. Hold the phone still, then gently tilt it forward and stop. Keep it securely in your hand. The gesture is armed for one file and only for a few seconds. The receiver must still accept. If motion access is unavailable, swipe the card or tap Send.</p>
+<h3>Physical flick</h3><p>Choose a file, tap <b>Physical flick</b> and grant motion access if asked. The live meter shows when a sensor is responding. Wait until ready, then make a small forward wrist motion, keeping your phone securely in your hand. Motion stays enabled for the connection while a file is selected; tap the button to turn it off. The receiver can explicitly enable <b>Instant receive</b> for this connected device. If sensors are unavailable, swipe the card or tap Send.</p>
 <h3>Keep your files</h3><p>Use Share to choose Save to Files or Save Image where supported. Download also saves a copy. Remove saved items from the inbox to free up space. Reloading clears unsaved items.</p>
 <h3>Having trouble?</h3><p>Use a home Wi-Fi network. Allow the camera and local network if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
 <h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
 <h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
 <small id="offline">Checking offline access…</small>
-<details><summary>FlickDrop 5.1 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 5.2 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13058,6 +13078,7 @@ function notice(s='',bad=false){
 }
 $('help').onclick=()=>{disarmMotion();$('guide').showModal()};
 $('close').onclick=()=>$('guide').close();
+$('guide').addEventListener('close',()=>startArmedMotion());
 function page(id){
  ['home','nearby','pair','desk'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
 }
@@ -13106,7 +13127,7 @@ function panel(step,title,hint,ids=[]){
  ['display','finder','wait','next','retry','restart','photoQR'].forEach(id=>visible(id,ids.includes(id)));
 }
 function reset(reason='',bad=false){
- const s=session;session=null;disarmMotion();stopNearby();stopCamera();hideGhost();
+ const s=session;session=null;motionSession=null;disarmMotion();$('instantReceive').checked=false;hideArrival();stopNearby();stopCamera();hideGhost();
  if(s){clearTimeout(s.timer);clearTimeout(s.lost);s.dc?.close();s.pc?.close()}
  $('qr').width=1;clearTimeout(job?.timer);job=null;drag=null;queue=[];dropPreview();
  page('home');notice(reason,bad);
@@ -13127,7 +13148,7 @@ function start(first){
 }
 function finishOpen(s){
  if(session!==s||s.open)return;
- s.open=true;clearTimeout(s.timer);stopCamera();$('qr').width=1;
+ s.open=true;$('instantReceive').checked=false;clearTimeout(s.timer);stopCamera();$('qr').width=1;
  label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');render();
 }
 function attach(s,dc){
@@ -13282,11 +13303,13 @@ function cancel(why){
 }
 $('cancel').onclick=()=>cancel('Transfer cancelled. If the transfer had already finished, the other device may have a copy.');
 $('refuse').onclick=()=>{if(job?.phase==='ask'&&sendMsg('decline',job.id))finish('File declined.')};
-$('accept').onclick=()=>{
+function acceptFile(instant=false){
  const j=job;if(j?.phase!=='ask')return;
+ j.instant=instant;
  j.phase='receive';j.parts=[];j.bytes=0;
  activity('Receiving',pretty(j.size));arm(j);sendMsg('ok',j.id);
-};
+}
+$('accept').onclick=()=>acceptFile(false);
 const clean=name=>name.replace(/[\x00-\x1f\x7f/\\:\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^\.+/,'_').slice(0,240)||'file';
 function launch(direction){
  if(job||!queue.length||!session?.open)return;
@@ -13342,10 +13365,10 @@ async function verify(j,hash){
   }
   if(await signature(hashes)!==hash||blob.size!==j.size)throw Error();
   if(job!==j)return;
-  saveItem(j.name,blob);
+  saveItem(j.name,blob,j.instant);
   if(sendMsg('ack',j.id,{hash,size:blob.size})){
    finish('Received '+j.name+'. Save your copy below.');
-   $('inbox').scrollIntoView({block:'start'});
+   $(j.instant?'arrival':'inbox').scrollIntoView({block:'start'});
   }
  }catch{if(job===j)cancel('The file could not be verified. Please send it again.')}
 }
@@ -13377,10 +13400,12 @@ function receive(data){
   if(j)return sendMsg('busy',m.id);
   if(typeof m.name!=='string'||!m.name||m.name.length>240||!Number.isSafeInteger(m.size)||m.size<0||m.size>MAX)throw Error();
   if(items>=40||held+m.size>MAX){notice('Inbox full. Save and remove received files, then try again.',true);sendMsg('full',m.id);return}
-  drag=null;notice();job={phase:'ask',name:clean(m.name),size:m.size,id:m.id};
+  hideArrival();drag=null;notice();job={phase:'ask',name:clean(m.name),size:m.size,id:m.id};
   activity('Incoming file',pretty(m.size)+' · Accept only files you expect.',true);
   $('package').replaceChildren(icon(mime(job.name).startsWith('image/')?'photo':'file'));
-  bounce($('parcel'));arm(job,120000);return;
+  bounce($('parcel'));arm(job,120000);
+  if($('instantReceive').checked&&session?.open&&!document.hidden)acceptFile(true);
+  return;
  }
  if(!j||m.id!==j.id)return;
  if(m.type==='cancel')return finish('The other device stopped the transfer.',true);
@@ -13412,7 +13437,18 @@ function mime(name){
 function updateInbox(){
  visible('inbox',items>0);label('count',items+' · '+pretty(held));
 }
-function saveItem(name,blob){
+let arrivalRow=null;
+function hideArrival(){
+ arrivalRow=null;visible('arrival',false);$('arrivalPreview').replaceChildren();$('arrivalSave').onclick=null;
+}
+$('arrivalDismiss').onclick=hideArrival;
+function showArrival(name,url,row,canPreview,download){
+ arrivalRow=row;label('arrivalName',name);
+ $('arrivalPreview').replaceChildren(canPreview?picture(url):icon('file'));
+ $('arrivalSave').onclick=()=>download.click();
+ visible('arrival',true);bounce($('arrival'));
+}
+function saveItem(name,blob,instant=false){
  const url=URL.createObjectURL(blob),row=element('div','','received');
  const info=element('div'),nav=element('nav'),remove=element('button','','round');
  remove.setAttribute('aria-label','Remove '+name+' from inbox');remove.append(icon('x'));
@@ -13430,9 +13466,10 @@ function saveItem(name,blob){
  row.append(canPreview?picture(url):icon('file'),info,remove,nav);
  remove.onclick=()=>{
   if(!confirm('Remove this copy from FlickDrop? Save it first if you want to keep it.'))return;
-  URL.revokeObjectURL(url);row.remove();held-=blob.size;items--;updateInbox();notice();
+  if(arrivalRow===row)hideArrival();URL.revokeObjectURL(url);row.remove();held-=blob.size;items--;updateInbox();notice();
  };
  $('received').prepend(row);items++;held+=blob.size;updateInbox();bounce(row);
+ if(instant)showArrival(name,url,row,canPreview,a);
 }
 function dropPreview(){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;$('preview').replaceChildren()}
 function render(){
@@ -13445,6 +13482,7 @@ function render(){
  if(/^image\/(png|jpeg|heic|webp|gif|avif)$/i.test(f.type)){
   previewURL=URL.createObjectURL(f);$('preview').append(picture(previewURL));
  }else $('preview').append(icon('file'));
+ startArmedMotion();
 }
 function add(files){
  if(job||!session?.open)return;
@@ -13456,6 +13494,7 @@ function add(files){
 for(const [btn,id] of [['choosePhotos','pictures'],['chooseFiles','files']]){
  $(btn).onclick=()=>{if(!job){disarmMotion();$(id).click()}};
  $(id).onchange=e=>{add(e.target.files);e.target.value=''};
+ $(id).addEventListener('cancel',()=>startArmedMotion());
 }
 $('sample').onclick=()=>{
  disarmMotion();const c=document.createElement('canvas');c.width=800;c.height=550;
@@ -13499,7 +13538,7 @@ card.onpointermove=e=>{
 };
 function returnCard(){
  if(drag&&drag.last!==-100)sendMsg('motion',drag.key,{pull:0});
- drag=null;card.className='';card.style.transform='';$('aim').replaceChildren(icon('up'),'Flick up or right to send');
+ drag=null;card.className='';card.style.transform='';$('aim').replaceChildren(icon('up'),'Flick up or right to send');startArmedMotion();
 }
 card.onpointerup=e=>{
  if(drag?.id!==e.pointerId)return;
@@ -13508,79 +13547,129 @@ card.onpointerup=e=>{
 };
 card.onpointercancel=card.onlostpointercapture=e=>{if(drag?.id===e.pointerId)returnCard()};
 
-// One-shot physical gesture. Only listen after the user explicitly arms a selected file.
-// Rotation is processed locally and never sent to discovery or stored.
-let wrist=null;
-const wristSupported=window.isSecureContext&&typeof window.DeviceMotionEvent!=='undefined';
-visible('physical',wristSupported);
-const wristDefault='Tilt your phone gently instead of swiping.';
-function disarmMotion(message=wristDefault){
+
+// Motion stays enabled only for this verified connection, with a selected file.
+// All sensor measurements are local. Only the existing transfer animation cue is shared.
+let wrist=null,motionSession=null;
+const motionAPI=window.DeviceMotionEvent,orientationAPI=window.DeviceOrientationEvent;
+const wristSupported=window.isSecureContext&&!!(motionAPI||orientationAPI);
+const wristDefault='Use a gentle wrist flick instead of swiping.';
+const isNumber=x=>typeof x==='number'&&Number.isFinite(x);
+const vector=v=>[v?.x,v?.y,v?.z];
+const norm=v=>Math.hypot(...v.map(x=>isNumber(x)?x:0));
+const hasVector=v=>v.some(isNumber);
+function modeOn(){return !!session&&motionSession===session}
+function updateMotionUI(message){
+ $('physicalArm').disabled=!wristSupported;
+ $('physicalArm').setAttribute('aria-pressed',String(!!wrist||modeOn()));
+ label('physicalLabel',wrist?.phase==='permission'?'Cancel motion setup':modeOn()?'Physical flick on · turn off':'Physical flick');
+ label('physicalStatus',!wristSupported?'Motion sensors unavailable in this browser. Swipe or tap Send.':message);
+}
+function disarmMotion(message=modeOn()?'Physical flick enabled for this connection.':wristDefault){
  const w=wrist;wrist=null;
- if(w){clearTimeout(w.timer);clearTimeout(w.sensorTimer);window.removeEventListener('devicemotion',physicalMotion)}
- $('physicalArm').disabled=false;$('physicalArm').setAttribute('aria-pressed','false');
- label('physicalLabel','Physical flick');label('physicalStatus',message);
+ if(w){clearTimeout(w.sensorTimer);window.removeEventListener('devicemotion',onDeviceMotion);window.removeEventListener('deviceorientation',onDeviceOrientation)}
+ visible('motionMeter',false);visible('sensorStatus',false);$('motionLevel').style.width='0%';
+ updateMotionUI(message);
 }
 function wristValid(w){
- return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open;
+ return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('desk').hidden;
+}
+function startArmedMotion(){
+ if(wrist||!modeOn()||!session?.open||job||drag||!queue.length||document.hidden||$('guide').open||$('desk').hidden)return;
+ const w=wrist={session,file:queue[0],phase:'listening',channels:new Map(),sources:new Set(),since:performance.now(),lastMeter:0,key:token()};
+ updateMotionUI('Hold your phone still briefly.');
+ visible('motionMeter',true);visible('sensorStatus',true);label('sensorStatus','Waiting for sensor readings…');
+ window.addEventListener('devicemotion',onDeviceMotion,{passive:true});
+ window.addEventListener('deviceorientation',onDeviceOrientation,{passive:true});
+ w.sensorTimer=setTimeout(()=>{
+  if(wrist===w&&!w.sources.size){
+   motionSession=null;
+   disarmMotion('No motion data received. Try Safari directly or use the screen flick.');
+  }
+ },4200);
 }
 $('physicalArm').onclick=async()=>{
- if(wrist){disarmMotion('Physical flick cancelled.');return}
+ if(wrist||modeOn()){motionSession=null;disarmMotion('Physical flick turned off.');return}
  if(!wristSupported||!session?.open||job||drag||!queue.length)return;
  const w=wrist={session,file:queue[0],phase:'permission'};
- $('physicalArm').setAttribute('aria-pressed','true');label('physicalLabel','Cancel physical flick');label('physicalStatus','Checking motion access…');
+ updateMotionUI('Checking motion access…');
  try{
-  if(typeof DeviceMotionEvent.requestPermission==='function'){
-   // iOS requires the permission request to run within the initiating tap.
-   const allowed=await DeviceMotionEvent.requestPermission();
-   if(wrist!==w)return;
-   if(allowed!=='granted'){disarmMotion('Motion access denied. Swipe the card or tap Send.');return}
+  // iOS permission request must happen synchronously from this tap.
+  const api=typeof motionAPI?.requestPermission==='function'?motionAPI:typeof orientationAPI?.requestPermission==='function'?orientationAPI:null;
+  if(api&&(await api.requestPermission())!=='granted'){
+   if(wrist===w)disarmMotion('Motion access denied. Swipe the card or tap Send.');return;
   }
  }catch{if(wrist===w)disarmMotion('Motion access unavailable. Swipe the card or tap Send.');return}
  if(!wristValid(w)){if(wrist===w)disarmMotion();return}
- w.phase='settle';w.last=performance.now();w.quiet=0;w.samples=0;w.validSamples=0;
- label('physicalStatus','Hold the phone still for a moment.');
- window.addEventListener('devicemotion',physicalMotion,{passive:true});
- w.timer=setTimeout(()=>{if(wrist===w)disarmMotion('Physical flick timed out. Tap to arm again.')},12000);
- w.sensorTimer=setTimeout(()=>{if(wrist===w&&w.validSamples<2)disarmMotion('No motion sensor data. Use the screen flick or Send.')},3500);
+ wrist=null;motionSession=session;startArmedMotion();
 };
-function settleWrist(w){
- w.phase='settle';w.quiet=0;w.samples=0;w.angle=0;w.peak=0;
- label('physicalStatus','Hold the phone still for a moment.');
+function resetChannel(c,now){
+ c.phase='settle';c.quiet=0;c.samples=0;c.angle=0;c.impulse=0;c.peak=0;c.last=now;
 }
-function physicalMotion(event){
- const w=wrist;if(!w||w.phase==='permission')return;
+function motionSample(w,source,angular,linear,now){
  if(!wristValid(w)){disarmMotion();return}
- const r=event.rotationRate;
- const axes=[r?.alpha,r?.beta,r?.gamma];
- if(!axes.some(x=>typeof x==='number'&&Number.isFinite(x)))return;
- const speed=Math.hypot(...axes.map(x=>typeof x==='number'&&Number.isFinite(x)?x:0));
- const now=performance.now(),elapsed=now-w.last;w.last=now;w.validSamples++;
- if(elapsed>180){settleWrist(w);return}
- const dt=Math.max(0,Math.min(elapsed,80))/1000;
- const a=event.acceleration;
- const accel=[a?.x,a?.y,a?.z].every(x=>typeof x==='number'&&Number.isFinite(x))?Math.hypot(a.x,a.y,a.z):0;
- // Reject vigorous motion; a small, controlled wrist tilt is enough.
- if(speed>400||accel>15){settleWrist(w);return}
- if(w.phase==='settle'){
-  if(speed<22){w.quiet+=dt;w.samples++}else{w.quiet=0;w.samples=0}
-  if(w.quiet>=.22&&w.samples>=3){w.phase='ready';label('physicalStatus','Ready — gently tilt forward, then stop.')}
+ w.sources.add(source);
+ const meter=Math.min(100,Math.max(angular/100,linear/4)*100);
+ // Update the visual diagnostics no more than ~15 times a second.
+ if(now-w.lastMeter>65){
+  w.lastMeter=now;$('motionLevel').style.width=meter+'%';
+  label('sensorStatus','Sensor connected · '+[...w.sources].join(' + '));
+ }
+ let c=w.channels.get(source);
+ if(!c){c={};resetChannel(c,now);w.channels.set(source,c);return}
+ const elapsed=now-c.last;c.last=now;
+ if(elapsed>250||angular>400||linear>15){resetChannel(c,now);return}
+ const dt=Math.max(0,Math.min(elapsed,110))/1000;
+ if(c.phase==='settle'){
+  if(angular<30&&linear<1.6){c.quiet+=dt;c.samples++}else{c.quiet=0;c.samples=0}
+  if(c.quiet>=.23&&c.samples>=3){c.phase='ready';label('physicalStatus','Ready — gently flick your wrist forward.')}
   return;
  }
- if(w.phase==='ready'){
-  if(speed>=55){w.phase='moving';w.began=now;w.angle=speed*dt;w.peak=speed;}
+ if(c.phase==='ready'){
+  if(angular>=48||linear>=2.1){c.phase='moving';c.began=now;c.angle=angular*dt;c.impulse=linear*dt;c.peak=Math.max(angular/55,linear/2.8);c.samples=1}
   return;
  }
- if(w.phase==='moving'){
-  if(now-w.began>550){settleWrist(w);return}
-  w.angle+=speed*dt;w.peak=Math.max(w.peak,speed);
-  if(speed<30){
-   if(w.angle>=9&&w.peak>=75){
-    disarmMotion();
-    launch('up');
-   }else settleWrist(w);
-  }
+ if(c.phase!=='moving')return;
+ if(now-c.began>650){resetChannel(c,now);return}
+ c.angle+=angular*dt;c.impulse+=linear*dt;c.peak=Math.max(c.peak,angular/55,linear/2.8);c.samples++;
+ if(angular<30&&linear<1.6){
+  const fired=c.samples>=3&&c.peak>=1&&(c.angle>=5.5||c.impulse>=.13);
+  if(fired){
+   // Send a lightweight arrival cue just before the usual animated offer.
+   const key=w.key;disarmMotion();
+   if(sendMsg('motion',key,{pull:100}))launch('up');
+  }else resetChannel(c,now);
  }
 }
+function onDeviceMotion(e){
+ const w=wrist;if(!w||w.phase!=='listening')return;
+ if(!wristValid(w)){disarmMotion();return}
+ const now=performance.now(),r=e.rotationRate;
+ const rotations=[r?.alpha,r?.beta,r?.gamma],a=vector(e.acceleration),g=vector(e.accelerationIncludingGravity);
+ const gyro=hasVector(rotations);
+ let linear=0,hasAccel=hasVector(a);
+ if(hasAccel)linear=norm(a);
+ else if(hasVector(g)){
+  const raw=norm(g);
+  if(w.gravity===undefined)w.gravity=raw;
+  linear=Math.abs(raw-w.gravity);
+  if(linear<1.2)w.gravity=w.gravity*.94+raw*.06;
+  hasAccel=true;
+ }
+ if(gyro)motionSample(w,'gyro',norm(rotations),0,now);
+ if(wrist===w&&hasAccel)motionSample(w,'accelerometer',0,linear,now);
+}
+const angleDiff=(a,b)=>((a-b+540)%360)-180;
+function onDeviceOrientation(e){
+ const w=wrist;if(!w||w.phase!=='listening'||(!isNumber(e.beta)&&!isNumber(e.gamma)))return;
+ if(!wristValid(w)){disarmMotion();return}
+ const now=performance.now(),p=w.orientation;
+ w.orientation={b:e.beta,g:e.gamma,t:now};
+ if(!p||now-p.t>250||now<=p.t)return;
+ const delta=[isNumber(e.beta)&&isNumber(p.b)?angleDiff(e.beta,p.b):0,isNumber(e.gamma)&&isNumber(p.g)?angleDiff(e.gamma,p.g):0];
+ motionSample(w,'tilt',Math.hypot(...delta)*1000/(now-p.t),0,now);
+}
+updateMotionUI(wristDefault);
 
 let near=null;
 const saved=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
@@ -13838,6 +13927,7 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)disarmMotion();
  if(document.hidden&&drag)returnCard();
  if(document.hidden&&near&&!session){stopNearby();page('home');}
+ if(!document.hidden)startArmedMotion();
  if(!document.hidden&&stream){
   $('camera').play().catch(()=>{if(stream){visible('retry',true);label('pairMsg','Camera paused. Tap Try camera again.')}});
  }
