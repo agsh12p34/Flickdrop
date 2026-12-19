@@ -1,0 +1,8 @@
+[build]
+  command = "node prepare-discovery.cjs"
+  publish = "discovery-public"
+  functions = "discovery-functions"
+[build.environment]
+  NODE_VERSION = "22"
+[functions]
+  node_bundler = "esbuild"

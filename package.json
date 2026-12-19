@@ -1,0 +1,8 @@
+{
+  "name": "flickdrop-discovery",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Temporary connection signalling for FlickDrop. No file uploads.",
+  "engines": {"node": ">=22"},
+  "dependencies": {"@netlify/blobs": "11.1.15"}
+}
