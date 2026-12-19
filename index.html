@@ -262,11 +262,20 @@ button,a{transition:transform .15s}
 .photoActions>*{min-height:43px;font-size:13px;flex:1;min-width:130px}
 .received .photoSave{flex:1.3}
 .received img,#arrivalPreview img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto;pointer-events:auto}
+
+.pendingLink{margin-bottom:16px;text-align:left}
+.pendingLink p,.urlText,#filesize{overflow-wrap:anywhere;word-break:break-word}
+.receivedLink .urlText{white-space:normal;user-select:text;-webkit-user-select:text}
+#linkError{color:var(--muted);min-height:1em;margin-top:8px}
+#linkDialog input{width:100%;box-sizing:border-box}
+.pick{flex-wrap:wrap}
+.pick button{flex:1 1 85px}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
 FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round" aria-label="Switch appearance" data-icon="moon"></button><button id="help" class="round" aria-label="Help and preferences" data-icon="help"></button></div></header>
 <main>
+<div id="pendingLink" class="panel pendingLink" hidden><div class="row"><strong>Link ready to send</strong><button id="pendingClear" class="round" data-icon="x" aria-label="Discard shared link"></button></div><p id="pendingLinkText"></p><small>Connect to a device, then flick or tap Send.</small></div>
 <section id="home" class="panel">
 <div class="art"><svg style="overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 232" fill="none" aria-hidden="true">
 <defs>
@@ -290,7 +299,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </svg>
 </div>
 <h1>Pair your devices</h1>
-<p>Flick photos and files straight to another screen.</p>
+<p>Flick photos, links and files straight to another screen.</p>
 <div class="homeActions"><button id="find" class="primary" data-icon="scan">Find nearby devices</button>
 <div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
 <small class="homePrivacy">QR mode works without a discovery service.</small></div>
@@ -356,7 +365,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <div id="empty">
 <div class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g2" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g2)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
 </div>
-<h1>Ready to flick</h1><p>Choose a photo or file, then flick its card towards the top of the screen.</p></div>
+<h1>Ready to flick</h1><p>Choose a photo, file or link, then flick its card towards the top of the screen.</p></div>
 <div id="chosen" hidden>
 <div class="aim" id="aim" data-icon="up">Flick up or right to send</div>
 <div id="card" role="group" aria-label="Flick the selected files up or right">
@@ -372,7 +381,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <small id="sensorStatus" hidden></small>
 </div>
 </div>
-<div class="row pick"><button id="choosePhotos" class="soft" data-icon="photo">Photos</button><button id="chooseFiles" class="soft" data-icon="folder">Files</button></div>
+<div class="row pick"><button id="choosePhotos" class="soft" data-icon="photo">Photos</button><button id="chooseFiles" class="soft" data-icon="folder">Files</button><button id="chooseLink" class="soft" data-icon="link">Link</button></div>
 <input id="pictures" type="file" accept="image/*,video/*" multiple hidden>
 <input id="files" type="file" multiple hidden>
 <button class="link" id="sample">Try a sample picture</button>
@@ -387,7 +396,8 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v5.4</small></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v5.5</small></footer>
+<dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
  <p id="photoSaveNote">Touch and hold the photo itself. Choose Add to Photos or Save Image in the menu that appears.</p>
@@ -402,13 +412,13 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <h3>Find devices</h3><p>Open Nearby mode on both devices on the same trusted Wi-Fi. Tap the other device, accept the request, and compare the verification code on both screens. Discovery uses your public IP and temporary device identifiers. It may also find devices sharing an internet address; only connect to a device you recognise. Discovery pauses after five minutes. QR mode needs no discovery service.</p>
 <h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 <h3>Send either way</h3><p>Choose one or more photos or files. With v5.3 or newer on both devices, flick the whole selection up or right, or tap Send. The receiver accepts the batch once. Each file arrives separately in the inbox. Instant receive is optional for the connected device. Leave both screens awake and open.</p>
-<h3>Physical flick</h3><p>Choose a file, tap <b>Physical flick</b> and grant motion access if asked. The live meter shows when a sensor is responding. Wait until ready, then make a small forward wrist motion, keeping your phone securely in your hand. Motion stays enabled for the connection while a file is selected; tap the button to turn it off. The receiver can explicitly enable <b>Instant receive</b> for this connected device. If sensors are unavailable, swipe the card or tap Send.</p>
+<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Update both devices to v5.5 for clickable links. An older receiver gets a text file instead. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>Physical flick</h3><p>Choose a file, tap <b>Physical flick</b> and grant motion access if asked. The live meter shows when a sensor is responding. Wait until ready, then make a small forward wrist motion, keeping your phone securely in your hand. Motion stays enabled for the connection while a file is selected; tap the button to turn it off. The receiver can explicitly enable <b>Instant receive</b> for this connected device. If sensors are unavailable, swipe the card or tap Send.</p>
 <h3>Save received photos</h3><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
 <h3>Having trouble?</h3><p>Use a home Wi-Fi network. Allow the camera and local network if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
 <h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
 <h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
 <small id="offline">Checking offline access…</small>
-<details><summary>FlickDrop 5.4 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 5.5 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13170,6 +13180,7 @@ const icons = {
  photo:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l6-6 6 6m-2-2 4-4 4 4M15 7h.01',
  file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4',
  phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM11 18h2',
+ link:'M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2',
  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM3 11h18'
 };
 function icon(name) {
@@ -13195,7 +13206,25 @@ function page(id){
  ['home','nearby','pair','desk'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
 }
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
-let queue=[],held=0,items=0;
+let queue=[],held=0,items=0,pendingLink=null;
+const links=new WeakMap();
+const MAX_LINK=8192;
+function safeLink(text){
+ if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
+ try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
+}
+function linkFile(url){const f=new File([url],'Link.txt',{type:'text/plain'});links.set(f,url);return f}
+function stageLink(url){
+ if(session?.open&&!job&&queue.length<40){add([linkFile(url)]);return}
+ pendingLink=url;visible('pendingLink',true);label('pendingLinkText',url);
+}
+function loadSharedLink(){
+ if(!location.hash.startsWith('#send='))return;
+ const raw=location.hash.slice(6);history.replaceState(history.state,'',location.pathname+location.search);
+ let url;try{url=safeLink(decodeURIComponent(raw))}catch{}
+ if(url)stageLink(url);else notice('This shared link is invalid. Use an HTTP or HTTPS link.',true);
+}
+$('pendingClear').onclick=()=>{pendingLink=null;visible('pendingLink',false)};
 const inboxFiles=new Map(),inboxPhotos=new Map();
 const MAX=100*1024*1024, CHUNK=16384;
 const kind=()=>/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Browser';
@@ -13262,8 +13291,8 @@ function start(first){
 function finishOpen(s){
  if(session!==s||s.open)return;
  s.open=true;$('instantReceive').checked=false;clearTimeout(s.timer);stopCamera();$('qr').width=1;
- label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');render();
- sendMsg('features',s.key,{batch:1});
+ label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');if(pendingLink){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();
+ sendMsg('features',s.key,{batch:1,links:1});
 }
 function attach(s,dc){
  if(session!==s||s.dc||dc.label!=='flickdrop4'||!dc.ordered){dc.close();return}
@@ -13409,7 +13438,7 @@ function progress(j,n){
  label('stats',pretty(n)+' of '+pretty(j.size)+' · '+percent+'%');
 }
 function finish(message,bad=false){
- clearTimeout(job?.timer);job=null;render();notice(message,bad);
+ clearTimeout(job?.timer);job=null;if(pendingLink&&session?.open&&queue.length<40){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();notice(message,bad);
 }
 function cancel(why){
  const j=job;if(!j)return;
@@ -13428,13 +13457,13 @@ const clean=name=>name.replace(/[\x00-\x1f\x7f/\\:\u202a-\u202e\u2066-\u2069]/g,
 function launch(direction){
  if(job||!queue.length||!session?.open)return;
  disarmMotion();hideGhost();
- const batch=queue.length>1&&session.peerBatch?queue.map(f=>({name:clean(f.name),size:f.size})):null;
+ const batch=queue.length>1&&session.peerBatch?queue.map(f=>({name:clean(f.name),size:f.size,...(session.peerLinks&&links.has(f)?{link:1}:{})})):null;
  const total=batch?batch.reduce((n,f)=>n+f.size,0):queue[0].size;
  if(total>MAX){notice('The selected batch is over 100 MiB. Remove a few files and try again.',true);startArmedMotion();return}
  // A batch is one integrity-checked stream made of the original file bytes.
  // No compression, extra upload or server storage is needed.
  const file=batch?new Blob(queue):queue[0];
- const j=job={id:token(),phase:'wait',file,name:batch?batch.length+' files':clean(file.name),size:total,batch};
+ const j=job={id:token(),phase:'wait',file,name:batch?batch.length+' files':clean(file.name),size:total,batch,link:!batch&&session.peerLinks&&links.has(queue[0])};
  feedback('send');
  notice();drag=null;
  const c=$('card');c.className='fly';
@@ -13443,7 +13472,7 @@ function launch(direction){
  setTimeout(()=>{
   if(job!==j)return;
   activity('Waiting for acceptance',pretty(j.size)+' · '+(j.batch?j.batch.length+' files · ':'')+'Accept on the other screen.');
-  arm(j,120000);sendMsg('offer',j.id,{name:j.name,size:j.size,...(j.batch?{batch:j.batch}:{})});
+  arm(j,120000);sendMsg('offer',j.id,{name:j.name,size:j.size,...(j.batch?{batch:j.batch}:j.link?{link:1}:{})});
  },window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:235);
 }
 const BLOCK=1048576;
@@ -13490,18 +13519,19 @@ async function verify(j,hash){
    let offset=0;const prepared=[];
    for(const entry of j.batch){
     const part=blob.slice(offset,offset+entry.size),type=await detectedMime(part,entry.name);
+    const url=entry.link?safeLink(await part.text()):null;if(entry.link&&!url)throw Error();
     if(job!==j)return;
-    prepared.push({name:entry.name,part,type});offset+=entry.size;
+    prepared.push({name:entry.name,part,type,url});offset+=entry.size;
    }
-   const arrivals=prepared.map(e=>saveItem(e.name,e.part,false,e.type));
+   const arrivals=prepared.map(e=>e.url?saveLink(e.url,e.part.size,false):saveItem(e.name,e.part,false,e.type));
    showBatchArrival(arrivals);
   }else{
    const type=await detectedMime(blob,j.name);if(job!==j)return;
-   saveItem(j.name,blob,j.instant,type);
+   if(j.link){const url=safeLink(await blob.text());if(!url)throw Error();saveLink(url,blob.size,j.instant)}else saveItem(j.name,blob,j.instant,type);
   }
   if(sendMsg('ack',j.id,{hash,size:blob.size})){
    feedback('receive');
-   finish('Received '+j.name+'. Save '+(j.batch?'your files':'your copy')+' below.');
+   finish(j.link?'Link received. Open it or copy it below.':'Received '+j.name+'. Save '+(j.batch?'your files':'your copy')+' below.');
    $(j.batch||j.instant?'arrival':'inbox').scrollIntoView({block:'start'});
   }
  }catch{if(job===j)cancel('The file could not be verified. Please send it again.')}
@@ -13529,8 +13559,8 @@ function receive(data){
  const m=JSON.parse(data);
  if(typeof m?.id!=='string'||!/^[0-9a-f]{16}$/.test(m.id))throw Error();
  if(m.type==='features'&&m.id===session?.key&&m.batch===1){
-  const changed=!session.peerBatch;session.peerBatch=true;
-  if(m.reply!==true)sendMsg('features',session.key,{batch:1,reply:true});
+  const changed=!session.peerBatch||(!session.peerLinks&&m.links===1);session.peerBatch=true;session.peerLinks=m.links===1;
+  if(m.reply!==true)sendMsg('features',session.key,{batch:1,links:1,reply:true});
   if(changed&&!job&&queue.length)render();
   return;
  }
@@ -13542,12 +13572,14 @@ function receive(data){
   let batch=null;
   if(m.batch!==undefined){
    if(!Array.isArray(m.batch)||m.batch.length<2||m.batch.length>40||m.batch.some(f=>!f||typeof f.name!=='string'||!f.name||f.name.length>240||!Number.isSafeInteger(f.size)||f.size<0||f.size>MAX)||m.batch.reduce((n,f)=>n+f.size,0)!==m.size)throw Error();
-   batch=m.batch.map(f=>({name:clean(f.name),size:f.size}));
+   if(m.batch.some(f=>f.link!==undefined&&(f.link!==1||f.size>MAX_LINK||f.size<1)))throw Error();
+   batch=m.batch.map(f=>({name:clean(f.name),size:f.size,link:f.link===1}));
   }
   if(items+(batch?.length||1)>40||held+m.size>MAX){notice('Inbox full. Save and remove received files, then try again.',true);sendMsg('full',m.id);return}
-  hideArrival();drag=null;notice();job={phase:'ask',name:batch?batch.length+' files':clean(m.name),size:m.size,id:m.id,batch};
-  activity(batch?'Incoming batch':'Incoming file',pretty(m.size)+' · Accept only files you expect.',true);
-  $('package').replaceChildren(icon(batch?'folder':mime(job.name).startsWith('image/')?'photo':'file'));
+  hideArrival();drag=null;notice();job={phase:'ask',name:batch?batch.length+' files':clean(m.name),size:m.size,id:m.id,batch,link:m.link===1&&!batch};
+  if(m.link!==undefined&&(m.link!==1||batch||m.size<1||m.size>MAX_LINK))throw Error();
+  activity(batch?'Incoming batch':job.link?'Incoming link':'Incoming file',pretty(m.size)+' · Accept only items you expect.',true);
+  $('package').replaceChildren(icon(batch?'folder':job.link?'link':mime(job.name).startsWith('image/')?'photo':'file'));
   bounce($('parcel'));arm(job,120000);
   if($('instantReceive').checked&&session?.open&&!document.hidden)acceptFile(true);
   return;
@@ -13609,7 +13641,7 @@ function photoName(name,type){
 function updateInbox(){
  visible('inbox',items>0);label('count',items+' · '+pretty(held));
  let shareable=false;
- try{shareable=items>1&&!!navigator.canShare?.({files:[...inboxFiles.values()]})}catch{}
+ try{shareable=inboxFiles.size>1&&!!navigator.canShare?.({files:[...inboxFiles.values()]})}catch{}
  visible('shareAll',shareable);visible('viewPhotos',inboxPhotos.size>0);
  label('viewPhotos',inboxPhotos.size>1?'Save photos':'Save photo');
  // Restore the icon after setting the accessible text.
@@ -13661,8 +13693,9 @@ function hideArrival(){
 }
 $('arrivalDismiss').onclick=hideArrival;
 function showArrival(entry){
- const {name,url,row,canPreview,download,isPhoto}=entry;
- arrivalRows=[row];label('arrivalName',name);$('arrivalPreview').classList.remove('batchArrival');$('arrivalSave').replaceChildren(icon(isPhoto?'photo':'folder'),isPhoto?(applePhotos()?'Save to Photos…':'View / save photo'):'Save received file');
+ const {name,url,row,canPreview,download,isPhoto,isLink}=entry;
+ arrivalRows=[row];label('arrivalName',name);
+ if(isLink){$('arrivalPreview').replaceChildren(icon('link'));$('arrivalSave').replaceChildren(icon('link'),'Open link');$('arrivalSave').onclick=()=>entry.open.click();visible('arrival',true);bounce($('arrival'));return;}$('arrivalPreview').classList.remove('batchArrival');$('arrivalSave').replaceChildren(icon(isPhoto?'photo':'folder'),isPhoto?(applePhotos()?'Save to Photos…':'View / save photo'):'Save received file');
  $('arrivalPreview').replaceChildren(canPreview?picture(url):icon('file'));
  $('arrivalSave').onclick=()=>isPhoto?openPhotoAt(entry):download.click();
  visible('arrival',true);bounce($('arrival'));
@@ -13671,12 +13704,12 @@ function showBatchArrival(entries){
  arrivalRows=entries.map(e=>e.row);label('arrivalName',entries.length+' files received');
  const panel=$('arrivalPreview');panel.replaceChildren();panel.classList.add('batchArrival');
  for(const [i,e] of entries.slice(0,4).entries()){
-  const tile=element('div','','arrivalTile');tile.append(e.canPreview?picture(e.url):icon('file'));
+  const tile=element('div','','arrivalTile');tile.append(e.canPreview?picture(e.url):icon(e.isLink?'link':'file'));
   if(i===3&&entries.length>4)tile.append(element('span','+'+(entries.length-3),'previewCount'));
   panel.append(tile);
  }
- const photos=entries.filter(e=>e.isPhoto),files=entries.map(e=>e.file);
- let canShare=false;try{canShare=!!navigator.canShare?.({files})}catch{}
+ const photos=entries.filter(e=>e.isPhoto),files=entries.filter(e=>!e.isLink).map(e=>e.file);
+ let canShare=false;try{canShare=files.length>0&&!entries.some(e=>e.isLink)&&!!navigator.canShare?.({files})}catch{}
  $('arrivalSave').replaceChildren(icon(photos.length?'photo':'folder'),photos.length?'Save photos…':canShare?'Share or save batch':'View received files');
  $('arrivalSave').onclick=async()=>{
   if(photos.length){openGallery(photos);return}
@@ -13684,6 +13717,20 @@ function showBatchArrival(entries){
   $('inbox').scrollIntoView({block:'start'});
  };
  visible('arrival',true);bounce($('arrival'));
+}
+function saveLink(url,size,instant){
+ const row=element('div','','received receivedLink'),info=element('div'),nav=element('nav'),remove=element('button','','round');
+ const host=new URL(url).hostname,open=element('a','Open link','primary');
+ open.href=url;open.target='_blank';open.rel='noopener noreferrer';
+ const copy=element('button','Copy link','soft');
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);notice('Link copied.')}catch{notice('Select and copy the link shown in the inbox.',true)}};
+ remove.setAttribute('aria-label','Remove link');remove.append(icon('x'));
+ remove.onclick=()=>{if(arrivalRows.includes(row))hideArrival();row.remove();held-=size;items--;updateInbox();notice()};
+ info.append(element('strong',host),element('small',url,'urlText'));
+ nav.append(open,copy);row.append(icon('link'),info,remove,nav);
+ const entry={name:host,url,row,isLink:true,open};
+ $('received').prepend(row);items++;held+=size;updateInbox();bounce(row);
+ if(instant)showArrival(entry);return entry;
 }
 function saveItem(name,blob,instant=false,type=mime(name)){
  // Using the actual image MIME type makes the native image menu meaningful.
@@ -13722,6 +13769,7 @@ function dropPreview(){
  $('preview').replaceChildren();$('preview').classList.remove('batchPreview');
 }
 function previewFile(f,container){
+ if(links.has(f)){container.append(icon('link'));return}
  if(/^image\/(png|jpeg|heic|webp|gif|avif)$/i.test(f.type)){
   const url=URL.createObjectURL(f);previewURLs.push(url);container.append(picture(url));
  }else container.append(icon('file'));
@@ -13736,8 +13784,8 @@ function render(){
  $('aim').replaceChildren(icon('up'),flickLabel());
  $('send').replaceChildren(icon('send'),batch?'Send all '+queue.length:'Send');
  label('remove',multiple?'Remove first':'Remove');
- label('filename',multiple?queue.length+' selected files':f.name);
- label('filesize',pretty(total)+(multiple?' total':''));
+ label('filename',multiple?queue.length+' selected items':links.has(f)?new URL(links.get(f)).hostname:f.name);
+ label('filesize',multiple?pretty(total)+' total':links.has(f)?links.get(f):pretty(total));
  visible('batchHint',multiple);
  label('batchHint',batch?(total>MAX?'Batch is over 100 MiB. Remove some files before sending.':'One flick sends the whole selection.'):'Update both devices to v5.3 for batch sending.');
  visible('queuedDetails',multiple);
@@ -13750,7 +13798,7 @@ function render(){
    $('preview').append(tile);
   }
   for(const [i,entry] of queue.entries()){
-   const row=element('div','','queueItem'),name=element('span',entry.name),rm=element('button','','round');
+   const row=element('div','','queueItem'),name=element('span',links.get(entry)||entry.name),rm=element('button','','round');
    rm.setAttribute('aria-label','Remove '+entry.name+' from selection');rm.append(icon('x'));
    rm.onclick=()=>{if(!job){queue.splice(i,1);render();notice()}};
    row.append(name,rm);$('queueList').append(row);
@@ -13770,6 +13818,21 @@ for(const [btn,id] of [['choosePhotos','pictures'],['chooseFiles','files']]){
  $(id).onchange=e=>{add(e.target.files);e.target.value=''};
  $(id).addEventListener('cancel',()=>startArmedMotion());
 }
+$('chooseLink').onclick=()=>{
+ if(job)return;
+ disarmMotion();$('linkInput').value='';label('linkError','');$('linkDialog').showModal();$('linkInput').focus();
+};
+$('linkClose').onclick=()=>$('linkDialog').close();
+$('linkDialog').addEventListener('close',()=>startArmedMotion());
+$('linkPaste').onclick=async()=>{
+ try{$('linkInput').value=await navigator.clipboard.readText();label('linkError','')}catch{label('linkError','Touch and hold the field, then choose Paste.')}
+};
+$('linkAdd').onclick=()=>{
+ const u=safeLink($('linkInput').value);
+ if(!u){label('linkError','Enter a valid http:// or https:// link (up to 8 KB).');return}
+ if(job||!session?.open){$('linkDialog').close();stageLink(u);return}
+ $('linkDialog').close();add([linkFile(u)]);
+};
 $('sample').onclick=()=>{
  disarmMotion();const c=document.createElement('canvas');c.width=800;c.height=550;
  const g=c.getContext('2d'),sky=g.createLinearGradient(0,0,0,470);
@@ -13846,10 +13909,10 @@ function disarmMotion(message=modeOn()?'Physical flick enabled for this connecti
  updateMotionUI(message);
 }
 function wristValid(w){
- return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('photoViewer').open&&!$('desk').hidden;
+ return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('photoViewer').open&&!$('linkDialog').open&&!$('desk').hidden;
 }
 function startArmedMotion(){
- if(wrist||!modeOn()||!session?.open||job||drag||!queue.length||document.hidden||$('guide').open||$('photoViewer').open||$('desk').hidden)return;
+ if(wrist||!modeOn()||!session?.open||job||drag||!queue.length||document.hidden||$('guide').open||$('photoViewer').open||$('linkDialog').open||$('desk').hidden)return;
  const w=wrist={session,file:queue[0],phase:'listening',channels:new Map(),sources:new Set(),since:performance.now(),lastMeter:0,key:token()};
  updateMotionUI('Hold your phone still briefly.');
  visible('motionMeter',true);visible('sensorStatus',true);label('sensorStatus','Waiting for sensor readings…');
@@ -14263,6 +14326,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
  .then(()=>label('offline','App cached for offline use on this device.'))
  .catch(()=>label('offline','Offline setup unavailable. Keep this page open.'));
 }else label('offline','Offline setup unavailable in this browser.');
+loadSharedLink();window.addEventListener('hashchange',loadSharedLink);
 if(window.isSecureContext&&window.RTCPeerConnection&&crypto.subtle&&saved('fd5-auto')==='yes'&&!document.hidden)startNearby();
 })();
 </script>
