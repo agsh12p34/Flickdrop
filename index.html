@@ -73,15 +73,15 @@ small,#count{display:block;font-size:13px;font-weight:550;color:var(--muted)}
 #card>*{pointer-events:none}
 #card.ready{background:#e6fbee;border-color:#56c495}
 #card.drag{transition:none;cursor:grabbing}
-#card.fly{transition:transform .27s ease-in,opacity .27s ease-in;opacity:0}
+#card.fly{transition:transform .235s cubic-bezier(.38,0,.76,.42),opacity .22s ease-in;opacity:0}
 #preview{display:grid;place-items:center;min-height:110px;color:var(--violet);margin-bottom:12px}
 #preview img{width:100%;height:clamp(118px,25svh,220px);object-fit:contain;border-radius:14px}
 #preview .icon,#package .icon{width:65px;height:65px;stroke-width:1.3}
 #filename,.received strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grip{height:5px;border-radius:20px;background:#c2b9ed;width:40px;margin:13px auto 0}
 #package{color:var(--violet);margin:24px auto 16px}
-.catch{animation:catch .45s cubic-bezier(.19,1.4,.5,1)}
-@keyframes catch{0%{transform:translateY(-115px) rotate(-13deg) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.catch{animation:catch .38s cubic-bezier(.2,.75,.25,1)}
+@keyframes catch{0%{transform:translateY(-58px) rotate(-5deg) scale(.93);opacity:0}80%{transform:translateY(2px) scale(1.006);opacity:1}100%{transform:none;opacity:1}}
 progress{display:block;accent-color:var(--violet);width:100%;height:12px;border-radius:12px;border:none;overflow:hidden}
 progress::-webkit-progress-bar{background:var(--lilac)}
 progress::-webkit-progress-value{background:var(--violet)}
@@ -101,7 +101,6 @@ dialog p{margin:0 0 14px;font-size:14px;max-width:none}
 details{margin-top:18px;font-size:13px;cursor:pointer}
 pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:11px}
 @media(max-height:710px){header{padding:10px 4px}.art svg{max-height:150px}footer{padding:14px 0}.panel{padding:18px}.art{margin:0 0 14px}p{margin-bottom:15px}.primary,.soft{min-height:49px}}
-@media(min-width:900px) and (min-height:630px){main:has(#home:not([hidden])){width:min(940px,94%)}#home{display:grid;grid-template-columns:1.1fr 1fr;gap:0 48px;align-content:center;grid-template-rows:1fr auto auto auto auto 1fr;padding:32px 48px 32px 32px;text-align:left}.art{grid-area:1/1/7/2;margin:0;display:grid;place-items:center;min-height:395px}.art svg{max-height:none}#home h1{grid-area:2/2;font-size:36px}#home p{grid-area:3/2;margin:12px 0 28px;font-size:16px}#show{grid-area:4/2}#join{grid-area:5/2}.note{grid-area:6/2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #parcel{background:linear-gradient(145deg,#f7f6ff,#eeebff);border:1px solid #e4e0ff;border-radius:22px;margin:18px 0;padding:21px 12px;position:relative}
 #package{margin:4px auto 14px;line-height:0}
@@ -114,7 +113,6 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:11px}
 .modeDivider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:700;margin:18px 0 12px;white-space:nowrap}
 .modeDivider::before,.modeDivider::after{content:"";height:1px;background:var(--line);flex:1}
 .homePrivacy{margin-top:12px;text-align:center}
-@media(min-width:900px) and (min-height:630px){.homeActions{grid-area:4/2/6/3}}
 .radar{width:174px;height:174px;position:relative;margin:20px auto 20px;display:grid;place-items:center}
 .radar i{position:absolute;border:1px solid #d7cffc;border-radius:50%;width:100%;height:100%}
 .radar i:nth-child(2){width:75%;height:75%}
@@ -149,7 +147,7 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:11px}
 .physical small{display:block;text-align:center;line-height:1.45;font-size:12px;color:var(--muted,#6c6581)}
 .physical[hidden]{display:none}
 
-.version{display:block;font-size:11px;opacity:.7;text-align:center;margin-top:5px}
+.version{display:block;font-size:11px;opacity:.88;text-align:center;margin-top:5px}
 .instant{margin:0 0 12px;align-items:center;gap:12px;background:rgba(255,255,255,.76);padding:11px 14px;border-radius:16px;border:1px solid rgba(120,108,173,.15)}
 .instant span{display:flex;flex-direction:column;gap:2px}
 .instant strong{font-size:14px}
@@ -167,7 +165,7 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:11px}
 
 /* A consistent light and dark palette, shared across every screen. */
 :root{--bg:#f3f5fa;--surface:#fff;--surface2:#f6f7fc;--line:#e2e5f0;--text:#192039;--muted:#5e6880;--violet:#5b47d9;--lilac:#efedff;--shadow:0 18px 48px #2331580d,0 3px 10px #23315807;--wash:#dfdcff;--card1:#f7f7ff;--card2:#e9e5ff;--danger:#b23050;color:var(--text);color-scheme:light}
-:root[data-theme="dark"]{--bg:#10131d;--surface:#191e2d;--surface2:#202638;--line:#343b50;--text:#f1f4ff;--muted:#aab5d0;--violet:#b6a8ff;--lilac:#292541;--shadow:0 16px 44px #0004,0 1px 5px #0003;--wash:#272143;--card1:#242a40;--card2:#332b50;--danger:#ff9ab1;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#10131d;--surface:#191e2d;--surface2:#202638;--line:#343b50;--text:#f1f4ff;--muted:#b3bed6;--violet:#b6a8ff;--lilac:#292541;--shadow:0 16px 44px #0004,0 1px 5px #0003;--wash:#272143;--card1:#242a40;--card2:#332b50;--danger:#ff9ab1;color-scheme:dark}
 body{background:radial-gradient(ellipse at 50% 16%,var(--wash) 0%,transparent 58%),var(--bg)}
 header{padding:clamp(15px,3vh,30px) 3px;gap:10px}
 .brand{font-weight:800;font-size:24px;white-space:nowrap}
@@ -224,7 +222,6 @@ h1{letter-spacing:-1.3px}
 [data-theme="dark"] .spinner{border-color:var(--line);border-top-color:var(--violet)}
 [data-theme="dark"] #notice{background:#1b3b34;color:#a9ecd4}
 [data-theme="dark"] #notice.bad{background:#432a37;color:#ffb0c4}
-@media(min-width:900px) and (min-height:630px){#home.panel{padding:32px 44px 32px 32px;gap:0 44px}#home h1{font-size:40px}}
 @media(max-width:360px){.headerActions{gap:6px}.headerActions .round{width:38px;height:38px;min-height:38px}.brand{font-size:21px}.brand svg{width:34px;height:34px}.panel{border-radius:23px}}
 @keyframes feedbackPulse{0%{box-shadow:0 0 0 0 #795eff75}100%{box-shadow:0 0 0 16px #795eff00}}
 .feedbackPulse .brand svg{animation:feedbackPulse .48s ease-out;border-radius:12px}
@@ -305,6 +302,79 @@ button,a{transition:transform .15s}
 #physicalArm[aria-pressed=true]{min-height:38px;background:transparent;font-size:13px}
 #rescan{margin:8px auto 0}
 @media(max-width:420px){.pick .soft{min-width:0;flex:1 1 0;padding:7px 4px;font-size:14px;gap:5px}.pick .icon{width:18px;height:18px}}
+
+/* The home grid contains two direct groups. Keep every button in its own
+   action group and place the intro OR saved devices beside it. */
+@media (min-width:760px) and (min-height:560px){
+ main:has(>#home:not([hidden])){width:min(100%,940px)}
+ #home.panel{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:center;
+  gap:16px clamp(24px,4vw,44px);
+  padding:clamp(24px,3.4vw,38px);
+  text-align:left;
+ }
+ #home>#intro,#home>#savedPanel{
+  grid-area:1/1;
+  min-width:0;
+  margin:0;
+ }
+ #home>.homeActions{
+  grid-area:1/2;
+  min-width:0;
+ }
+ #home>.note{
+  grid-column:1/-1;
+  grid-row:2;
+  text-align:center;
+  margin:0;
+ }
+ #intro .art{margin:0 0 20px;padding:12px}
+ #intro .art svg{max-height:255px}
+ #intro h1{font-size:clamp(29px,3.6vw,40px)}
+ #intro p{margin:10px 0 0;max-width:35ch;font-size:16px}
+}
+
+footer .copyright{font-size:11px;font-weight:550;line-height:1.45;color:var(--muted);margin:6px auto 0;text-align:center;overflow-wrap:anywhere}
+ 
+/* Small refinements. The existing layouts and controls stay in place. */
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.panel h2,dialog h2{line-height:1.3}
+.panel p,dialog p{line-height:1.55}
+.connected{gap:12px;padding:13px 15px}
+.connected .connectionIdentity{min-width:0;flex:1;gap:12px;justify-content:flex-start}
+.connected .connectionText{min-width:0;flex:1}
+.connected #peer{display:block;font-size:15px;font-weight:800;line-height:1.32;overflow-wrap:anywhere}
+.connected #peerCapabilities{font-size:12px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.connected .dot{width:9px;height:9px;flex:none;margin:0 2px 0 4px}
+.connected #leave{flex:none;white-space:nowrap;padding:7px 10px;min-height:44px}
+#notice:not(.bad):not(.success){background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+#notice.success{display:flex;gap:10px;align-items:flex-start}
+#notice.success>span{min-width:0}
+#notice.success>.icon{padding:4px;width:25px;height:25px;border-radius:50%;background:#c8ebde;color:#17694f;animation:checked .28s cubic-bezier(.2,.75,.25,1)}
+[data-theme="dark"] #notice.success>.icon{background:#285b4b;color:#bbf4dc}
+@keyframes checked{from{transform:scale(.72);opacity:0}to{transform:none;opacity:1}}
+progress{height:9px}
+progress::-webkit-progress-value{border-radius:12px}
+progress::-moz-progress-bar{border-radius:12px}
+#guide .preferences{padding:16px;display:grid;gap:15px}
+#guide .prefGroup+.prefGroup{padding-top:14px;border-top:1px solid var(--line)}
+#guide .prefHeading{display:block;margin:0 0 9px;font-size:13px;line-height:1.4;font-weight:800;color:var(--text)}
+#guide .prefGroup .soundCheck{display:flex;padding:6px 0;margin:0;min-height:44px;align-items:flex-start;font-size:13px;color:var(--text);font-weight:700}
+#guide .prefGroup .soundCheck input{margin-top:1px}
+#guide .prefGroup .soundCheck small{margin-top:3px;font-weight:550;color:var(--muted);line-height:1.45}
+#guide #hapticStatus{margin-top:8px;font-size:11px;line-height:1.45}
+@media (min-width:760px) and (min-height:560px){
+ main:has(>#desk:not([hidden])){width:min(100%,536px)}
+}
+@media(max-width:360px){
+ .connected{padding:10px 11px;gap:7px}
+ .connected .connectionIdentity{gap:9px}
+ .connected #peer{font-size:14px}
+ .connected #peerCapabilities{font-size:11px}
+ .connected #leave{padding:6px 7px;font-size:13px}
+}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
@@ -341,7 +411,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </div>
 <h1>Pair your devices</h1>
 <p>Flick photos, links and files straight to another screen.</p></div>
-<div class="homeActions"><button id="find" class="primary" data-icon="scan">Find nearby devices</button>
+<div class="homeActions"><button id="find" class="primary" data-icon="radar">Find nearby devices</button>
 <button id="homeLink" class="soft homeLink" data-icon="link">Prepare a link</button><div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
 <small class="homePrivacy">QR mode works without a discovery service.</small></div>
 <div class="note" id="homeNote" role="status"></div>
@@ -392,7 +462,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <button id="restart" class="soft" hidden>Start again</button>
 </section>
 <section id="desk" hidden>
-<div class="row connected"><div class="row"><span class="dot"></span><div><strong id="peer">Connected</strong><small id="peerCapabilities">Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
+<div class="row connected"><div class="row connectionIdentity"><span class="dot" aria-hidden="true"></span><div class="connectionText"><strong id="peer">Connected</strong><small id="peerCapabilities">Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
 <div id="trustBar" hidden><button id="remember" class="soft" data-icon="lock">Remember this device</button><small role="status" id="trustStatus"></small></div>
 <label id="instantRow" class="instant check"><input id="instantReceive" type="checkbox"><span><strong>Instant receive</strong><small>Accept files from this connected device for this session only.</small></span></label>
 <div id="arrival" class="panel arrival" hidden><div class="row"><span class="tag">Received</span><button id="arrivalDismiss" class="round" data-icon="x" aria-label="Dismiss preview"></button></div><div id="arrivalPreview"></div><strong id="arrivalName"></strong><button id="arrivalSave" class="primary" data-icon="folder">Save received file</button><div id="arrivalLinkActions" hidden><a id="arrivalOpen" class="primary" target="_blank" rel="noopener noreferrer" data-icon="link">Open link</a><div class="row arrivalSecondary"><button id="arrivalCopy" class="soft">Copy link</button><button id="arrivalShare" class="soft" hidden>Share link</button></div></div></div>
@@ -438,7 +508,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.0.1</small></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.0.4</small><small class="copyright" id="copyright">c. 2027 AP</small></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -454,19 +524,24 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <p id="trustNote">Save only devices you control. On future visits, Netlify checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Using FlickDrop</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
-<div class="preferences"><label class="check soundCheck" id="autoRow"><input id="autoFlick" type="checkbox"><span>Automatic physical flick<small>After connecting, a gentle wrist flick sends your selection. Allow motion if asked.</small></span></label>
-<label class="check soundCheck"><input id="autoSaved" type="checkbox"><span>Find saved devices on launch<small>Checks for up to five minutes while this page is open.</small></span></label><label for="themeSelect">Appearance</label><select id="themeSelect"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select><label class="check soundCheck"><input id="soundToggle" type="checkbox"><span>Sound feedback<small>Play a short tone when a file is flicked or received.</small></span></label><small id="hapticStatus"></small></div>
+<div class="preferences">
+ <div class="prefGroup"><label class="prefHeading" for="themeSelect">Appearance</label><select id="themeSelect"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+ <div class="prefGroup"><h3 class="prefHeading">Connection and gestures</h3>
+ <label class="check soundCheck" id="autoRow"><input id="autoFlick" type="checkbox"><span>Automatic physical flick<small>After connecting, a gentle wrist flick sends your selection. Allow motion if asked.</small></span></label>
+ <label class="check soundCheck"><input id="autoSaved" type="checkbox"><span>Find saved devices on launch<small>Checks for up to five minutes while this page is open.</small></span></label></div>
+ <div class="prefGroup"><h3 class="prefHeading">Feedback</h3><label class="check soundCheck"><input id="soundToggle" type="checkbox"><span>Sound feedback<small>Play a short tone when a file is flicked or received.</small></span></label><small id="hapticStatus"></small></div>
+</div>
 <h3>Find devices</h3><p>Open Nearby mode on both devices on the same trusted Wi-Fi. Tap the other device, accept the request, and compare the verification code on both screens. Discovery uses your public IP and temporary device identifiers. It may also find devices sharing an internet address; only connect to a device you recognise. Discovery pauses after five minutes. QR mode needs no discovery service.</p>
 <h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 <h3>Send either way</h3><p>Choose one or more photos or files. With v5.3 or newer on both devices, flick the whole selection up or right, or tap Send. The receiver accepts the batch once. Each file arrives separately in the inbox. Instant receive is optional for the connected device. Leave both screens awake and open.</p>
-<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.0.1 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Use Find nearby devices on the same Wi-Fi once. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
+<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.0.4 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Use Find nearby devices on the same Wi-Fi once. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
 <h3>Physical flick</h3><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p>
 <h3>Save received photos</h3><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
 <h3>Having trouble?</h3><p>Use a home Wi-Fi network. Allow the camera and local network if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
 <h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
 <h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
 <small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>FlickDrop 6.0.1 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 6.0.4 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13216,6 +13291,8 @@ var qrcode = function() {
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+ radar:'M12 4a8 8 0 1 0 8 8M12 8a4 4 0 1 0 4 4M12 12l8-8M12 12h.01',
+ check:'M5 12l4 4L19 6',
  edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4',
  moon:'M20.8 15.4A9 9 0 0 1 8.6 3.2 9 9 0 1 0 20.8 15.4Z',
  sun:'M12 5V2M12 22v-3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z',
@@ -13244,8 +13321,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pretty=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(1)+' MiB';
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 const topOf=id=>$(id).scrollIntoView({block:'nearest'});
-function notice(s='',bad=false){
- label('notice',s);visible('notice',!!s);$('notice').classList.toggle('bad',bad);
+function notice(s='',bad=false,complete=false){
+ const el=$('notice');
+ el.textContent=s;visible('notice',!!s);el.classList.toggle('bad',bad);
+ el.classList.toggle('success',!!s&&complete&&!bad);
+ if(s&&complete&&!bad)el.replaceChildren(icon('check'),element('span',s));
  if(s)topOf('notice');
 }
 $('help').onclick=()=>{disarmMotion();$('guide').showModal()};
@@ -13258,7 +13338,7 @@ function page(id){
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap();
-const MAX_LINK=8192, APP_VERSION='6.0.1';
+const MAX_LINK=8192, APP_VERSION='6.0.4';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -13508,8 +13588,8 @@ function progress(j,n){
  j.percent=percent;$('progress').value=percent;
  label('stats',pretty(n)+' of '+pretty(j.size)+' · '+percent+'%');
 }
-function finish(message,bad=false){
- clearTimeout(job?.timer);job=null;if(pendingLink&&session?.open&&queue.length<40){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();notice(message,bad);
+function finish(message,bad=false,complete=false){
+ clearTimeout(job?.timer);job=null;if(pendingLink&&session?.open&&queue.length<40){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();notice(message,bad,complete);
 }
 function cancel(why){
  const j=job;if(!j)return;
@@ -13606,7 +13686,7 @@ async function verify(j,hash){
   }
   if(sendMsg('ack',j.id,{hash,size:blob.size})){
    feedback('receive');
-   finish(j.linkReceived?'Link received. Tap Open link.':'Received '+j.name+'. '+(j.batch?'View your items':'Save your copy')+' below.');
+   finish(j.linkReceived?'Link received. Tap Open link.':'Received '+j.name+'. '+(j.batch?'View your items':'Save your copy')+' below.',false,true);
    $(j.batch||j.instant||j.linkReceived?'arrival':'inbox').scrollIntoView({block:'start'});
   }
  }catch{if(job===j)cancel('The file could not be verified. Please send it again.')}
@@ -13675,7 +13755,7 @@ function receive(data){
  }
  if(m.type==='end'&&j.phase==='receive')return void verify(j,m.hash);
  if(m.type==='ack'&&j.phase==='ack'&&m.size===j.size&&m.hash===j.hash){
-  queue.splice(0,j.batch?.length||1);feedback('receive');finish(j.link?'Link delivered. Ready to open on the other device.':'Delivered '+j.name+'. The other device verified '+(j.batch?'all items':'the file')+'.');
+  queue.splice(0,j.batch?.length||1);feedback('receive');finish(j.link?'Link delivered. Ready to open on the other device.':'Delivered '+j.name+'. The other device verified '+(j.batch?'all items':'the file')+'.',false,true);
  }
 }
 function bounce(el){
