@@ -285,6 +285,26 @@ button,a{transition:transform .15s}
 .updateApp{margin:12px 0}
 
 .linkArrivalCard .urlText,#filesize{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#savedPanel{text-align:left;margin-bottom:20px}
+#savedPanel h1{font-size:28px}
+#savedList{display:grid;gap:10px;margin-top:18px}
+#savedStatus{line-height:1.5}
+#savedList .device{margin:0;min-width:0}
+#savedList .device:disabled{opacity:.72}
+#savedList .deviceName{min-width:0;overflow-wrap:anywhere}
+#savedList .online small{color:var(--violet)}
+#savedList .online .deviceIcon{position:relative}
+#savedList .online .deviceIcon:after{content:'';width:10px;height:10px;background:#13ae85;border:2px solid var(--surface);border-radius:50%;position:absolute;right:-1px;bottom:-1px}
+#trustBar{margin:0 0 12px;text-align:center}
+#trustStatus:not(:empty){margin:8px 0}
+#trustDialog input{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:7px 0 12px}
+#trustNote{font-size:13px}
+#forget{color:#d24361;margin:10px auto 0}
+#peer{overflow-wrap:anywhere}
+#autoRow,#autoSaved{accent-color:var(--violet)}
+#physicalArm[aria-pressed=true]{min-height:38px;background:transparent;font-size:13px}
+#rescan{margin:8px auto 0}
+@media(max-width:420px){.pick .soft{min-width:0;flex:1 1 0;padding:7px 4px;font-size:14px;gap:5px}.pick .icon{width:18px;height:18px}}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
@@ -292,7 +312,13 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <main>
 <div id="pendingLink" class="panel pendingLink" hidden><div class="row"><strong>Link ready to send</strong><button id="pendingClear" class="round" data-icon="x" aria-label="Discard shared link"></button></div><p id="pendingLinkText"></p><small>Connect to a device, then flick or tap Send.</small></div>
 <section id="home" class="panel">
-<div class="art"><svg style="overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 232" fill="none" aria-hidden="true">
+<div id="savedPanel" hidden>
+ <div class="row"><h1>My devices</h1><button class="link" id="manage">Edit</button></div>
+ <small id="savedStatus" role="status"></small>
+ <div id="savedList"></div>
+ <button class="link" id="rescan" hidden>Check again</button>
+ </div>
+ <div id="intro"><div class="art"><svg style="overflow:visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 232" fill="none" aria-hidden="true">
 <defs>
  <linearGradient id="shell" x2=".6" y2="1"><stop stop-color="#adabc9"/><stop offset=".22" stop-color="#393750"/><stop offset=".8" stop-color="#615f80"/><stop offset="1" stop-color="#28243b"/></linearGradient>
  <linearGradient id="glass" x1="0" y1="0" x2=".82" y2="1"><stop stop-color="#e2dfff"/><stop offset=".45" stop-color="#a69bff"/><stop offset="1" stop-color="#5132ef"/></linearGradient>
@@ -314,7 +340,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </svg>
 </div>
 <h1>Pair your devices</h1>
-<p>Flick photos, links and files straight to another screen.</p>
+<p>Flick photos, links and files straight to another screen.</p></div>
 <div class="homeActions"><button id="find" class="primary" data-icon="scan">Find nearby devices</button>
 <button id="homeLink" class="soft homeLink" data-icon="link">Prepare a link</button><div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
 <small class="homePrivacy">QR mode works without a discovery service.</small></div>
@@ -339,7 +365,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
   <div id="checkBox" hidden><div class="matchCode" id="matchCode">•••• ••••</div><p>Compare this code with the device in front of you. Only continue if the codes match.</p><button id="matchYes" class="primary">Codes match</button></div>
   <button id="nearCancel" class="link">Cancel</button>
  </div>
- <div class="privacyNote" data-icon="lock">Nearby lists devices sharing your public network address. QR pairing stays entirely local.</div>
+ <div id="nearPrivacy" class="privacyNote" data-icon="lock">Nearby lists devices sharing your public network address. QR pairing stays entirely local.</div>
 </section>
 <dialog id="setup"><div class="row"><h2>Discovery settings</h2><button id="setupClose" class="round" data-icon="x" aria-label="Close"></button></div>
  <p>Enter the HTTPS address of your deployed FlickDrop discovery service. This is a one-time setup. Use your own service, or a service you trust.</p>
@@ -367,6 +393,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <section id="desk" hidden>
 <div class="row connected"><div class="row"><span class="dot"></span><div><strong id="peer">Connected</strong><small id="peerCapabilities">Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
+<div id="trustBar" hidden><button id="remember" class="soft" data-icon="lock">Remember this device</button><small role="status" id="trustStatus"></small></div>
 <label id="instantRow" class="instant check"><input id="instantReceive" type="checkbox"><span><strong>Instant receive</strong><small>Accept files from this connected device for this session only.</small></span></label>
 <div id="arrival" class="panel arrival" hidden><div class="row"><span class="tag">Received</span><button id="arrivalDismiss" class="round" data-icon="x" aria-label="Dismiss preview"></button></div><div id="arrivalPreview"></div><strong id="arrivalName"></strong><button id="arrivalSave" class="primary" data-icon="folder">Save received file</button><div id="arrivalLinkActions" hidden><a id="arrivalOpen" class="primary" target="_blank" rel="noopener noreferrer" data-icon="link">Open link</a><div class="row arrivalSecondary"><button id="arrivalCopy" class="soft">Copy link</button><button id="arrivalShare" class="soft" hidden>Share link</button></div></div></div>
 <div id="activity" class="panel" hidden>
@@ -380,7 +407,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <div id="empty">
 <div class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g2" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g2)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
 </div>
-<h1>Ready to flick</h1><p>Choose a photo, file or link, then flick its card towards the top of the screen.</p></div>
+<h1>Ready to flick</h1><p>Choose a photo, file or link. Flick your phone, swipe the card or tap Send.</p></div>
 <div id="chosen" hidden>
 <div class="aim" id="aim" data-icon="up">Flick up or right to send</div>
 <div id="card" role="group" aria-label="Flick the selected files up or right">
@@ -411,7 +438,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v5.6</small></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.0.1</small></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -422,18 +449,24 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
  <p id="photoError" role="status"></p>
  <div class="row photoActions"><button id="photoShare" class="soft" data-icon="send" hidden>Share original</button><a id="photoDownload" class="soft" data-icon="folder">Download original</a></div>
 </dialog>
+<dialog id="trustDialog" aria-labelledby="trustTitle"><div class="row"><h2 id="trustTitle">Remember device</h2><button id="trustClose" class="round" data-icon="x" aria-label="Close"></button></div>
+<p id="trustDescription"></p><label for="nickname">Name on this screen</label><input id="nickname" maxlength="32" autocomplete="off" type="text">
+<p id="trustNote">Save only devices you control. On future visits, Netlify checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
+<button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Using FlickDrop</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
-<div class="preferences"><label for="themeSelect">Appearance</label><select id="themeSelect"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select><label class="check soundCheck"><input id="soundToggle" type="checkbox"><span>Sound feedback<small>Play a short tone when a file is flicked or received.</small></span></label><small id="hapticStatus"></small></div>
+<div class="preferences"><label class="check soundCheck" id="autoRow"><input id="autoFlick" type="checkbox"><span>Automatic physical flick<small>After connecting, a gentle wrist flick sends your selection. Allow motion if asked.</small></span></label>
+<label class="check soundCheck"><input id="autoSaved" type="checkbox"><span>Find saved devices on launch<small>Checks for up to five minutes while this page is open.</small></span></label><label for="themeSelect">Appearance</label><select id="themeSelect"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select><label class="check soundCheck"><input id="soundToggle" type="checkbox"><span>Sound feedback<small>Play a short tone when a file is flicked or received.</small></span></label><small id="hapticStatus"></small></div>
 <h3>Find devices</h3><p>Open Nearby mode on both devices on the same trusted Wi-Fi. Tap the other device, accept the request, and compare the verification code on both screens. Discovery uses your public IP and temporary device identifiers. It may also find devices sharing an internet address; only connect to a device you recognise. Discovery pauses after five minutes. QR mode needs no discovery service.</p>
 <h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 <h3>Send either way</h3><p>Choose one or more photos or files. With v5.3 or newer on both devices, flick the whole selection up or right, or tap Send. The receiver accepts the batch once. Each file arrives separately in the inbox. Instant receive is optional for the connected device. Leave both screens awake and open.</p>
-<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v5.6 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>Physical flick</h3><p>Choose a file, tap <b>Physical flick</b> and grant motion access if asked. The live meter shows when a sensor is responding. Wait until ready, then make a small forward wrist motion, keeping your phone securely in your hand. Motion stays enabled for the connection while a file is selected; tap the button to turn it off. The receiver can explicitly enable <b>Instant receive</b> for this connected device. If sensors are unavailable, swipe the card or tap Send.</p>
+<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.0.1 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Use Find nearby devices on the same Wi-Fi once. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
+<h3>Physical flick</h3><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p>
 <h3>Save received photos</h3><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
 <h3>Having trouble?</h3><p>Use a home Wi-Fi network. Allow the camera and local network if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
 <h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
 <h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
 <small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>FlickDrop 5.6 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 6.0.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13183,6 +13216,7 @@ var qrcode = function() {
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+ edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4',
  moon:'M20.8 15.4A9 9 0 0 1 8.6 3.2 9 9 0 1 0 20.8 15.4Z',
  sun:'M12 5V2M12 22v-3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z',
  help:'M9 9a3 3 0 1 1 4 2.8c-1 .5-1 1-1 2M12 17h.01 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
@@ -13218,12 +13252,13 @@ $('help').onclick=()=>{disarmMotion();$('guide').showModal()};
 $('close').onclick=()=>$('guide').close();
 $('guide').addEventListener('close',()=>startArmedMotion());
 function page(id){
+ if(id!=='home')stopWatches();
  ['home','nearby','pair','desk'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
 }
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap();
-const MAX_LINK=8192, APP_VERSION='5.6';
+const MAX_LINK=8192, APP_VERSION='6.0.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -13284,13 +13319,15 @@ function panel(step,title,hint,ids=[]){
  ['display','finder','wait','next','retry','restart','photoQR'].forEach(id=>visible(id,ids.includes(id)));
 }
 function reset(reason='',bad=false){
+ stopWatches();closeTrust();clearTimeout(session?.trustTimer);
  const s=session;session=null;motionSession=null;disarmMotion();$('instantReceive').checked=false;hideArrival();stopNearby();stopCamera();hideGhost();
  if(s){clearTimeout(s.timer);clearTimeout(s.lost);clearTimeout(s.featureTimer);s.dc?.close();s.pc?.close()}
  $('qr').width=1;clearTimeout(job?.timer);job=null;drag=null;queue=[];dropPreview();
- page('home');notice(reason,bad);
+ page('home');notice(reason,bad);queueMicrotask(()=>{if(!$('home').hidden&&!near&&!session)watchHome()});
 }
 function fail(s,msg){
  if(s!==session)return;
+ if(s.contact){reset(msg,true);return}
  if(s.open){reset(msg+' Pair again to continue.',true);return}
  reset();page('pair');panel('Pairing paused','Let’s try again',msg,['restart']);
 }
@@ -13298,6 +13335,7 @@ function timeout(s,ms,msg){
  clearTimeout(s.timer);s.timer=setTimeout(()=>fail(s,msg),ms);
 }
 function start(first){
+ requestMotion();
  stopAuto();reset();page('pair');
  const s=session={first,key:first?token():null,open:false,pc:null,dc:null};
  timeout(s,150000,'The pairing code expired. Create a fresh pair of codes.');
@@ -13305,13 +13343,16 @@ function start(first){
 }
 function finishOpen(s){
  if(session!==s||s.open)return;
- s.open=true;$('instantReceive').checked=false;clearTimeout(s.timer);stopCamera();$('qr').width=1;
+ s.open=true;
+ visible('trustBar',false);visible('remember',true);$('remember').disabled=false;rememberStatus('');
+ if(automatic&&motionGranted&&wristSupported)motionSession=s;
+ $('instantReceive').checked=false;clearTimeout(s.timer);stopCamera();$('qr').width=1;
  label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');s.peerLinks=null;label('peerCapabilities','Checking link support…');if(pendingLink){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();
  announceFeatures(s);
 }
 function announceFeatures(s,attempt=0){
  if(s!==session||!s.open||s.peerLinks!==null)return;
- sendMsg('features',s.key,{batch:1,links:1,version:APP_VERSION});
+ sendMsg('features',s.key,{batch:1,links:1,remember:1,version:APP_VERSION});
  if(attempt<3)s.featureTimer=setTimeout(()=>announceFeatures(s,attempt+1),750);
  else s.featureTimer=setTimeout(()=>{
   if(s===session&&s.peerLinks===null){s.peerLinks=false;peerStatus(s);if(!job)render()}
@@ -13327,12 +13368,12 @@ function blockedLink(){return sendingLinks()&&session?.peerLinks!==true}
 function attach(s,dc){
  if(session!==s||s.dc||dc.label!=='flickdrop4'||!dc.ordered){dc.close();return}
  s.dc=dc;dc.binaryType='arraybuffer';
- const opened=()=>{if(session===s&&!s.open){if(s.nearby)confirmCode(s);else finishOpen(s)}};
+ const opened=()=>{if(session===s&&!s.open){if(s.nearby)stopNearby();if(s.contact)authenticateSaved(s);else if(s.nearby)confirmCode(s);else finishOpen(s)}};
  dc.onopen=opened;
  dc.onclose=dc.onerror=()=>fail(s,'Connection closed. Any unfinished transfer stopped.');
  dc.onmessage=e=>{
    if(session!==s)return;
-   if(!s.open){if(s.nearby)verifyMessage(s,e.data);return}
+   if(!s.open){if(s.contact)checkSaved(s,e.data);else if(s.nearby)verifyMessage(s,e.data);return}
    try{receive(e.data)}catch{fail(s,'The transfer stopped because the file data was invalid.')}
  };
  if(dc.readyState==='open')opened();
@@ -13354,7 +13395,7 @@ async function prepare(s,other){
    const states=[pc.connectionState,pc.iceConnectionState];
    clearTimeout(s.lost);
    if(states.includes('failed'))fail(s,'The devices couldn’t connect. Try home Wi-Fi and allow local network access on both devices.');
-   else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'The connection was interrupted.'),7000);
+   else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'The connection was interrupted.'),30000);
   };
   if(s.first)attach(s,pc.createDataChannel('flickdrop4',{ordered:true}));
   else{
@@ -13485,7 +13526,7 @@ function acceptFile(instant=false){
 $('accept').onclick=()=>acceptFile(false);
 const clean=name=>name.replace(/[\x00-\x1f\x7f/\\:\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^\.+/,'_').slice(0,240)||'file';
 function launch(direction){
- if(job||!queue.length||!session?.open)return;
+ if(job||!queue.length||!session?.open||$('trustDialog').open)return;
  if(blockedLink()){returnCard();notice(session.peerLinks===null?'Checking whether the other device supports links. Try again in a moment.':'Update FlickDrop on the other device to v5.5 or newer, then reconnect. Your link has not been sent as a file.',true);return}
  disarmMotion();hideGhost();
  const batch=queue.length>1&&session.peerBatch?queue.map(f=>({name:clean(f.name),size:f.size,...(session.peerLinks&&links.has(f)?{link:1}:{})})):null;
@@ -13593,11 +13634,14 @@ function receive(data){
  if(typeof data!=='string'||data.length>32000)throw Error();
  const m=JSON.parse(data);
  if(typeof m?.id!=='string'||!/^[0-9a-f]{16}$/.test(m.id))throw Error();
+ if(['trustAsk','trustYes','trustNo'].includes(m.type)){trustMessage(m);return}
  if(m.type==='features'&&m.id===session?.key&&m.batch===1){
   const changed=!session.peerBatch||session.peerLinks!==(m.links===1);session.peerBatch=true;session.peerLinks=m.links===1;
   session.peerVersion=typeof m.version==='string'&&/^\d+\.\d+(?:\.\d+)?$/.test(m.version)?m.version:'';
   clearTimeout(session.featureTimer);peerStatus(session);
-  if(m.reply!==true)sendMsg('features',session.key,{batch:1,links:1,version:APP_VERSION,reply:true});
+  session.canRemember=!!(m.remember===1&&session.nearby&&!session.contact);
+  visible('trustBar',session.canRemember);
+  if(m.reply!==true)sendMsg('features',session.key,{batch:1,links:1,remember:1,version:APP_VERSION,reply:true});
   if(changed&&!job&&queue.length)render();
   return;
  }
@@ -13960,10 +14004,10 @@ function disarmMotion(message=modeOn()?'Physical flick enabled for this connecti
  updateMotionUI(message);
 }
 function wristValid(w){
- return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('photoViewer').open&&!$('linkDialog').open&&!$('desk').hidden;
+ return wrist===w&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('trustDialog').open&&!$('photoViewer').open&&!$('linkDialog').open&&!$('desk').hidden;
 }
 function startArmedMotion(){
- if(wrist||!modeOn()||!session?.open||job||drag||!queue.length||blockedLink()||document.hidden||$('guide').open||$('photoViewer').open||$('linkDialog').open||$('desk').hidden)return;
+ if(wrist||!modeOn()||!session?.open||job||drag||!queue.length||blockedLink()||document.hidden||$('guide').open||$('trustDialog').open||$('photoViewer').open||$('linkDialog').open||$('desk').hidden)return;
  const w=wrist={session,file:queue[0],phase:'listening',channels:new Map(),sources:new Set(),since:performance.now(),lastMeter:0,key:token()};
  updateMotionUI('Hold your phone still briefly.');
  visible('motionMeter',true);visible('sensorStatus',true);label('sensorStatus','Waiting for sensor readings…');
@@ -13976,21 +14020,6 @@ function startArmedMotion(){
   }
  },4200);
 }
-$('physicalArm').onclick=async()=>{
- if(wrist||modeOn()){motionSession=null;disarmMotion('Physical flick turned off.');return}
- if(!wristSupported||!session?.open||job||drag||!queue.length)return;
- const w=wrist={session,file:queue[0],phase:'permission'};
- updateMotionUI('Checking motion access…');
- try{
-  // iOS permission request must happen synchronously from this tap.
-  const api=typeof motionAPI?.requestPermission==='function'?motionAPI:typeof orientationAPI?.requestPermission==='function'?orientationAPI:null;
-  if(api&&(await api.requestPermission())!=='granted'){
-   if(wrist===w)disarmMotion('Motion access denied. Swipe the card or tap Send.');return;
-  }
- }catch{if(wrist===w)disarmMotion('Motion access unavailable. Swipe the card or tap Send.');return}
- if(!wristValid(w)){if(wrist===w)disarmMotion();return}
- wrist=null;motionSession=session;startArmedMotion();
-};
 function resetChannel(c,now){
  c.phase='settle';c.quiet=0;c.samples=0;c.angle=0;c.impulse=0;c.peak=0;c.last=now;
 }
@@ -14063,6 +14092,261 @@ let near=null;
 const saved=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
 const save=(key,value)=>{try{value===null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}};
 
+const motionPermission=typeof motionAPI?.requestPermission==='function'?motionAPI:typeof orientationAPI?.requestPermission==='function'?orientationAPI:null;
+let automatic=saved('fd6-flick')==='yes'||(saved('fd6-flick')===null&&kind()!=='Browser');
+let motionGranted=!motionPermission,motionAsked=false;
+$('autoFlick').checked=automatic;
+visible('autoRow',wristSupported);
+async function requestMotion(retry=false){
+ if(!automatic||!wristSupported)return;
+ if(!motionGranted){
+  if(motionAsked&&!retry)return;
+  motionAsked=true;
+  try{motionGranted=await motionPermission.requestPermission()==='granted'}catch{motionGranted=false}
+ }
+ if(!automatic)return;
+ if(!motionGranted){disarmMotion('Motion permission unavailable. Swipe or tap Send.');return}
+ if(session?.open){motionSession=session;startArmedMotion()}
+}
+function setAutomatic(on){
+ automatic=on;save('fd6-flick',on?'yes':'no');$('autoFlick').checked=on;
+ if(on)requestMotion(true);
+ else{motionSession=null;disarmMotion('Physical flick turned off.')}
+}
+$('autoFlick').onchange=e=>setAutomatic(e.target.checked);
+$('physicalArm').onclick=()=>setAutomatic(!modeOn());
+
+// A separate secret per device pair is exchanged over the verified data channel.
+// Only a derived room identifier is sent to the discovery service.
+const encoder=new TextEncoder(),hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const keyOK=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const cleanLabel=v=>String(v||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,32);
+let contacts=[],editing=false,watchers=[],watchTimer=0,watchEpoch=0,dialogState=null;
+try{contacts=JSON.parse(saved('fd6-contacts')||'[]').filter(c=>keyOK(c?.secret)&&[0,1].includes(c.side)&&cleanLabel(c.name)).slice(0,6)}catch{}
+function persistContacts(next){
+ try{localStorage.setItem('fd6-contacts',JSON.stringify(next));contacts=next;return true}catch{return false}
+}
+function rememberStatus(message){label('trustStatus',message)}
+function trustPanel(mode,contact){
+ disarmMotion();
+ dialogState={mode,contact};
+ const edit=mode==='edit',incoming=mode==='incoming';
+ label('trustTitle',edit?'Edit device':incoming?'Remember each other?':'Remember device');
+ label('trustDescription',edit?'This name stays in this browser.':incoming?'The connected device wants to find you again across networks.':'Find this device again when both screens have FlickDrop open.');
+ $('nickname').value=contact?.name||session?.name||'My device';
+ visible('trustNote',!edit);visible('forget',edit);label('trustYes',edit?'Save name':incoming?'Allow and remember':'Send request');
+ $('trustDialog').showModal();
+}
+$('remember').onclick=()=>{if(session?.canRemember&&!session.pendingTrust&&!job)trustPanel('send')};
+$('trustClose').onclick=()=>$('trustDialog').close();
+$('trustDialog').onclose=()=>{
+ const state=dialogState;dialogState=null;
+ if(state?.mode==='incoming'&&session?.open&&session.pendingTrust?.id===state.contact.id){
+  sendMsg('trustNo',state.contact.id);clearTrust(session,'Request declined.');
+ }
+ startArmedMotion();
+};
+function closeTrust(){dialogState=null;if($('trustDialog').open)$('trustDialog').close()}
+function clearTrust(s,text){
+ clearTimeout(s.trustTimer);s.pendingTrust=null;$('remember').disabled=false;rememberStatus(text);
+}
+function beginTrust(s,req){
+ s.pendingTrust=req;$('remember').disabled=true;
+ s.trustTimer=setTimeout(()=>{if(session===s&&s.pendingTrust===req){closeTrust();clearTrust(s,'Request expired. Try again.')}},90000);
+}
+function savePair(s,req){
+ if(contacts.length>=6||contacts.some(c=>c.secret===req.secret)||!persistContacts([...contacts,{name:req.name,side:req.side,secret:req.secret}])){
+  clearTrust(s,'Could not save. Check browser storage or remove an old device.');return false;
+ }
+ clearTrust(s,'Saved in My devices as '+req.name+'.');s.remembered=true;visible('remember',false);return true;
+}
+$('trustYes').onclick=()=>{
+ const name=cleanLabel($('nickname').value);if(!name){$('nickname').focus();return}
+ const {mode,contact}=dialogState;
+ if(mode==='edit'){
+  if(!persistContacts(contacts.map(c=>c===contact?{...c,name}:c)))notice('Could not save this name.',true);
+  closeTrust();watchHome();editing=true;renderSaved();return;
+ }
+ const s=session;if(!s?.open||!s.canRemember||s.remembered)return closeTrust();
+ if(contacts.length>=6){$('trustDialog').close();rememberStatus('You can save six devices. Forget one before adding another.');return}
+ closeTrust();
+ if(mode==='send'&&!s.pendingTrust){
+  const req={id:token(),secret:token()+token()+token()+token(),side:0,name};
+  beginTrust(s,req);rememberStatus('Waiting for approval on the other device…');
+  sendMsg('trustAsk',req.id,{secret:req.secret});
+ }else if(mode==='incoming'&&contact===s.pendingTrust){
+  contact.name=name;sendMsg(savePair(s,contact)?'trustYes':'trustNo',contact.id);
+ }
+};
+$('forget').onclick=()=>{
+ const c=dialogState.contact;
+ if(!confirm('Forget '+c.name+'? To reconnect, pair again on the same Wi-Fi.'))return;
+ if(!persistContacts(contacts.filter(t=>t!==c)))notice('Could not remove this device.',true);
+ closeTrust();editing=false;watchHome();
+};
+function trustMessage(m){
+ const s=session;
+ if(!s?.canRemember||s.remembered||s.contact)return;
+ if(m.type==='trustAsk'){
+  if(!keyOK(m.secret)||job||s.pendingTrust||document.hidden||document.querySelector('dialog[open]')||contacts.length>=6){sendMsg('trustNo',m.id);return}
+  const req={id:m.id,secret:m.secret,side:1,name:s.name};
+  beginTrust(s,req);trustPanel('incoming',req);return;
+ }
+ const req=s.pendingTrust;if(!req||req.id!==m.id||req.side!==0)return;
+ if(m.type==='trustYes')savePair(s,req);
+ else if(m.type==='trustNo')clearTrust(s,'Device was not saved. Ask again when both screens are ready.');
+}
+function renderSaved(){
+ const has=contacts.length>0;
+ visible('savedPanel',has);visible('intro',!has);
+ label('manage',editing?'Done':'Edit');
+ const list=$('savedList');list.replaceChildren();
+ contacts.forEach(c=>{
+  const w=watchers.find(w=>w.contact===c),online=!!w?.peer;
+  const b=element('button','','device'+(online?' online':''));
+  b.disabled=!editing&&!online;
+  const badge=element('span','','deviceIcon');badge.append(icon('phone'));
+  const info=element('span','','deviceName');
+  info.append(element('strong',c.name),element('small',editing?'Rename or forget':online?'Online · Tap to connect':w?.status||'Offline'));
+  b.append(badge,info,icon(editing?'edit':'send'));
+  b.onclick=()=>{if(editing)trustPanel('edit',c);else if(online)adopt(w)};
+  list.append(b);
+ });
+}
+function leaveRoom(n){
+ if(!n.url||!n.joined)return;n.joined=false;
+ fetch(n.url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:n.token,action:'leave',...n.scope}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+}
+let watchPoll=0,watchController=null;
+const batchItem=w=>({token:w.token,...w.scope,joined:!!w.joined});
+function stopWatches(keep){
+ ++watchEpoch;clearTimeout(watchTimer);clearTimeout(watchPoll);
+ watchController?.abort();watchController=null;
+ const left=watchers.filter(w=>w!==keep&&w.joined);
+ watchers=[];
+ if(left.length)fetch(left[0].url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({action:'unwatch',items:left.map(batchItem)}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
+}
+function watchHome(force=false){
+ stopWatches();editing=false;renderSaved();
+ if(!contacts.length||$('home').hidden||document.hidden)return;
+ visible('rescan',true);
+ if(!force&&saved('fd6-watch')==='off'){label('savedStatus','Automatic discovery is off.');return}
+ visible('rescan',false);label('savedStatus','Open FlickDrop on both devices to connect.');
+ const epoch=watchEpoch;
+ watchers=contacts.map(contact=>({contact,token:token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),status:'Checking…',epoch}));
+ renderSaved();
+ watchTimer=setTimeout(()=>{stopWatches();renderSaved();visible('rescan',true);label('savedStatus','Search paused after five minutes.')},300000);
+ watchBatch(epoch,Date.now());
+}
+async function watchBatch(epoch,started){
+ if(epoch!==watchEpoch)return;
+ const list=watchers;
+ let timer,failed=false;
+ try{
+  const url=list[0].url||await readEndpoint();
+  if(!url)throw Error();
+  await Promise.all(list.map(async w=>{
+   w.url=url;
+   if(!w.scope)w.scope={room:hex(await digest(encoder.encode('FlickDrop room v6 '+w.contact.secret))),side:w.contact.side};
+  }));
+  if(epoch!==watchEpoch)return;
+  const controller=watchController=new AbortController();
+  timer=setTimeout(()=>controller.abort(),8500);
+  const r=await fetch(url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'watch',device:deviceType(),items:list.map(batchItem)}),
+   signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error();
+  const {items}=await r.json();
+  if(epoch!==watchEpoch)return;
+  if(!Array.isArray(items)||items.length!==list.length)throw Error();
+  let incoming;
+  for(const [i,w] of list.entries()){
+   const state=items[i];
+   if(!state?.privateRoom||!validNearId(state.id)||!Array.isArray(state.devices)){
+    if(state?.status===410)w.joined=false;
+    w.status='Unable to check';w.peer=null;failed=true;continue;
+   }
+   w.id=state.id;w.joined=true;
+   w.peer=state.devices.find(d=>validNearId(d.id)&&validName(d.name));
+   w.status='Offline';
+   if(!incoming&&state.pair?.phase==='invited'&&!state.pair.first)incoming=[w,state];
+  }
+  if(incoming&&!editing&&!document.querySelector('dialog[open]'))return adopt(...incoming);
+ }catch{
+  if(epoch!==watchEpoch)return;
+  failed=true;
+  for(const w of list){w.peer=null;w.status='Unable to check'}
+ }finally{
+  clearTimeout(timer);if(epoch===watchEpoch)watchController=null;
+ }
+ if(epoch!==watchEpoch)return;
+ label('savedStatus',failed?(list[0].url?'Checking again soon. Make sure the v6.0.1 service is live.':'Set up discovery under Find nearby devices.'):'Open FlickDrop on both devices to connect.');
+ renderSaved();
+ const delay=list.some(w=>w.peer)?3500:failed?12000:Date.now()-started<20000?3000:9000;
+ watchPoll=setTimeout(()=>watchBatch(epoch,started),delay);
+}
+function adopt(w,incoming){
+ if(w.epoch!==watchEpoch||session||near||(!incoming&&!w.peer))return;
+ const peer=w.peer;
+ if(!incoming)requestMotion();
+ stopWatches(w);near=w;page('nearby');notice();lobby();visible('nearPrivacy',false);
+ w.expire=setTimeout(()=>nearError(w,'Connection request expired.'),150000);
+ if(incoming){processState(w,incoming);w.poll=setTimeout(()=>command(w,'poll'),2000);return}
+ const key=token();w.intent={key,first:true,peer:peer.id,name:peer.name};
+ requestPanel('Requesting connection','Waiting for '+w.contact.name+' to accept.',{waiting:true});
+ command(w,'invite',{key,to:peer.id});
+}
+$('manage').onclick=()=>{editing=!editing;renderSaved()};
+$('rescan').onclick=()=>watchHome(true);
+$('autoSaved').checked=saved('fd6-watch')!=='off';
+$('autoSaved').onchange=e=>{save('fd6-watch',e.target.checked?null:'off');if(!$('home').hidden)watchHome()};
+// Use the standard Web Crypto HMAC API to authenticate both DTLS fingerprints
+// and the role of the returning device. A room identifier is never a credential.
+async function deviceProof(s,side,proof){
+ const fps=[s.pc.localDescription.sdp,s.pc.remoteDescription.sdp].map(d=>d.match(/^a=fingerprint:sha-256 ([0-9a-f:]+)/im)?.[1]?.toUpperCase());
+ if(fps.some(f=>!f))throw Error();
+ const key=await crypto.subtle.importKey('raw',encoder.encode(s.contact.secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+ const data=encoder.encode(JSON.stringify(['FlickDrop 6',s.key,side,...fps.sort()]));
+ if(proof!==undefined){
+  if(!keyOK(proof))return false;
+  return crypto.subtle.verify('HMAC',key,Uint8Array.from(proof.match(/../g),v=>parseInt(v,16)),data);
+ }
+ return hex(new Uint8Array(await crypto.subtle.sign('HMAC',key,data)));
+}
+async function authenticateSaved(s){
+ if(s.authStarted)return;
+ s.authStarted=true;
+ try{
+  requestPanel('Checking device','Verifying '+s.contact.name+'…',{waiting:true});
+  const proof=await deviceProof(s,s.contact.side);
+  if(session!==s)return;
+  s.dc.send(JSON.stringify({type:'proof',proof}));s.sentProof=true;
+  if(s.proofOK)trustedOpen(s);
+ }catch{fail(s,'Could not verify this saved device. Pair again using Nearby.')}
+}
+function trustedOpen(s){
+ if(s.open||s!==session)return;
+ stopNearby();finishOpen(s);
+ if(s.earlyFeatures){receive(s.earlyFeatures);s.earlyFeatures=null}
+}
+async function checkSaved(s,data){
+ try{
+  if(typeof data!=='string'||data.length>300)throw Error();
+  if(s.checkingProof){
+   const early=JSON.parse(data);
+   if(early.type==='features'&&early.id===s.key){s.earlyFeatures=data;return}
+   throw Error();
+  }
+  const m=JSON.parse(data);
+  if(m.type!=='proof'||!keyOK(m.proof))throw Error();
+  s.checkingProof=true;
+  if(!await deviceProof(s,1-s.contact.side,m.proof))throw Error();
+  if(session!==s)return;
+  s.proofOK=true;if(s.sentProof)trustedOpen(s);
+ }catch{fail(s,'The device did not match the saved pairing. Reconnect using Nearby.')}
+}
+
 // Appearance follows the OS until the user chooses light or dark. Preferences stay local.
 const themeQuery=window.matchMedia('(prefers-color-scheme: dark)');
 let themeChoice=['light','dark','system'].includes(saved('fd-theme'))?saved('fd-theme'):'system';
@@ -14124,6 +14408,7 @@ const validName=s=>typeof s==='string'&&/^(iPhone|iPad|Android|Computer) [0-9A-F
 const endpointPath='/.netlify/functions/discovery';
 const displayStatus=s=>label('nearStatus',s);
 function lobby(){
+ visible('nearPrivacy',!near?.contact);
  visible('nearLobby',true);visible('nearRequest',false);label('nearTag','Nearby mode');
 }
 function requestPanel(title,description,{buttons=false,waiting=false,code=false}={}){
@@ -14136,9 +14421,7 @@ function stopNearby(){
  if(!n)return;
  clearTimeout(n.poll);clearTimeout(n.expire);
  n.controller?.abort();
- if(n.url&&n.joined){
-  fetch(n.url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:n.token,action:'leave'}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
- }
+ leaveRoom(n);
 }
 async function readEndpoint(){
  const local=endpointOf(saved('fd5-endpoint')||'');
@@ -14195,20 +14478,22 @@ function renderDevices(n,devices){
 }
 function nearError(n,message){
  if(near!==n)return;
+ if(n.contact){reset(message,true);return}
  if(session?.nearby)return fail(session,message);
  stopNearby();page('nearby');lobby();visible('myDevice',false);visible('rememberRow',false);
  $('deviceList').replaceChildren();displayStatus(message);visible('nearRetry',true);
 }
 function enqueue(n,action,fields={}){
- if(near!==n)return Promise.reject(Error('Discovery stopped'));
+ const stopped=()=>near!==n&&(!n.contact||n.epoch!==watchEpoch);
+ if(stopped())return Promise.reject(Error('Discovery stopped'));
  const run=async()=>{
-  if(near!==n)throw Error('Discovery stopped');
+  if(stopped())throw Error('Discovery stopped');
   const controller=n.controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),8500);
   try{
-   const r=await fetch(n.url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:n.token,action,...fields}),signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+   const r=await fetch(n.url+endpointPath,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:n.token,action,...fields,...n.scope}),signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
    if(!r.ok){const e=Error('Discovery unavailable');e.status=r.status;throw e}
-   const data=await r.json();if(near!==n)throw Error('Discovery stopped');return data;
+   const data=await r.json();if(stopped())throw Error('Discovery stopped');return data;
   }finally{clearTimeout(timer);if(n.controller===controller)n.controller=null}
  };
  const next=n.chain.then(run);n.chain=next.catch(()=>{});return next;
@@ -14219,19 +14504,28 @@ async function command(n,action,fields={}){
  clearTimeout(n.poll);
  try{
   const state=await enqueue(n,action,fields);
-  if(near===n&&n.commands===1)processState(n,state);
+  if(near===n&&n.commands===1){
+   n.failures=0;n.hasPeers=!!state.devices?.length;processState(n,state);
+  }
  }catch(e){
   if(near!==n)return;
+  // Retrying a read is safe. Never replay an invitation or approval.
+  if(action==='poll'&&(!e.status||e.status>=500)&&(n.failures||0)<2){n.failures=(n.failures||0)+1;return}
+  if(n.contact){reset('Saved device unavailable. Open FlickDrop on both screens and retry.',true);return}
   if(e.status===409&&['invite','accept','decline','cancel'].includes(action)){
    if(session?.nearby){fail(session,'That connection has expired. Please try again.');return}
    n.intent=null;lobby();notice('The other device is busy or has left. Try again.',true);
   }else nearError(n,e.status===410?'Discovery session expired. Tap Try again.':'Discovery service unavailable. Try again or use QR pairing.');
  }finally{
   n.commands--;
-  if(near===n&&!n.commands){clearTimeout(n.poll);n.poll=setTimeout(()=>command(n,'poll'),n.intent||session?.nearby?1400:3400)}
+  if(near===n&&!n.commands){
+   const delay=n.failures?2000*n.failures:n.intent||session?.nearby?1400:n.hasPeers||Date.now()-n.started<20000?3000:9000;
+   clearTimeout(n.poll);n.poll=setTimeout(()=>command(n,'poll'),delay);
+  }
  }
 }
 async function startNearby(){
+ visible('nearPrivacy',true);
  reset();page('nearby');lobby();visible('nearRetry',false);visible('myDevice',false);visible('rememberRow',false);$('deviceList').replaceChildren();
  displayStatus('Connecting to discovery service…');
  const n=near={token:token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),joined:false};
@@ -14239,7 +14533,13 @@ async function startNearby(){
  if(!url){displayStatus('Nearby mode needs one-time service setup. QR pairing is ready to use.');visible('nearRetry',true);showSetup();return}
  n.url=url;
  // Bounded sessions avoid leaving discovery running unattended or exhausting a free quota.
- n.expire=setTimeout(()=>nearError(n,'Discovery paused after 5 minutes. Tap Try again.'),300000);
+ n.started=Date.now();
+ const expireSearch=()=>{
+  if(near!==n)return;
+  if(n.intent||session?.nearby){n.expire=setTimeout(expireSearch,15000);return}
+  nearError(n,'Discovery paused after 5 minutes. Tap Try again.');
+ };
+ n.expire=setTimeout(expireSearch,300000);
  command(n,'join',{device:deviceType()});
 }
 function processState(n,state){
@@ -14248,6 +14548,9 @@ function processState(n,state){
  label('myName',state.name);visible('myDevice',true);visible('rememberRow',true);$('rememberNear').checked=saved('fd5-auto')==='yes';
  const p=state.pair;
  if(p&&(!validNearKey(p.key)||!validNearId(p.peer)||!validName(p.name)))return nearError(n,'Invalid connection request.');
+ if(n.contact&&(!p||['declined','cancelled','expired','unavailable'].includes(p.phase))){
+  if(!session?.negotiated)reset(p?.phase==='declined'?'Connection declined.':'Device unavailable. Try again.',true);return;
+ }
  if(p&&session?.nearby&&session.key!==p.key)return;
  if(p&&n.intent&&p.key!==n.intent.key)return;
  const terminal=p&&['declined','cancelled','expired','unavailable'].includes(p.phase);
@@ -14265,7 +14568,7 @@ function processState(n,state){
  }
  if(n.ignored.has(p.key))return;
  if(p.phase==='invited'&&!p.first&&!n.intent){
-  n.intent=p;requestPanel('Connection request',p.name+' wants to connect. Accept only if you recognise this device.',{buttons:true});
+  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+' wants to connect. Accept only if you recognise this device.',{buttons:true});
   return;
  }
  if(p.phase==='invited')return;
@@ -14274,60 +14577,63 @@ function processState(n,state){
  if(!p.first&&p.phase==='offered'&&!session){createNearbyPeer(n,p);return}
  if(p.first&&p.phase==='answered'&&session?.nearby&&!session.remoteApplied){
   const s=session;s.remoteApplied=true;
-  if(!validSDP(p.sdp))return fail(s,'Invalid reply.');
+  if(!validSDP(p.sdp,!!n.contact))return fail(s,'Invalid reply.');
   s.negotiated=true;
   s.pc.setRemoteDescription({type:'answer',sdp:p.sdp}).catch(()=>fail(s,'The reply could not be applied.'));
  }
 }
 $('nearAccept').onclick=()=>{
  const n=near,p=n?.intent;if(!p||p.first)return;
+ if(n.contact)requestMotion();
  requestPanel('Connecting…','Waiting for the other device to establish a direct link.',{waiting:true});
  command(n,'accept',{key:p.key});
 };
 $('nearDecline').onclick=()=>{
  const n=near,p=n?.intent;if(!p)return;
+ if(n.contact){enqueue(n,'decline',{key:p.key}).catch(()=>{}).finally(()=>{if(near===n)reset('Connection declined.')});return}
  n.ignored.add(p.key);n.intent=null;lobby();notice('Connection declined.');
  command(n,'decline',{key:p.key});
 };
 $('nearCancel').onclick=()=>{
  const n=near,s=session,p=n?.intent;
  if(s?.nearby){fail(s,'Connection cancelled.');return}
- if(!p)return reset();
+ if(!p||n.contact)return reset();
  n.ignored.add(p.key);n.intent=null;lobby();
  command(n,'cancel',{key:p.key});
 };
-function validSDP(s){
+function validSDP(s,remote=false){
  return typeof s==='string'&&s.length<=16384&&/^v=0\r?\n/.test(s)&&(s.match(/^m=/gm)||[]).length===1&&
  /^m=application \d+ UDP\/DTLS\/SCTP webrtc-datachannel\r?$/m.test(s)&&
  /^a=fingerprint:sha-256 (?:[0-9A-F]{2}:){31}[0-9A-F]{2}\r?$/im.test(s)&&
- /^a=candidate:/m.test(s)&&s.split(/\r?\n/).every(l=>!l.startsWith('a=candidate:')||/ typ host( |$)/.test(l));
+ /^a=candidate:/m.test(s)&&s.split(/\r?\n/).every(l=>!l.startsWith('a=candidate:')||(remote?/ typ (?:host|srflx)( |$)/:/ typ host( |$)/).test(l));
 }
 async function createNearbyPeer(n,p){
  if(near!==n||session)return;
- const s=session={nearby:true,first:p.first,key:p.key,name:p.name,open:false,pc:null,dc:null,negotiated:false};
- requestPanel('Connecting…','Establishing a direct link over your Wi-Fi.',{waiting:true});
- timeout(s,75000,'Direct connection failed. Try QR pairing on the same Wi-Fi.');
+ const s=session={nearby:true,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
+ const unavailable=n.contact?'No direct route. Try a different network or Nearby on the same Wi-Fi. No files were relayed.':'Direct Wi-Fi connection failed. Try again on the same trusted network.';
+ requestPanel('Connecting…',n.contact?'Finding a direct route to '+n.contact.name+'…':'Establishing a direct link over your Wi-Fi.',{waiting:true});
+ timeout(s,75000,unavailable);
  try{
-  const pc=s.pc=new RTCPeerConnection({iceServers:[]});
+  const pc=s.pc=new RTCPeerConnection({iceServers:n.contact?[{urls:'stun:stun.cloudflare.com:3478'}]:[]});
   pc.onconnectionstatechange=pc.oniceconnectionstatechange=()=>{
    if(s!==session)return;
    const states=[pc.connectionState,pc.iceConnectionState];clearTimeout(s.lost);
-   if(states.includes('failed'))fail(s,'Direct Wi-Fi connection failed. Try QR pairing.');
-   else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'Connection interrupted.'),7000);
+   if(states.includes('failed'))fail(s,unavailable);
+   else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'Connection interrupted.'),30000);
   };
   if(s.first)attach(s,pc.createDataChannel('flickdrop4',{ordered:true}));
   else{
-   if(!validSDP(p.sdp))throw Error('Invalid offer.');
+   if(!validSDP(p.sdp,!!n.contact))throw Error('Invalid offer.');
    pc.ondatachannel=e=>attach(s,e.channel);
    await pc.setRemoteDescription({type:'offer',sdp:p.sdp});
   }
   await pc.setLocalDescription(await (s.first?pc.createOffer():pc.createAnswer()));
   await gather(pc);
   if(s!==session||near!==n)return;
-  const sdp=pc.localDescription.sdp;if(!validSDP(sdp))throw Error('No usable local address. Check Wi-Fi access.');
+  const sdp=pc.localDescription.sdp;if(!validSDP(sdp,!!n.contact))throw Error('No usable local address. Check Wi-Fi access.');
   if(!s.first)s.negotiated=true;
   command(n,s.first?'offer':'answer',{key:s.key,sdp});
- }catch(e){if(s===session)fail(s,'Could not connect directly. Try again on the same Wi-Fi or use QR pairing.')}
+ }catch(e){if(s===session)fail(s,unavailable)}
 }
 async function confirmCode(s){
  if(s.codeStarted)return;s.codeStarted=true;
@@ -14345,7 +14651,7 @@ async function confirmCode(s){
 }
 $('matchYes').onclick=()=>{
  const s=session;if(!s?.nearby||!s.code||s.mine)return;
- s.mine=true;$('matchYes').disabled=true;$('matchYes').textContent='Waiting for the other device…';
+ requestMotion();s.mine=true;$('matchYes').disabled=true;$('matchYes').textContent='Waiting for the other device…';
  try{s.dc.send(JSON.stringify({type:'verified',key:s.key}));maybeVerified(s)}catch{fail(s,'Connection lost during verification.')}
 };
 function verifyMessage(s,data){
@@ -14359,7 +14665,8 @@ function maybeVerified(s){
 }
 
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden)disarmMotion();
+ if(document.hidden){disarmMotion();stopWatches()}
+ if(!document.hidden&&!session&&!near&&!$('home').hidden)watchHome();
  if(document.hidden&&drag)returnCard();
  if(document.hidden&&near&&!session){stopNearby();page('home');}
  if(!document.hidden)startArmedMotion();
@@ -14367,7 +14674,7 @@ document.addEventListener('visibilitychange',()=>{
   $('camera').play().catch(()=>{if(stream){visible('retry',true);label('pairMsg','Camera paused. Tap Try camera again.')}});
  }
 });
-window.addEventListener('pagehide',()=>{disarmMotion();if(session||near)reset()});
+window.addEventListener('pagehide',()=>{stopWatches();disarmMotion();if(session||near)reset()});
 if(!window.isSecureContext||!window.RTCPeerConnection||!crypto.subtle){
  label('homeNote','Open the HTTPS website in Safari to pair. A file preview cannot connect.');
  $('show').disabled=$('join').disabled=$('find').disabled=true;
@@ -14387,7 +14694,9 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
  .catch(()=>label('offline','Offline setup unavailable. Keep this page open.'));
 }else label('offline','Offline setup unavailable in this browser.');
 loadSharedLink();window.addEventListener('hashchange',loadSharedLink);
-if(window.isSecureContext&&window.RTCPeerConnection&&crypto.subtle&&saved('fd5-auto')==='yes'&&!document.hidden)startNearby();
+if(window.isSecureContext&&window.RTCPeerConnection&&crypto.subtle&&!document.hidden){
+ if(contacts.length)watchHome();else if(saved('fd5-auto')==='yes')startNearby();
+}
 })();
 </script>
 </body></html>
