@@ -268,7 +268,7 @@ button,a{transition:transform .15s}
 .pick{flex-wrap:wrap}
 .pick button{flex:1 1 85px}
 
-.homeLink{margin-top:10px}
+
 .needsUpdate{color:var(--violet);font-weight:700}
 .linkArrivalCard{padding:24px 16px;display:flex;align-items:center;flex-direction:column;gap:8px;width:100%;min-width:0}
 .linkArrivalIcon{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:var(--surface);color:var(--violet);margin-bottom:8px}
@@ -406,11 +406,109 @@ progress::-moz-progress-bar{border-radius:12px}
 @keyframes deal{from{opacity:.45;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){#card.deal{animation:deal .23s cubic-bezier(.2,.75,.25,1)}}
 @media(max-width:365px){#scopes button{font-size:13px}#scopes .icon,.sendActions #send .icon{display:none}.sendActions{gap:6px}.deckHeading{gap:6px}.aim{font-size:13px}}
+
+#testSound{min-height:44px;margin-top:10px}
+#soundStatus:empty{display:none}
+.choice,.shareButtons{display:flex;gap:9px;margin:14px 0 0}
+.shareButtons>*{flex:1}
+#shortUrl,#textInput{width:100%;box-sizing:border-box;display:block;font:inherit;margin-top:20px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px;resize:vertical}
+#shortUrl{text-align:center;color:var(--violet);font-weight:700}
+#textError,#shareResult{margin-top:10px;overflow-wrap:anywhere}
+#textError:empty,#shareResult:empty{display:none}
+#scopeHint{margin:10px auto 0;max-width:310px;font-size:12px;line-height:1.5}
+#recovery{margin-bottom:12px;padding:14px 18px;text-align:left}
+#recoverInfo{margin:4px 0 12px}
+#dropZone{position:fixed;inset:12px;z-index:1000;display:grid;place-items:center;pointer-events:none;background:var(--surface);opacity:.95;border:3px dashed var(--violet);border-radius:24px;color:var(--violet);font-size:19px;font-weight:800}
+#dropZone .icon{display:block;margin:0 auto 16px;width:52px;height:52px}
+#peerIcon{display:flex;color:var(--violet)}
+#peerIcon .icon{height:23px;width:23px}
+.connected .connectionIdentity{gap:7px}
+.connected .dot{margin:0;flex:none}
+.interrupted .dot{background:#efaa39;box-shadow:none}
+.interrupted #peer{color:var(--muted)}
+#rate{margin:0 0 12px;font-variant-numeric:tabular-nums;color:var(--violet)}
+#stats{margin-bottom:9px}
+#activity progress{height:9px}
+.deckHeading{gap:6px}
+.deckHeading button{width:38px;min-width:38px;height:38px;min-height:38px}
+#nextCard svg{transform:rotate(180deg)}
+#chosen.stacked .aim{font-size:13px}
+#chosen.stacked #aim .icon{display:none}
+#position{padding-inline:8px}
+.queueItem button.itemName{flex:1;overflow:hidden;white-space:nowrap;min-width:0;text-overflow:ellipsis;text-align:left;display:block;font-size:13px;color:var(--text)}
+.queueItem.current .itemName{color:var(--violet);font-weight:800}
+#queueList{max-height:230px;overflow:auto}
+#queueList .round{width:36px;height:36px;min-height:36px}
+.noteBody,.notePreview{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5;font-size:15px;text-align:left;color:var(--text);min-width:0;width:100%;max-height:190px;overflow:auto;user-select:text;-webkit-user-select:text}
+#arrivalPreview .noteBody{padding:16px}
+.noteRow .noteBody{font-size:14px;max-height:140px;color:var(--muted)}
+.notePreview{max-height:160px;overflow:hidden;padding:8px;pointer-events:none}
+#sendBox .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#sendBox .pick button{min-width:0;flex-direction:column;gap:4px;font-size:13px;padding:10px 1px;border-radius:16px;margin:0}
+#sendBox .pick svg{width:21px;height:21px}
+@media(max-width:370px){.brand{gap:5px;font-size:19px}.brand svg{width:30px;height:30px}.headerActions{gap:4px}.headerActions .round{width:38px;min-width:38px}.deckHeading{gap:4px}#chosen.stacked .aim{font-size:12px}#peerIcon{display:none}}
+@media(prefers-reduced-motion:no-preference){#recovery:not([hidden]),#shareDialog[open],#textDialog[open]{animation:deal .2s ease-out}}
+.creditLine{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+footer .creditLine small{margin:0;font-size:11px}
+.creditLine .copyright::before{content:'·';margin-right:6px}
+#myRequest{width:fit-content;max-width:100%;margin:16px auto;gap:4px;padding:8px 15px;border-radius:22px}
+#trustBar{margin:-4px 0 5px}
+#remember{margin:auto;background:transparent;width:fit-content;min-height:44px;font-size:13px;padding:6px 10px}
+#remember .icon{width:16px;height:16px}
+#physical{display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 9px;padding:8px 0 0;margin:12px 0 0;border-color:var(--line)}
+#physical #physicalArm{width:auto;border:0;min-height:40px;background:transparent;padding:6px 3px;font-size:13px;gap:5px;color:var(--muted)}
+#physical #physicalArm[aria-pressed=true]{color:var(--violet)}
+#physicalArm svg{width:17px;height:17px}
+#physical #physicalStatus{font-size:12px;max-width:100%;text-wrap:balance}
+#chosen+.pick{margin-top:12px}
+#card.poised .grip{background:var(--violet);opacity:.9;box-shadow:0 0 10px #8059ff52}
+#card.poised{border-color:color-mix(in srgb,var(--violet) 30%,var(--line))}
+#card .grip{transition:opacity .2s,background .2s,box-shadow .2s}
+#card.fly{transition:transform .235s cubic-bezier(.4,.04,.69,.56),opacity .2s .035s}
+#guide .helpTopics{margin:0 0 18px}
+#guide .helpTopics details{margin:0;border-bottom:1px solid var(--line)}
+#guide .helpTopics summary{font-weight:740;font-size:14px;padding-block:13px}
+#guide .helpTopics p{line-height:1.6;color:var(--muted)}
+#guide #sensorStatus{margin-bottom:14px}
+#guide .prefGroup .check input{appearance:none;-webkit-appearance:none;width:36px;height:22px;border-radius:16px;margin:0 2px 0 0;background:var(--muted);cursor:pointer;position:relative}
+#guide .prefGroup .check input:checked{background:var(--violet)}
+#guide .prefGroup .check input::before{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;background:white;border-radius:50%;box-shadow:0 1px 2px #1112;transition:transform .16s}
+#guide .prefGroup .check input:checked::before{transform:translateX(14px)}
+#guide .check{cursor:pointer}
+#guide #testSound{min-height:42px;font-size:13px;margin:0 auto 8px}
+@media(forced-colors:active){#guide .prefGroup .check input{appearance:auto}#guide .prefGroup .check input::before{display:none}}
+@media(hover:hover){#remember:hover,#physical #physicalArm:hover{background:var(--lilac)}.primary:hover{filter:brightness(1.06)}}
+@media(min-width:760px) and (min-height:560px){
+ main:has(>#desk:not([hidden]) #sendBox:not([hidden])){width:min(100%,800px)}
+ #sendBox{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;align-items:center;column-gap:clamp(22px,4vw,42px);padding:24px 30px}
+ #sendBox #empty,#sendBox #chosen{grid-area:1/1/5/2;min-width:0}
+ #sendBox .pick{grid-area:2/2;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+ #sendBox .pick button{min-height:78px;gap:7px;font-size:14px}
+ #sendBox .pick svg{width:24px;height:24px}
+ #sendBox #sample{grid-area:4/2;align-self:start;font-size:13px}
+ #sendBox #limit{grid-area:3/2;font-size:12px}
+ #sendBox #empty p{margin-bottom:0}
+ #sendBox #preview img{height:clamp(110px,22svh,215px)}
+ #sendBox #card{margin:12px auto 16px}
+ #desk #activity,#arrival,#inbox{max-width:536px;margin-inline:auto}
+}
+@media(max-height:780px) and (min-width:760px){header,footer{padding-block:12px}}
+@media(prefers-reduced-motion:reduce){#card,#card .grip,#guide .check input::before{transition:none!important}}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
-FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round" aria-label="Switch appearance" data-icon="moon"></button><button id="help" class="round" aria-label="Help and preferences" data-icon="help"></button></div></header>
+FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" data-icon="share" aria-label="Share FlickDrop" title="Share FlickDrop"></button><button id="themeToggle" class="round" aria-label="Switch appearance" data-icon="moon"></button><button id="help" class="round" aria-label="Help and preferences" data-icon="help"></button></div></header>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">Share FlickDrop</h2><button class="round" id="shareClose" data-icon="x" aria-label="Close"></button></div>
+<input id="shortUrl" readonly aria-label="FlickDrop website address" type="text" dir="ltr">
+<div class="row shareButtons"><button id="copyApp" class="soft" data-icon="copy">Copy link</button><button class="primary" data-icon="share" id="nativeApp" hidden>Share</button></div>
+<small role="status" id="shareResult"></small></dialog>
+<dialog id="textDialog" aria-labelledby="newText"><div class="row"><h2 id="newText">Text &amp; paste</h2><button id="textClose" class="round" data-icon="x" aria-label="Close"></button></div>
+<textarea id="textInput" rows="5" maxlength="65536" aria-label="Text or link" placeholder="Type a note or paste text, a link or a photo"></textarea>
+<small id="textError" role="status"></small><div class="row shareButtons"><button id="readPaste" class="soft" data-icon="copy">Paste</button><button id="textAdd" class="primary">Add text</button></div></dialog>
 <main>
+<div id="recovery" class="panel" hidden><div class="row"><strong id="recoverTitle"></strong><button class="round" id="discard" aria-label="Discard unsent items" data-icon="x"></button></div><small id="recoverInfo"></small><button id="restore" class="soft" hidden>Restore selection</button></div>
+<div id="dropZone" hidden><div data-icon="folder">Drop to add to your selection</div></div>
 <div id="pendingLink" class="panel pendingLink" hidden><div class="row"><strong>Link ready to send</strong><button id="pendingClear" class="round" data-icon="x" aria-label="Discard shared link"></button></div><p id="pendingLinkText"></p><small>Connect to a device, then flick or tap Send.</small></div>
 <section id="home" class="panel">
 <div id="savedPanel" hidden>
@@ -441,10 +539,10 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </svg>
 </div>
 <h1>Pair your devices</h1>
-<p>Flick photos, links and files straight to another screen.</p></div>
-<div class="homeActions"><button id="find" class="primary" data-icon="radar">Find devices</button>
-<button id="homeLink" class="soft homeLink" data-icon="link">Prepare a link</button><div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
-<small class="homePrivacy">QR mode works without a discovery service.</small></div>
+<p>Flick photos, files, links and text to another screen.</p></div>
+<div class="homeActions"><button id="find" class="primary" data-icon="radar">Find devices</button><small id="scopeHint"></small>
+<div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
+</div>
 <div class="note" id="homeNote" role="status"></div>
 </section>
 <dialog id="acrossDialog" aria-labelledby="acrossTitle">
@@ -467,17 +565,17 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
   <div id="myDevice" class="self" hidden><span class="dot"></span><span>You are <strong id="myName"></strong></span></div>
   <small id="timeLeft" hidden></small>
   <div id="deviceList" aria-label="Available devices"></div>
-  <label id="rememberRow" class="check" hidden><input id="rememberNear" type="checkbox"> Open nearby mode automatically next time</label>
+  
   <button id="nearRetry" class="soft" hidden>Try again</button>
   
   <button id="nearSettings" class="link">Discovery settings</button>
  </div>
  <div id="nearRequest" hidden>
-  <div class="requestIcon" data-icon="send"></div>
+  <div class="self" id="myRequest" hidden>You are <strong id="requestName"></strong></div>
   <h1 id="requestTitle"></h1><p id="requestText"></p>
   <div id="requestButtons" class="row" hidden><button class="soft" id="nearDecline">Decline</button><button class="primary" id="nearAccept">Accept</button></div>
   <div class="spinner" id="nearWait" hidden></div>
-  <div id="checkBox" hidden><div class="matchCode" id="matchCode">•••• ••••</div><p>Check all eight digits on both screens, or compare by voice with the person you know. Cancel if they differ.</p><button id="matchYes" class="primary">Codes match</button></div>
+  <div id="checkBox" hidden><div class="matchCode" id="matchCode">•••• ••••</div><p>Compare all eight digits. Cancel if they differ.</p><small id="receiveReminder"></small><button id="matchYes" class="primary">Codes match</button></div>
   <button id="nearCancel" class="link">Cancel</button>
  </div>
  <div id="nearPrivacy" class="privacyNote" data-icon="lock"><span id="privacyText">Nearby lists devices sharing your public network address. QR pairing stays entirely local.</span></div>
@@ -507,14 +605,14 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <button id="restart" class="soft" hidden>Start again</button>
 </section>
 <section id="desk" hidden>
-<div class="row connected"><div class="row connectionIdentity"><span class="dot" aria-hidden="true"></span><div class="connectionText"><strong id="peer">Connected</strong><small id="peerCapabilities">Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
+<div class="row connected"><div class="row connectionIdentity"><span class="dot" aria-hidden="true"></span><span id="peerIcon"></span><div class="connectionText"><strong id="peer">Connected</strong><small id="peerCapabilities">Direct connection</small></div></div><button id="leave" class="link">Disconnect</button></div>
 <div id="trustBar" hidden><button id="remember" class="soft" data-icon="lock">Remember this device</button><small role="status" id="trustStatus"></small></div>
-<label id="instantRow" class="instant check"><input id="instantReceive" type="checkbox"><span><strong>Instant receive</strong><small>Accept files from this connected device for this session only.</small></span></label>
+
 <div id="arrival" class="panel arrival" hidden><div class="row"><span class="tag">Received</span><button id="arrivalDismiss" class="round" data-icon="x" aria-label="Dismiss preview"></button></div><div id="arrivalPreview"></div><strong id="arrivalName"></strong><button id="arrivalSave" class="primary" data-icon="folder">Save received file</button><div id="arrivalLinkActions" hidden><a id="arrivalOpen" class="primary" target="_blank" rel="noopener noreferrer" data-icon="link">Open link</a><div class="row arrivalSecondary"><button id="arrivalCopy" class="soft">Copy link</button><button id="arrivalShare" class="soft" hidden>Share link</button></div></div></div>
 <div id="activity" class="panel" hidden>
 <div class="tag" id="direction"></div><div id="parcel"><div id="package" data-icon="file"></div>
 <h2 id="fileTitle"></h2></div><p id="stats"></p>
-<progress id="progress" max="100" value="0" aria-label="Transfer progress"></progress>
+<small id="rate" hidden></small><progress id="progress" max="100" value="0" aria-label="Transfer progress"></progress>
 <div class="row" id="decide"><button id="refuse" class="soft">Decline</button><button id="accept" class="primary">Accept</button></div>
 <button id="cancel" class="link">Cancel transfer</button>
 </div>
@@ -522,27 +620,26 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <div id="empty">
 <div class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g2" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g2)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
 </div>
-<h1>Ready to flick</h1><p>Choose a photo, file or link. Flick your phone, swipe the card or tap Send.</p></div>
+<h1>Ready to flick</h1><p id="pickHint">Choose or paste an item, then flick up or tap Send.</p></div>
 <div id="chosen" hidden>
-<div class="deckHeading"><span id="position" hidden aria-live="polite"></span><div class="aim" id="aim" data-icon="up">Flick up or right to send</div></div>
+<div class="deckHeading"><button id="previousCard" class="round" data-icon="back" aria-label="Previous item" hidden></button><span id="position" hidden aria-live="polite"></span><div class="aim" id="aim" data-icon="up">Flick up or right to send</div><button id="nextCard" class="round" data-icon="back" aria-label="Next item" hidden></button></div>
 <div id="card" role="group" aria-label="Flick this item up or right">
 <div id="preview"></div><strong id="filename"></strong><small id="filesize"></small><div class="grip"></div>
 </div>
-<details id="queuedDetails" class="queuedDetails" hidden><summary>Review selected files</summary><div id="queueList"></div></details>
+<details id="queuedDetails" class="queuedDetails" hidden><summary>Review &amp; reorder</summary><div id="queueList"></div></details>
 <div class="row sendActions"><button id="remove" class="round" data-icon="x" aria-label="Remove current item" title="Remove current item"></button><button id="sendAll" class="soft" hidden>Send all</button><button id="send" class="primary" data-icon="send">Send</button></div>
 <small id="batchHint" class="batchHint" hidden></small>
 <div id="physical" class="physical">
 <button id="physicalArm" class="soft" data-icon="motion" aria-pressed="false"><span id="physicalLabel">Physical flick</span></button>
-<small id="physicalStatus" role="status">Use a gentle wrist flick instead of swiping.</small>
-<div id="motionMeter" class="motionMeter" hidden><div id="motionLevel"></div></div>
-<small id="sensorStatus" hidden></small>
+<small id="physicalStatus" role="status">Hold still briefly, then flick your wrist.</small>
+
 </div>
 </div>
-<div class="row pick"><button id="choosePhotos" class="soft" data-icon="photo">Photos</button><button id="chooseFiles" class="soft" data-icon="folder">Files</button><button id="chooseLink" class="soft" data-icon="link">Link</button></div>
+<div class="row pick"><button id="choosePhotos" class="soft" data-icon="photo">Photos</button><button id="chooseFiles" class="soft" data-icon="folder">Files</button><button id="chooseLink" class="soft" data-icon="link">Link</button><button id="chooseText" class="soft" data-icon="text">Text</button></div>
 <input id="pictures" type="file" accept="image/*,video/*" multiple hidden>
 <input id="files" type="file" multiple hidden>
 <button class="link" id="sample">Try a sample picture</button>
-<small id="limit">Up to 40 files · 100 MiB per batch</small>
+<small id="limit">Up to 40 items · 100 MiB per batch</small>
 </div>
 </section>
 <div id="notice" role="status" hidden></div>
@@ -553,7 +650,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.3</small><small class="copyright" id="copyright">c. 2027 AP</small></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><div class="creditLine"><small class="version">v6.3.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -568,28 +665,35 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <p id="trustDescription"></p><label for="nickname">Name on this screen</label><input id="nickname" maxlength="32" autocomplete="off" type="text">
 <p id="trustNote">Save only devices you control. On future visits, Netlify checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
-<dialog id="guide"><div class="row"><h2>Using FlickDrop</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
+<dialog id="guide"><div class="row"><h2>Settings &amp; help</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
 <div class="preferences">
  <div class="prefGroup"><label class="prefHeading" for="themeSelect">Appearance</label><select id="themeSelect"><option value="system">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
- <div class="prefGroup"><h3 class="prefHeading">Connection and gestures</h3>
- <label class="check soundCheck" id="autoRow"><input id="autoFlick" type="checkbox"><span>Automatic physical flick<small>After connecting, a gentle wrist flick sends the item on the card. Allow motion if asked.</small></span></label>
+ <div class="prefGroup"><h3 class="prefHeading">Connections</h3>
+ <label class="check soundCheck"><input id="globalMode" type="checkbox"><span>Search any network<small>Your label is public for two minutes when you search. Turn off for Nearby only.</small></span></label>
+ <label class="check soundCheck"><input id="instantReceive" type="checkbox"><span>Instant receive<small>Receive items after pairing. Turn off to approve each transfer.</small></span></label>
+ <label class="check soundCheck" id="autoRow"><input id="autoFlick" type="checkbox"><span>Automatic physical flick<small>Flick your wrist to send the item on the card.</small></span></label>
  <label class="check soundCheck"><input id="autoSaved" type="checkbox"><span>Find saved devices on launch<small>Checks for up to five minutes while this page is open.</small></span></label></div>
- <div class="prefGroup"><h3 class="prefHeading">Feedback</h3><small>A short whoosh plays when you send. Your device volume and browser control playback.</small><small id="hapticStatus"></small></div>
+ <div class="prefGroup"><h3 class="prefHeading">Transfers</h3>
+ <label class="check soundCheck"><input id="retain" type="checkbox"><span>Keep unsent items<small>Restore them after a dropped connection while this page stays open.</small></span></label>
+ <label class="check soundCheck" id="wakeRow"><input id="stayAwake" type="checkbox"><span>Keep screen awake during transfers</span></label>
+ <label class="check soundCheck"><input id="soundOn" type="checkbox"><span>Send sound</span></label><button class="soft" id="testSound" data-icon="send">Test sound</button><small id="soundStatus" role="status"></small><label class="check soundCheck" id="hapticRow"><input id="vibration" type="checkbox"><span>Vibration</span></label></div>
 </div>
-<h3>Find devices</h3><p>Tap Find devices on both screens. Nearby looks for devices sharing your public network address for up to five minutes. If you use different networks or can’t see a device, choose Any network and tap Show my device on both screens.</p>
+<div class="helpTopics"><details><summary>Find devices</summary><p>Tap Find devices on both screens. The green “You are” label is what others see during your search. Saved nicknames are private to each browser. Any network is the default. For a local search, turn off Search any network before you tap Find devices. Nearby uses your public network address for up to five minutes.</p>
 <p>Any network makes your temporary label visible to everyone using this service for two minutes. A disconnected device can take 25 seconds to disappear. Check the label, accept only expected requests, then compare all eight digits on both devices before confirming.</p>
 <p>Netlify coordinates discovery. Any network and saved devices use Cloudflare STUN to help find a direct route. Some networks block direct transfers. Try the same Wi-Fi if that happens.</p>
-<h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
-<h3>Send one or all</h3><p>Choose several photos or files in one go. Flick your wrist, swipe the card up or right, or tap Send to send the item shown. After delivery, the next card appears. Send all sends everything left together. Review selected files lets you remove items before sending.</p>
-<p>For consecutive flicks, turn on Instant receive on the receiving device if you trust the sender. It accepts incoming items for this connection only. Keep both screens awake and open.</p>
-<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.3 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Connect once through Find devices. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
-<h3>Physical flick</h3><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p>
-<h3>Save received photos</h3><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
-<h3>Having trouble?</h3><p>Use the same FlickDrop site and discovery mode on both screens. After changing networks, reconnect if the link breaks and resend unfinished items. For QR, use the same Wi-Fi and allow camera and local network access if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
-<h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
-<h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
-<small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>FlickDrop 6.3 · Credits</summary><pre>QR Code Generator 2.0.4
+</details><details><summary>Pair by QR</summary><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
+</details><details><summary>Send one or all</summary><p>Choose several photos or files in one go. Flick your wrist, swipe the card up, or tap Send to send the item shown. With one item, you can also swipe right. After delivery, the next card appears. Send all sends everything left together. Review &amp; reorder lets you remove items before sending.</p>
+<p>Instant receive is on by default. Turn it off under Connections to approve each item or batch. Keep both screens awake and open.</p>
+</details><details><summary>Browse and reorder</summary><p>With multiple items, swipe sideways or use the arrow keys to browse. Flick up to send the visible card. Review &amp; reorder changes the order for Send all.</p>
+</details><details><summary>Text and clipboard</summary><p>Choose Text to type or paste. A single web address becomes a link. You can also paste directly on the connected screen or drop files from a computer. Nothing is sent until you flick or press Send.</p>
+</details><details><summary>Interrupted transfers</summary><p>Keep the page open to retain unsent items. Reconnect, confirm the recipient and restore your selection. Check what arrived before resending. Progress shows estimated speed and time left. Where supported, FlickDrop keeps the screen awake during a transfer.</p>
+</details><details><summary>Send a link</summary><p>Choose Link after pairing or paste a web address. The receiver chooses whether to open it.</p></details><details><summary>My devices</summary><p>Connect once through Find devices. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
+</details><details><summary>Physical flick</summary><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p><small id="sensorStatus" hidden></small>
+</details><details><summary>Save received photos</summary><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
+</details><details><summary>Having trouble?</summary><p>Use the same FlickDrop site and discovery mode on both screens. After changing networks, reconnect if the link breaks and resend unfinished items. For QR, use the same Wi-Fi and allow camera and local network access if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
+</details><details><summary>What stays private?</summary><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
+</details><details><summary>On your Home Screen</summary><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p></details></div><small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
+<details><summary>FlickDrop 6.3.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13339,6 +13443,12 @@ var qrcode = function() {
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+ share:'M12 16V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2',
+ copy:'M8 8h12v13H8zM4 16V3h12v2',
+ text:'M4 4h16v4M4 8V4m8 0v16m-4 0h8',
+ tablet:'M4 2h16v20H4zM11 19h2',
+ laptop:'M4 17V4h16v13M2 17h20l-2 3H4Z',
+ down:'M12 3v18m-7-7 7 7 7-7',
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
  computer:'M4 5h16v12H4zM2 20h20',
  radar:'M12 4a8 8 0 1 0 8 8M12 8a4 4 0 1 0 4 4M12 12l8-8M12 12h.01',
@@ -13383,12 +13493,14 @@ $('close').onclick=()=>$('guide').close();
 $('guide').addEventListener('close',()=>startArmedMotion());
 function page(id){
  if(id!=='home')stopWatches();
+ if(id!=='desk'&&id!=='home')visible('recovery',false);
  ['home','nearby','pair','desk'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
 }
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
-let sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
-const links=new WeakMap();
-const MAX_LINK=8192, APP_VERSION='6.3';
+let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
+const links=new WeakMap(), notes=new WeakMap();
+const MAX_NOTE=65536;
+const MAX_LINK=8192, APP_VERSION='6.3.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -13449,12 +13561,18 @@ function panel(step,title,hint,ids=[]){
  ['display','finder','wait','next','retry','restart','photoQR'].forEach(id=>visible(id,ids.includes(id)));
 }
 function reset(reason='',bad=false){
+ releaseAwake();
+ if(session?.open&&bad&&queue.length&&$('retain').checked)heldQueue.push(...queue);
+ cursor=0;
+ for(const id of ['textDialog','linkDialog'])if($(id).open)$(id).close();
+ hideDrop();
+ $('desk').classList.remove('interrupted');
  pausedSearch=null;clearTimeout(wakeTimer);
  stopWatches();closeTrust();clearTimeout(session?.trustTimer);
- const s=session;session=null;motionSession=null;disarmMotion();$('instantReceive').checked=false;hideArrival();stopNearby();stopCamera();hideGhost();
+ const s=session;session=null;motionSession=null;disarmMotion();hideArrival();stopNearby();stopCamera();hideGhost();
  if(s){clearTimeout(s.timer);clearTimeout(s.lost);clearTimeout(s.featureTimer);s.dc?.close();s.pc?.close()}
  $('qr').width=1;clearTimeout(job?.timer);job=null;drag=null;sentAhead=0;queue=[];dropPreview();
- page('home');notice(reason,bad);queueMicrotask(()=>{if(!$('home').hidden&&!near&&!session)watchHome()});
+ page('home');recoverUI();notice(reason,bad);queueMicrotask(()=>{if(!$('home').hidden&&!near&&!session)watchHome()});
 }
 function fail(s,msg){
  if(s!==session)return;
@@ -13480,8 +13598,8 @@ function finishOpen(s){
  s.open=true;
  visible('trustBar',false);visible('remember',true);$('remember').disabled=false;rememberStatus('');
  if(automatic&&motionGranted&&wristSupported)motionSession=s;
- $('instantReceive').checked=false;clearTimeout(s.timer);stopCamera();$('qr').width=1;
- label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');s.peerLinks=null;label('peerCapabilities','Checking link support…');if(pendingLink){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();
+ clearTimeout(s.timer);stopCamera();$('qr').width=1;
+ label('peer',s.name==='Browser'?'Connected':'Connected to '+(s.name||'device'));page('desk');recoverUI();$('peerIcon').replaceChildren(icon(s.contact?.device||deviceIcon(s.name)));s.peerLinks=null;label('peerCapabilities','Checking link support…');if(pendingLink){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();
  announceFeatures(s);
 }
 function announceFeatures(s,attempt=0){
@@ -13493,11 +13611,11 @@ function announceFeatures(s,attempt=0){
  },1000);
 }
 function peerStatus(s){
- label('peerCapabilities',s.peerLinks===true?'Direct links supported'+(s.peerVersion?' · v'+s.peerVersion:''):s.peerLinks===false?'Update other device for links':'Checking link support…');
+ label('peerCapabilities',s.peerLinks===true?($('instantReceive').checked?'Instant receive on':'Approve each transfer'):s.peerLinks===false?'Update other device for links':'Checking link support…');
  $('peerCapabilities').classList.toggle('needsUpdate',s.peerLinks===false);
 }
 function blockedLink(all=false){
- return session?.peerLinks!==true&&(all?queue.some(f=>links.has(f)):links.has(queue[0]));
+ return session?.peerLinks!==true&&(all?queue.some(f=>links.has(f)):links.has(queue[cursor]));
 }
 function attach(s,dc){
  if(session!==s||s.dc||dc.label!=='flickdrop4'||!dc.ordered){dc.close();return}
@@ -13527,6 +13645,7 @@ async function prepare(s,other){
   pc.onconnectionstatechange=pc.oniceconnectionstatechange=()=>{
    if(s!==session)return;
    const states=[pc.connectionState,pc.iceConnectionState];
+   if(s.open)showConnection(s,states);
    clearTimeout(s.lost);
    if(states.includes('failed'))fail(s,'The devices couldn’t connect. Try home Wi-Fi and allow local network access on both devices.');
    else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'The connection was interrupted.'),30000);
@@ -13591,7 +13710,7 @@ async function scan(s){
  }catch{
   if(id!==scanId)return;
   stopCamera();visible('finder',false);visible('retry',true);
-  label('pairMsg','Camera unavailable. Allow the camera in Safari’s website settings or choose a clear photo of the code.');
+  label('pairMsg','Camera unavailable. Allow camera access in your browser or choose a clear photo of the code.');
  }
 }
 $('qrFile').onchange=async e=>{
@@ -13625,6 +13744,8 @@ function sendMsg(type,id,fields={}){
  }catch{if(s)fail(s,'The connection closed during transfer.');return false}
 }
 function activity(title,description,decision=false){
+ hideDrop();visible('rate',false);
+ if(['sending','receive'].includes(job.phase)){job.start=performance.now();keepAwake()}
  disarmMotion();
  visible('activity',true);visible('sendBox',false);visible('decide',decision);
  visible('cancel',!decision);visible('progress',!decision);
@@ -13638,11 +13759,18 @@ function arm(j,ms=45000){
 }
 function progress(j,n){
  const percent=Math.min(100,Math.floor(100*n/Math.max(1,j.size)));
- if(j.percent===percent)return;
+ const elapsed=(performance.now()-j.start)/1000;
+ if(j.percent===percent&&performance.now()-(j.paint||0)<300)return;
+ j.paint=performance.now();
+ if(elapsed>.35&&n>0&&n<j.size){
+  const rate=n/elapsed,seconds=Math.ceil((j.size-n)/rate);
+  visible('rate',true);label('rate',pretty(rate<1024?Math.round(rate):rate)+'/s · about '+(seconds<60?seconds+'s':Math.ceil(seconds/60)+' min')+' left');
+ }else visible('rate',false);
  j.percent=percent;$('progress').value=percent;
  label('stats',pretty(n)+' of '+pretty(j.size)+' · '+percent+'%');
 }
 function finish(message,bad=false,complete=false){
+ releaseAwake();
  clearTimeout(job?.timer);job=null;if(pendingLink&&session?.open&&queue.length<40){queue.push(linkFile(pendingLink));pendingLink=null;visible('pendingLink',false)}render();notice(message,bad,complete);
 }
 function cancel(why){
@@ -13660,17 +13788,17 @@ function acceptFile(instant=false){
 $('accept').onclick=()=>acceptFile(false);
 const clean=name=>name.replace(/[\x00-\x1f\x7f/\\:\u202a-\u202e\u2066-\u2069]/g,'_').replace(/^\.+/,'_').slice(0,240)||'file';
 function launch(direction,all=false){
- if(job||!queue.length||!session?.open||$('trustDialog').open)return;
+ if(job||!queue.length||!session?.open||session.interrupted||document.querySelector('dialog[open]'))return;
  if(all&&(!session.peerBatch||queue.length<2))return;
  if(blockedLink(all)){returnCard();notice(session.peerLinks===null?'Checking whether the other device supports links. Try again in a moment.':'Update FlickDrop on the other device to v5.5 or newer, then reconnect. Your link has not been sent as a file.',true);return}
  disarmMotion();hideGhost();
- const batch=all?queue.map(f=>({name:clean(f.name),size:f.size,...(session.peerLinks&&links.has(f)?{link:1}:{})})):null;
- const total=batch?batch.reduce((n,f)=>n+f.size,0):queue[0].size;
+ const batch=all?queue.map(f=>({name:clean(f.name),size:f.size,...(notes.has(f)?{note:1}:{}),...(session.peerLinks&&links.has(f)?{link:1}:{})})):null;
+ const total=batch?batch.reduce((n,f)=>n+f.size,0):queue[cursor].size;
  if(total>MAX){notice('The selected batch is over 100 MiB. Remove a few files and try again.',true);startArmedMotion();return}
  // A batch is one integrity-checked stream made of the original file bytes.
  // No compression, extra upload or server storage is needed.
- const file=batch?new Blob(queue):queue[0];
- const j=job={id:token(),phase:'wait',file,name:batch?batch.length+' items':links.has(file)?'Website link':clean(file.name),size:total,batch,link:!batch&&session.peerLinks&&links.has(queue[0])};
+ const file=batch?new Blob(queue):queue[cursor];
+ const j=job={id:token(),phase:'wait',file,index:cursor,note:!batch&&notes.has(file),name:batch?batch.length+' items':links.has(file)?'Website link':clean(file.name),size:total,batch,link:!batch&&session.peerLinks&&links.has(queue[cursor])};
  $('queuedDetails').open=false;feedback('send');
  notice();drag=null;
  const c=$('card');c.className='fly';
@@ -13679,7 +13807,7 @@ function launch(direction,all=false){
  setTimeout(()=>{
   if(job!==j)return;
   activity('Waiting for acceptance',(j.link?'Website link':pretty(j.size))+' · '+(j.batch?j.batch.length+' items · ':'')+'Accept on the other screen.');
-  arm(j,120000);sendMsg('offer',j.id,{name:j.name,size:j.size,...(j.batch?{batch:j.batch}:j.link?{link:1}:{})});
+  arm(j,120000);sendMsg('offer',j.id,{name:j.name,size:j.size,...(j.batch?{batch:j.batch}:j.link?{link:1}:j.note?{note:1}:{})});
  },window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:235);
 }
 const BLOCK=1048576;
@@ -13706,12 +13834,12 @@ async function transmit(j){
    }
   }
   const hash=await signature(hashes);if(job!==j)return;
-  j.phase='ack';j.hash=hash;label('stats','Checking delivery…');arm(j);
+  visible('rate',false);j.phase='ack';j.hash=hash;label('stats','Checking delivery…');arm(j);
   sendMsg('end',j.id,{hash});
  }catch{if(job===j)cancel('Couldn’t send this file. Check that it’s downloaded on this device.')}
 }
 async function verify(j,hash){
- j.phase='checking';label('stats','Checking the file…');arm(j);
+ visible('rate',false);j.phase='checking';label('stats','Checking the file…');arm(j);
  try{
   if(j.bytes!==j.size)throw Error();
   const blob=new Blob(j.parts,{type:'application/octet-stream'});j.parts=[];
@@ -13728,20 +13856,23 @@ async function verify(j,hash){
     const part=blob.slice(offset,offset+entry.size),type=await detectedMime(part,entry.name);
     const url=(entry.link||legacyLink(entry.name,part.size))?safeLink(await part.text()):null;if(entry.link&&!url)throw Error();
     if(job!==j)return;
-    prepared.push({name:entry.name,part,type,url});offset+=entry.size;
+    const note=entry.note?await part.text():null;
+    if(job!==j)return;
+    prepared.push({name:entry.name,part,type,url,note});offset+=entry.size;
    }
-   const arrivals=prepared.map(e=>e.url?saveLink(e.url,e.part.size,false):saveItem(e.name,e.part,false,e.type));
+   const arrivals=prepared.map(e=>e.note!==null?saveNote(e.note,e.part.size,false):e.url?saveLink(e.url,e.part.size,false):saveItem(e.name,e.part,false,e.type));
    showBatchArrival(arrivals);
   }else{
    const type=await detectedMime(blob,j.name);if(job!==j)return;
    const url=(j.link||legacyLink(j.name,blob.size))?safeLink(await blob.text()):null;
    if(job!==j)return;
    if(j.link&&!url)throw Error();
-   if(url){j.linkReceived=true;saveLink(url,blob.size,true)}else saveItem(j.name,blob,j.instant||photoType(type),type);
+   if(j.note){const note=await blob.text();if(job!==j)return;saveNote(note,j.size,true)}
+   else if(url){j.linkReceived=true;saveLink(url,blob.size,true)}else saveItem(j.name,blob,j.instant||photoType(type),type);
   }
   if(sendMsg('ack',j.id,{hash,size:blob.size})){
    feedback('receive');
-   finish(j.linkReceived?'Link received. Tap Open link.':'Received '+j.name+'. '+(j.batch?'View your items':'Save your copy')+' below.',false,true);
+   finish(j.note?'Text received. Tap Copy text.':j.linkReceived?'Link received. Tap Open link.':'Received '+j.name+'. '+(j.batch?'View your items':'Save your copy')+' below.',false,true);
    $(!$('arrival').hidden?'arrival':'inbox').scrollIntoView({block:'start'});
   }
  }catch{if(job===j)cancel('The file could not be verified. Please send it again.')}
@@ -13789,13 +13920,15 @@ function receive(data){
   if(m.batch!==undefined){
    if(!Array.isArray(m.batch)||m.batch.length<2||m.batch.length>40||m.batch.some(f=>!f||typeof f.name!=='string'||!f.name||f.name.length>240||!Number.isSafeInteger(f.size)||f.size<0||f.size>MAX)||m.batch.reduce((n,f)=>n+f.size,0)!==m.size)throw Error();
    if(m.batch.some(f=>f.link!==undefined&&(f.link!==1||f.size>MAX_LINK||f.size<1)))throw Error();
-   batch=m.batch.map(f=>({name:clean(f.name),size:f.size,link:f.link===1}));
+   if(m.batch.some(f=>invalidNote(f)))throw Error();
+   batch=m.batch.map(f=>({name:clean(f.name),size:f.size,link:f.link===1,note:f.note===1}));
   }
+  if(invalidNote(m))throw Error();
   if(items+(batch?.length||1)>40||held+m.size>MAX){notice('Inbox full. Save and remove received files, then try again.',true);sendMsg('full',m.id);return}
-  hideArrival();drag=null;notice();job={phase:'ask',name:batch?batch.length+' items':m.link===1?'Website link':clean(m.name),size:m.size,id:m.id,batch,link:m.link===1&&!batch};
+  hideArrival();drag=null;notice();job={phase:'ask',name:batch?batch.length+' items':m.link===1?'Website link':clean(m.name),size:m.size,id:m.id,batch,note:m.note===1,link:m.link===1&&!batch};
   if(m.link!==undefined&&(m.link!==1||batch||m.size<1||m.size>MAX_LINK))throw Error();
-  activity(batch?'Incoming batch':job.link?'Incoming link':'Incoming file',(job.link?'Website link':pretty(m.size))+' · Accept only items you expect.',true);
-  $('package').replaceChildren(icon(batch?'folder':job.link?'link':mime(job.name).startsWith('image/')?'photo':'file'));
+  activity(batch?'Incoming batch':job.link?'Incoming link':job.note?'Incoming text':'Incoming file',(job.link?'Website link':pretty(m.size))+' · Accept only items you expect.',true);
+  $('package').replaceChildren(icon(batch?'folder':job.link?'link':job.note?'text':mime(job.name).startsWith('image/')?'photo':'file'));
   bounce($('parcel'));arm(job,120000);
   if($('instantReceive').checked&&session?.open&&!document.hidden)acceptFile(true);
   return;
@@ -13810,8 +13943,8 @@ function receive(data){
  }
  if(m.type==='end'&&j.phase==='receive')return void verify(j,m.hash);
  if(m.type==='ack'&&j.phase==='ack'&&m.size===j.size&&m.hash===j.hash){
-  queue.splice(0,j.batch?.length||1);sentAhead=queue.length?sentAhead+1:0;
-  feedback('receive');finish(j.link?'Link delivered. Ready to open on the other device.':'Delivered '+j.name+'. The other device verified '+(j.batch?'all items':'the file')+'.',false,true);
+  queue.splice(j.batch?0:j.index,j.batch?.length||1);cursor=Math.min(cursor,Math.max(queue.length-1,0));sentAhead=queue.length?sentAhead+1:0;
+  feedback('receive');finish(j.note?'Text delivered.':j.link?'Link delivered. Ready to open on the other device.':'Delivered '+j.name+'. The other device verified '+(j.batch?'all items':'the file')+'.',false,true);
   if(queue.length){
    $('card').classList.add('deal');
    topOf('chosen');
@@ -13933,15 +14066,15 @@ function showBatchArrival(entries){
  arrivalRows=entries.map(e=>e.row);label('arrivalName',entries.length+' items received');
  const panel=$('arrivalPreview');panel.replaceChildren();panel.classList.add('batchArrival');
  for(const [i,e] of entries.slice(0,4).entries()){
-  const tile=element('div','','arrivalTile');tile.append(e.canPreview?picture(e.url):icon(e.isLink?'link':'file'));
+  const tile=element('div','','arrivalTile');tile.append(e.canPreview?picture(e.url):icon(e.isNote?'text':e.isLink?'link':'file'));
   if(i===3&&entries.length>4)tile.append(element('span','+'+(entries.length-3),'previewCount'));
   panel.append(tile);
  }
- const photos=entries.filter(e=>e.isPhoto),files=entries.filter(e=>!e.isLink).map(e=>e.file);
- let canShare=false;try{canShare=files.length>0&&!entries.some(e=>e.isLink)&&!!navigator.canShare?.({files})}catch{}
- $('arrivalSave').replaceChildren(icon(photos.length?'photo':'folder'),entries.some(e=>e.isLink)?'View received items':photos.length?'Save photos…':canShare?'Share or save batch':'View received files');
+ const photos=entries.filter(e=>e.isPhoto),files=entries.filter(e=>!e.isLink&&!e.isNote).map(e=>e.file);
+ let canShare=false;try{canShare=files.length>0&&!entries.some(e=>e.isLink||e.isNote)&&!!navigator.canShare?.({files})}catch{}
+ $('arrivalSave').replaceChildren(icon(photos.length?'photo':'folder'),entries.some(e=>e.isLink||e.isNote)?'View received items':photos.length?'Save photos…':canShare?'Share or save batch':'View received files');
  $('arrivalSave').onclick=async()=>{
-  if(photos.length&&!entries.some(e=>e.isLink)){openGallery(photos);return}
+  if(photos.length&&!entries.some(e=>e.isLink||e.isNote)){openGallery(photos);return}
   if(canShare){try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}}
   $('inbox').scrollIntoView({block:'start'});
  };
@@ -14004,30 +14137,34 @@ function dropPreview(){
  $('preview').replaceChildren();$('preview').classList.remove('batchPreview');
 }
 function previewFile(f,container){
+ if(notes.has(f)){container.append(element('div',notes.get(f).slice(0,260),'notePreview'));return}
  if(links.has(f)){container.append(icon('link'));return}
  if(photoType(f.type)||(!f.type&&photoType(mime(f.name)))){
   const url=URL.createObjectURL(f);previewURLs.push(url);container.append(picture(url));
  }else container.append(icon('file'));
 }
 function flickLabel(){
- return blockedLink()?'Waiting for link support':queue.length+sentAhead>1?'Flick to send this one':links.has(queue[0])?'Flick to send link':'Flick up or right to send';
+ return blockedLink()?'Waiting for link support':queue.length>1?'Flick up to send':links.has(queue[cursor])?'Flick to send link':'Flick up or right to send';
 }
 function render(){
  disarmMotion();drag=null;dropPreview();visible('activity',false);visible('sendBox',true);
- const f=queue[0];visible('empty',!f);visible('chosen',!!f);
- $('send').disabled=blockedLink();$('card').className='';$('card').style.transform='';
+ cursor=Math.min(cursor,Math.max(0,queue.length-1));
+ const f=queue[cursor];visible('empty',!f);visible('chosen',!!f);
+ $('send').disabled=blockedLink()||!!session?.interrupted;$('card').className='';$('card').style.transform='';
  $('queueList').replaceChildren();
  if(!f){sentAhead=0;$('queuedDetails').open=false;return}
  const multiple=queue.length>1,total=queue.reduce((n,f)=>n+f.size,0),batch=multiple&&session?.peerBatch;
  $('chosen').classList.toggle('stacked',multiple);
  visible('position',sentAhead+queue.length>1);
- label('position',(sentAhead+1)+' of '+(sentAhead+queue.length));
+ visible('previousCard',multiple);visible('nextCard',multiple);
+ $('card').setAttribute('aria-label',multiple?'Swipe sideways to browse, flick up to send':'Flick up or right to send');
+ label('position',(sentAhead+cursor+1)+' of '+(sentAhead+queue.length));
  $('aim').replaceChildren(icon('up'),flickLabel());
  $('send').replaceChildren(icon('send'),links.has(f)?'Send link':'Send');
  visible('sendAll',!!batch);
- $('sendAll').disabled=total>MAX||blockedLink(true);
+ $('sendAll').disabled=total>MAX||blockedLink(true)||!!session?.interrupted;
  label('sendAll','Send all ('+queue.length+')');
- label('filename',links.has(f)?new URL(links.get(f)).hostname:f.name);
+ label('filename',notes.has(f)?'Text':links.has(f)?new URL(links.get(f)).hostname:f.name);
  label('filesize',links.has(f)?links.get(f):pretty(f.size));
  const hint=blockedLink(true)?(session.peerLinks===null?'Checking link support…':'Update the receiving device to send links.'):batch&&total>MAX?'Over 100 MiB together. Flick each item separately.':multiple&&!batch?'Flick each item separately on this connection.':'';
  visible('batchHint',!!hint);label('batchHint',hint);
@@ -14036,10 +14173,14 @@ function render(){
  previewFile(f,$('preview'));
  if(multiple){
   for(const [i,entry] of queue.entries()){
-   const row=element('div','','queueItem'),name=element('span',links.get(entry)||entry.name),rm=element('button','','round');
-   rm.setAttribute('aria-label','Remove '+entry.name+' from selection');rm.append(icon('x'));
-   rm.onclick=()=>{if(!job){queue.splice(i,1);render();notice()}};
-   row.append(name,rm);$('queueList').append(row);
+   const row=element('div','','queueItem'),name=element('button',notes.has(entry)?notes.get(entry).slice(0,60):links.get(entry)||entry.name,'itemName');
+   name.onclick=()=>{if(!job){$('queuedDetails').open=false;selectCard(i)}};
+   row.classList.toggle('current',i===cursor);row.append(name);
+   for(const [dir,ico,tip] of [[-1,'up','Move up'],[1,'down','Move down'],[0,'x','Remove']]){
+    const btn=element('button','','round');btn.disabled=i+dir<0||i+dir>=queue.length;
+    btn.setAttribute('aria-label',tip+' '+entry.name);btn.append(icon(ico));btn.onclick=()=>editQueue(i,dir);row.append(btn);
+   }
+   $('queueList').append(row);
   }
  }
  startArmedMotion();
@@ -14047,16 +14188,16 @@ function render(){
 function add(files){
  if(job||!session?.open)return;
  let skipped=0;
- for(const f of files){if(f.size>MAX||queue.length>=40)skipped++;else queue.push(f)}
+ for(const f of files){if(f.size>MAX||queue.length+heldQueue.length>=40)skipped++;else queue.push(f)}
  render();notice(skipped?skipped+' skipped. Choose up to 40 files, 100 MiB per batch.':'',!!skipped);
  if(queue.length)topOf('chosen');
 }
 for(const [btn,id] of [['choosePhotos','pictures'],['chooseFiles','files']]){
  $(btn).onclick=()=>{if(!job){disarmMotion();$(id).click()}};
- $(id).onchange=e=>{add(e.target.files);e.target.value=''};
- $(id).addEventListener('cancel',()=>startArmedMotion());
+ $(id).onchange=e=>{restoreAudio();add(e.target.files);e.target.value=''};
+ $(id).addEventListener('cancel',()=>{restoreAudio();startArmedMotion()});
 }
-$('homeLink').onclick=$('chooseLink').onclick=()=>{
+$('chooseLink').onclick=()=>{
  if(job)return;
  disarmMotion();$('linkInput').value='';label('linkError','');$('linkDialog').showModal();$('linkInput').focus();
 };
@@ -14089,24 +14230,25 @@ $('queuedDetails').ontoggle=()=>{
  if($('queuedDetails').open)disarmMotion('Motion paused while reviewing your selection.');
  else startArmedMotion();
 };
-$('remove').onclick=()=>{if(!job){queue.shift();render();notice()}};
+$('remove').onclick=()=>{if(!job)editQueue(cursor,0)};
 const card=$('card');
 card.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0||drag||job||!queue.length||!session?.open)return;
+ if(!e.isPrimary||e.button!==0||session?.interrupted||drag||job||!queue.length||!session?.open)return;
  disarmMotion();card.setPointerCapture(e.pointerId);card.className='drag';
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,last:-100,key:token()};
 };
 function motion(e){
  const x=e.clientX-drag.x,y=e.clientY-drag.y,d=Math.max(x,-y);
- const right=x>=-y;
+ const browse=queue.length>1&&Math.abs(x)>Math.abs(y);
+ const right=queue.length===1&&x>=-y;
  const aim=right?Math.abs(y)<x*1.25:Math.abs(x)<-y*1.25;
- const ready=aim&&(d>86||(d>40&&d/Math.max(e.timeStamp-drag.t,1)>.65));
- return {x,y,right,ready};
+ const ready=!browse&&aim&&(d>98||(d>48&&d/Math.max(e.timeStamp-drag.t,1)>.76));
+ return {x,y,right,ready,browse};
 }
 card.onpointermove=e=>{
  if(drag?.id!==e.pointerId)return;
- const {x,y,ready}=motion(e);
- if(e.timeStamp-drag.last>=55&&Math.max(x,-y)>12){
+ const {x,y,ready,browse}=motion(e);
+ if(!browse&&e.timeStamp-drag.last>=55&&Math.max(x,-y)>12){
   drag.last=e.timeStamp;
   if(!sendMsg('motion',drag.key,{pull:Math.min(100,Math.round(Math.max(x,-y)))}))return;
  }
@@ -14122,7 +14264,8 @@ function returnCard(){
 }
 card.onpointerup=e=>{
  if(drag?.id!==e.pointerId)return;
- const {right,ready}=motion(e);
+ const {right,ready,x,browse}=motion(e);
+ if(browse&&Math.abs(x)>=42){returnCard();stepCard(x<0?1:-1);return}
  if(ready)launch(right?'right':'up');else returnCard();
 };
 card.onpointercancel=card.onlostpointercapture=e=>{if(drag?.id===e.pointerId)returnCard()};
@@ -14132,8 +14275,11 @@ card.onpointercancel=card.onlostpointercapture=e=>{if(drag?.id===e.pointerId)ret
 // All sensor measurements are local. Only the existing transfer animation cue is shared.
 let wrist=null,motionSession=null;
 const motionAPI=window.DeviceMotionEvent,orientationAPI=window.DeviceOrientationEvent;
-const wristSupported=window.isSecureContext&&!!(motionAPI||orientationAPI);
-const wristDefault='Use a gentle wrist flick instead of swiping.';
+const portable=kind()!=='Browser'||/Mobile|Tablet|Silk\//i.test(navigator.userAgent);
+const wristSupported=window.isSecureContext&&!!(motionAPI||orientationAPI)&&(portable||navigator.maxTouchPoints>0);
+visible('physical',wristSupported&&portable);
+if(!portable)label('pickHint','Drop files here, paste, or choose an item below.');
+const wristDefault='Swipe up or tap Send.';
 const isNumber=x=>typeof x==='number'&&Number.isFinite(x);
 const vector=v=>[v?.x,v?.y,v?.z];
 const norm=v=>Math.hypot(...v.map(x=>isNumber(x)?x:0));
@@ -14142,29 +14288,29 @@ function modeOn(){return !!session&&motionSession===session}
 function updateMotionUI(message){
  $('physicalArm').disabled=!wristSupported;
  $('physicalArm').setAttribute('aria-pressed',String(!!wrist||modeOn()));
- label('physicalLabel',wrist?.phase==='permission'?'Cancel motion setup':modeOn()?'Physical flick on · turn off':'Physical flick');
+ label('physicalLabel',wrist?.phase==='permission'?'Cancel motion setup':modeOn()?'Wrist flick on':'Wrist flick off');
  label('physicalStatus',!wristSupported?'Motion sensors unavailable in this browser. Swipe or tap Send.':message);
 }
 function disarmMotion(message=modeOn()?'Physical flick enabled for this connection.':wristDefault){
  const w=wrist;wrist=null;
  if(w){clearTimeout(w.sensorTimer);window.removeEventListener('devicemotion',onDeviceMotion);window.removeEventListener('deviceorientation',onDeviceOrientation)}
- visible('motionMeter',false);visible('sensorStatus',false);$('motionLevel').style.width='0%';
+ $('card').classList.remove('poised');
  updateMotionUI(message);
 }
 function wristValid(w){
- return wrist===w&&!$('queuedDetails').open&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[0]===w.file&&!$('guide').open&&!$('trustDialog').open&&!$('photoViewer').open&&!$('linkDialog').open&&!$('desk').hidden;
+ return wrist===w&&!session?.interrupted&&!document.querySelector('dialog[open]')&&!$('queuedDetails').open&&!document.hidden&&session===w.session&&session?.open&&!job&&!drag&&queue[cursor]===w.file&&!$('guide').open&&!$('trustDialog').open&&!$('photoViewer').open&&!$('linkDialog').open&&!$('desk').hidden;
 }
 function startArmedMotion(){
- if(wrist||$('queuedDetails').open||!modeOn()||!session?.open||job||drag||!queue.length||blockedLink()||document.hidden||$('guide').open||$('trustDialog').open||$('photoViewer').open||$('linkDialog').open||$('desk').hidden)return;
- const w=wrist={session,file:queue[0],phase:'listening',channels:new Map(),sources:new Set(),since:performance.now(),lastMeter:0,key:token()};
+ if(wrist||session?.interrupted||document.querySelector('dialog[open]')||$('queuedDetails').open||!modeOn()||!session?.open||job||drag||!queue.length||blockedLink()||document.hidden||$('guide').open||$('trustDialog').open||$('photoViewer').open||$('linkDialog').open||$('desk').hidden)return;
+ const w=wrist={session,file:queue[cursor],phase:'listening',channels:new Map(),sources:new Set(),since:performance.now(),lastMeter:0,key:token()};
  updateMotionUI('Hold your phone still briefly.');
- visible('motionMeter',true);visible('sensorStatus',true);label('sensorStatus','Waiting for sensor readings…');
+ visible('sensorStatus',true);label('sensorStatus','Waiting for sensor readings…');
  window.addEventListener('devicemotion',onDeviceMotion,{passive:true});
  window.addEventListener('deviceorientation',onDeviceOrientation,{passive:true});
  w.sensorTimer=setTimeout(()=>{
-  if(wrist===w&&!w.sources.size){
+  if(wrist===w&&!w.sources.size){label('sensorStatus','No motion readings detected.');
    motionSession=null;
-   disarmMotion('No motion data received. Try Safari directly or use the screen flick.');
+   disarmMotion('No motion data received. Swipe up or tap Send.');
   }
  },4200);
 }
@@ -14173,12 +14319,8 @@ function resetChannel(c,now){
 }
 function motionSample(w,source,angular,linear,now){
  if(!wristValid(w)){disarmMotion();return}
- w.sources.add(source);
- const meter=Math.min(100,Math.max(angular/100,linear/4)*100);
- // Update the visual diagnostics no more than ~15 times a second.
- if(now-w.lastMeter>65){
-  w.lastMeter=now;$('motionLevel').style.width=meter+'%';
-  label('sensorStatus','Sensor connected · '+[...w.sources].join(' + '));
+ if(!w.sources.has(source)){
+  w.sources.add(source);label('sensorStatus','Last active sensors · '+[...w.sources].join(' + '));
  }
  let c=w.channels.get(source);
  if(!c){c={};resetChannel(c,now);w.channels.set(source,c);return}
@@ -14187,18 +14329,18 @@ function motionSample(w,source,angular,linear,now){
  const dt=Math.max(0,Math.min(elapsed,110))/1000;
  if(c.phase==='settle'){
   if(angular<30&&linear<1.6){c.quiet+=dt;c.samples++}else{c.quiet=0;c.samples=0}
-  if(c.quiet>=.27&&c.samples>=3){c.phase='ready';label('physicalStatus','Ready — gently flick your wrist forward.')}
+  if(c.quiet>=.30&&c.samples>=3){c.phase='ready';$('card').classList.add('poised');label('physicalStatus','Ready · Flick forward')}
   return;
  }
  if(c.phase==='ready'){
-  if(angular>=53||linear>=2.3){c.phase='moving';c.began=now;c.angle=angular*dt;c.impulse=linear*dt;c.peak=Math.max(angular/61,linear/3.1);c.samples=1}
+  if(angular>=60||linear>=2.65){c.phase='moving';c.began=now;c.angle=angular*dt;c.impulse=linear*dt;c.peak=Math.max(angular/70,linear/3.55);c.samples=1}
   return;
  }
  if(c.phase!=='moving')return;
- if(now-c.began>650){resetChannel(c,now);return}
- c.angle+=angular*dt;c.impulse+=linear*dt;c.peak=Math.max(c.peak,angular/61,linear/3.1);c.samples++;
+ if(now-c.began>570){resetChannel(c,now);return}
+ c.angle+=angular*dt;c.impulse+=linear*dt;c.peak=Math.max(c.peak,angular/70,linear/3.55);c.samples++;
  if(angular<30&&linear<1.6){
-  const fired=c.samples>=3&&c.peak>=1&&(c.angle>=6.1||c.impulse>=.145);
+  const fired=c.samples>=3&&c.peak>=1&&(c.angle>=7.1||c.impulse>=.19);
   if(fired){
    // Send a lightweight arrival cue just before the usual animated offer.
    const key=w.key;disarmMotion();
@@ -14241,12 +14383,12 @@ const saved=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
 const save=(key,value)=>{try{value===null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}};
 
 const motionPermission=typeof motionAPI?.requestPermission==='function'?motionAPI:typeof orientationAPI?.requestPermission==='function'?orientationAPI:null;
-let automatic=saved('fd6-flick')==='yes'||(saved('fd6-flick')===null&&kind()!=='Browser');
+let automatic=saved('fd6-flick')!=='no'&&wristSupported;
 let motionGranted=!motionPermission,motionAsked=false;
 $('autoFlick').checked=automatic;
-visible('autoRow',wristSupported);
+visible('autoRow',wristSupported&&portable);
 async function requestMotion(retry=false){
- if(!automatic||!wristSupported)return;
+ if(!automatic||!wristSupported||!portable)return;
  if(!motionGranted){
   if(motionAsked&&!retry)return;
   motionAsked=true;
@@ -14303,7 +14445,7 @@ function beginTrust(s,req){
  s.trustTimer=setTimeout(()=>{if(session===s&&s.pendingTrust===req){closeTrust();clearTrust(s,'Request expired. Try again.')}},90000);
 }
 function savePair(s,req){
- if(contacts.length>=6||contacts.some(c=>c.secret===req.secret)||!persistContacts([...contacts,{name:req.name,side:req.side,secret:req.secret}])){
+ if(contacts.length>=6||contacts.some(c=>c.secret===req.secret)||!persistContacts([...contacts,{name:req.name,side:req.side,secret:req.secret,device:deviceIcon(s.name)}])){
   clearTrust(s,'Could not save. Check browser storage or remove an old device.');return false;
  }
  clearTrust(s,'Saved in My devices as '+req.name+'.');s.remembered=true;visible('remember',false);return true;
@@ -14353,7 +14495,7 @@ function renderSaved(){
   const w=watchers.find(w=>w.contact===c),online=!!w?.peer;
   const b=element('button','','device'+(online?' online':''));
   b.disabled=!editing&&!online;
-  const badge=element('span','','deviceIcon');badge.append(icon('phone'));
+  const badge=element('span','','deviceIcon');badge.append(icon(c.device||deviceIcon(w?.peer?.name||c.name)));
   const info=element('span','','deviceName');
   info.append(element('strong',c.name),element('small',editing?'Rename or forget':online?'Online · Tap to connect':w?.status||'Offline'));
   b.append(badge,info,icon(editing?'edit':'send'));
@@ -14514,50 +14656,93 @@ if(themeQuery.addEventListener)themeQuery.addEventListener('change',applyTheme);
 else themeQuery.addListener?.(applyTheme);
 applyTheme();
 // Use standard vibration when available. iPhone Safari does not expose it.
-// Synthesise a short air sweep on the sending device. Wake the audio context
-// during direct interaction, before a later sensor event needs to play it.
-let audio=null,air=null,feedbackTimer=null;
-label('hapticStatus',typeof navigator.vibrate==='function'?'Vibration is enabled where supported.':'Vibration is unavailable in this browser.');
-function unlockAudio(){
+// Local, original sound effect. Resume audio within normal user gestures
+// and on return from the system file picker. Never hold up a file transfer.
+const WHOOSH_WAV='UklGRiRLAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YQBLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABAAIAAgADAAQABAACAAIAAgACAAEA//8AAAEA//////7////+////AAAAAP7/AAD///z//f/8//7//f/8//3/+//+//3/+//8//n//f/7//v/AQABAAYABgAHAA0ADwAKAA8ADQAMAAYAAgD8//X/+f/+/wQACwAGAAIACAADAAgABgD9/wIACQAEAPz/+f8DAAIA///4//T/7v/4//r/AQD5/wAABwAJAAgA/f/9/wYA+//8//7/8v/9//D//v/y////+f/1//j/9/////z/+f8GAP//AwD8//v/BgD///3/8/8CAAwAHAAkADQAKwAjABsABgD7//L/AgD3/+3/2P/H/7j/q/+n/7n/rf+m/8H/xf/I/87/6v/m/+v/AQAVAB0AQQBIAC8ATABGADgATABNAC8ATABAAFsAPwA3AE4AOwAiADQAQwAiADgATgA+ADwAPQA6ACgA+f/l/87/0//n//P/+//c/83/1P/c//b/AgAMAOL/1v/E/8z/9v/g/+7/1f+0/9r/BQAbADQAPAA9ABEAGgDm/8j/oP/S/8//qP+s/6D/pP/W//f/KgBLADkANwAIACwAAwAfAEMAMwAeAOf/2f+4/5z/fP+e/8//1f/f//T/+P/W/93/v//n/97/9f/M/wgAGgAUAPj/zv/m//3/PQAwAG0AYgCSAI8AUgBPAHMANQAoAN//2f8MAPL/MwDx/x4ARABaAGcAJAAXAP7/s/+f/4n/gP9F/3v/0v8NAOX/sv/x/xQAMQAYAFgARQBwAKIAUgBOAGoAXwBWABUA3/8nAPf/6f8qAB8Au/98/03/KP/s/q7+//7x/lL/pf+U//X/QwBPAKwAagC2AAsBXAEiATsB5wCcAG8A9v8OADkAcQDy/ysAgACmACcAyf8HALT/2v8jAP3/HgDL/yAAMgD2/xMATQAUADsAMQCDAGMAXgBnAFcAcADl/1//f/83/zH/9v5A/yH/Dv+I/wEAhP+G/3r/hv8n/+X+q/68/sH+Ef/u/kH/zf9EAL0A7gANAXABwQFQAUEBSQGgAZAB1wCYAE0ArP+b/8z/1f8gACMAEgBWAKQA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';
+let audio=null,air=null,waveBytes=null,media=null,mediaUrl=null,primed=null,audioActivated=false,feedbackTimer=null,soundTicket=0;
+visible('hapticRow',typeof navigator.vibrate==='function');visible('wakeRow',!!navigator.wakeLock?.request);
+function loadWhoosh(){
+ if(!waveBytes)waveBytes=Uint8Array.from(atob(WHOOSH_WAV),c=>c.charCodeAt(0));
+ return waveBytes;
+}
+function createWhooshBuffer(ctx){
+ const bytes=loadWhoosh(),view=new DataView(bytes.buffer),dest=ctx.createBuffer(1,(bytes.length-44)/2,24000);
+ const data=dest.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=view.getInt16(44+i*2,true)/32768;
+ return dest;
+}
+function primeAudio(ctx){
+ // Safari can need an actual source started during the first user gesture.
+ if(primed===ctx)return;
  try{
-  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
-  if(!audio||audio.state==='closed'){audio=new Audio();air=null}
-  if(audio.state!=='running')audio.resume().catch(()=>{});
+  const silent=ctx.createBufferSource();
+  silent.buffer=ctx.createBuffer(1,1,ctx.sampleRate);
+  silent.connect(ctx.destination);silent.onended=()=>silent.disconnect();
+  silent.start();primed=ctx;
  }catch{}
 }
-for(const event of ['pointerdown','touchend','click','keydown']){
- document.addEventListener(event,()=>{if(audio?.state!=='running')unlockAudio()},{passive:true,capture:true});
-}
-function whoosh(){
+function restoreAudio(userGesture=false){
+ if(userGesture)audioActivated=true;
+ if(!audioActivated||document.hidden)return Promise.resolve(false);
  try{
-  if(!audio||audio.state==='closed')return;
-  if(audio.state!=='running'){unlockAudio();if(audio.state!=='running')return}
-  if(!air){
-   air=audio.createBuffer(1,Math.ceil(audio.sampleRate*.39),audio.sampleRate);
-   const data=air.getChannelData(0);
-   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return Promise.resolve(false);
+  if(!audio||audio.state==='closed'){
+   audio=new Audio();air=createWhooshBuffer(audio);primed=null;
   }
-  const t=audio.currentTime+.004,wind=audio.createBufferSource(),sweep=audio.createBiquadFilter(),volume=audio.createGain();
-  wind.buffer=air;
-  sweep.type='bandpass';sweep.Q.value=.85;
-  sweep.frequency.setValueAtTime(320,t);
-  sweep.frequency.exponentialRampToValueAtTime(1140,t+.102);
-  sweep.frequency.exponentialRampToValueAtTime(3300,t+.214);
-  sweep.frequency.exponentialRampToValueAtTime(1680,t+.374);
-  volume.gain.setValueAtTime(0,t);
-  volume.gain.linearRampToValueAtTime(.16,t+.047);
-  volume.gain.linearRampToValueAtTime(.52,t+.127);
-  volume.gain.exponentialRampToValueAtTime(.16,t+.217);
-  volume.gain.exponentialRampToValueAtTime(.0001,t+.375);
-  wind.connect(sweep);sweep.connect(volume);volume.connect(audio.destination);
-  wind.onended=()=>{wind.disconnect();sweep.disconnect();volume.disconnect()};
-  wind.start(t);
- }catch{} // Silent or restricted audio never blocks the transfer.
+  const ctx=audio;
+  if(userGesture)primeAudio(ctx);
+  if(ctx.state==='running')return Promise.resolve(true);
+  // Wait for an interrupted/suspended context; resume may resolve later on iOS.
+  return ctx.resume().then(()=>ctx===audio&&ctx.state==='running',()=>false);
+ }catch{return Promise.resolve(false)}
 }
+for(const event of ['pointerdown','touchend','click','keydown']){
+ document.addEventListener(event,e=>{if(e.isTrusted)restoreAudio(true)},{passive:true,capture:true});
+}
+function wakeAudio(){if(audioActivated&&!document.hidden)restoreAudio()}
+for(const event of ['focus','pageshow'])window.addEventListener(event,wakeAudio);
+document.addEventListener('visibilitychange',wakeAudio);
+function playBuffer(){
+ if(!audio||audio.state!=='running'||!air||document.hidden)return false;
+ try{
+  const wind=audio.createBufferSource();
+  wind.buffer=air;wind.connect(audio.destination);
+  wind.onended=()=>wind.disconnect();wind.start();
+  return true;
+ }catch{return false}
+}
+function playMedia(){
+ try{
+  if(document.hidden)return Promise.resolve(false);
+  if(!media){
+   mediaUrl=URL.createObjectURL(new Blob([loadWhoosh()],{type:'audio/wav'}));
+   media=new Audio(mediaUrl);media.preload='auto';media.playsInline=true;
+  }
+  media.currentTime=0;
+  return Promise.resolve(media.play()).then(()=>true,()=>false);
+ }catch{return Promise.resolve(false)}
+}
+async function whoosh(){
+ if(document.hidden)return false;
+ const ticket=++soundTicket;
+ if(playBuffer())return true;
+ // Do not drop the sound merely because resume has not resolved synchronously.
+ // If the browser cannot wake Web Audio promptly, try ordinary media playback.
+ if(!audio){return playMedia()}
+ const ready=await Promise.race([restoreAudio(),wait(200).then(()=>false)]);
+ if(ticket!==soundTicket||document.hidden)return false;
+ if(ready&&playBuffer())return true;
+ return playMedia();
+}
+$('testSound').onclick=async()=>{
+ label('soundStatus','Playing sound…');
+ const worked=await Promise.race([whoosh(),wait(1800).then(()=>false)]);
+ label('soundStatus',worked?'Whoosh played. If you cannot hear it, check media volume, silent mode and audio output.':'Audio is unavailable. Check media volume and try Test sound again.');
+};
 function feedback(kind){
  if(document.hidden)return;
- if(kind==='send')whoosh();
- try{if(typeof navigator.vibrate==='function')navigator.vibrate(kind==='send'?18:[16,35,16])}catch{}
+ if(kind==='send'&&$('soundOn').checked)whoosh();
+ try{if($('vibration').checked&&typeof navigator.vibrate==='function')navigator.vibrate(kind==='send'?18:[16,35,16])}catch{}
  clearTimeout(feedbackTimer);document.body.classList.remove('feedbackPulse');void document.body.offsetWidth;document.body.classList.add('feedbackPulse');
  feedbackTimer=setTimeout(()=>document.body.classList.remove('feedbackPulse'),550);
 }
@@ -14569,7 +14754,7 @@ const endpointOf=value=>{
   return u.origin;
  }catch{return null}
 };
-const deviceType=()=>kind()==='Browser'?'Computer':kind();
+const deviceType=()=>/CrOS/i.test(navigator.userAgent)?'Chromebook':kind()==='Browser'?'Computer':kind();
 const searchType=n=>n.any&&/CrOS/i.test(navigator.userAgent)?'Chromebook':deviceType();
 const validNearId=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
 const validNearKey=s=>typeof s==='string'&&/^[a-f0-9]{16}$/.test(s);
@@ -14590,6 +14775,8 @@ function lobby(){
 }
 function requestPanel(title,description,{buttons=false,waiting=false,code=false}={}){
  visible('nearLobby',false);visible('nearRequest',true);
+ const mine=!near?.contact&&(session?.myName||near?.myName);
+ label('requestName',mine||'');visible('myRequest',!!mine);
  label('nearTag','Connect');label('requestTitle',title);label('requestText',description);
  visible('requestButtons',buttons);visible('nearWait',waiting);visible('checkBox',code);
 }
@@ -14629,10 +14816,10 @@ $('setupDownload').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(link),5000);label('setupError','Upload discovery.json beside index.html to configure your website.');
 };
 $('setupClear').onclick=()=>{save('fd5-endpoint',null);save('fd5-auto',null);$('endpoint').value='';label('setupError','Saved address removed.');};
-$('rememberNear').onchange=e=>save('fd5-auto',e.target.checked?'yes':null);
+
 function stopAuto(){save('fd5-auto',null)}
 $('nearBack').onclick=()=>{stopAuto();reset()};
-$('find').onclick=()=>startNearby();
+$('find').onclick=()=>startNearby($('globalMode').checked?'any':'local');
 function askAcross(){
  if(session||near?.intent||$('acrossDialog').open)return;
  if(near)stopNearby();
@@ -14640,7 +14827,7 @@ function askAcross(){
 }
 $('acrossClose').onclick=()=>$('acrossDialog').close();
 $('acrossDialog').onclose=()=>{
- if(!near&&!session&&!$('nearby').hidden&&$('nearRetry').hidden)startNearby();
+ if(!near&&!session&&!$('nearby').hidden&&$('nearRetry').hidden)startNearby('local');
 };
 $('acrossStart').onclick=()=>{
  $('acrossDialog').close();startNearby('any');
@@ -14654,7 +14841,7 @@ function renderDevices(n,devices){
  for(const d of devices.slice(0,19)){
   if(!validNearId(d.id)||!validName(d.name)||d.id===n.id)continue;
   const button=element('button','','device');
-  const ico=element('span','','deviceIcon');ico.append(icon(/^(Computer|Chromebook)/.test(d.name)?'computer':'phone'));
+  const ico=element('span','','deviceIcon');ico.append(icon(deviceIcon(d.name)));
   const info=element('span','','deviceName');info.append(element('strong',d.name),element('small',n.any?'Check the label before requesting':'Tap to request connection'));
   button.append(ico,info,icon('send'));
   button.onclick=()=>{
@@ -14674,7 +14861,7 @@ function nearError(n,message){
  stopNearby();showSearchError(n.any?'any':'local',message);
 }
 function showSearchError(mode,message){
- searchMode=mode;page('nearby');lobby();visible('myDevice',false);visible('rememberRow',false);
+ searchMode=mode;page('nearby');lobby();visible('myDevice',false);
  $('deviceList').replaceChildren();displayStatus(message);visible('nearRetry',true);
 }
 function enqueue(n,action,fields={}){
@@ -14758,7 +14945,7 @@ async function startNearby(mode='local',resume=null){
  reset();searchMode=mode;
  const n=near={any,scope:any?{mode:'any'}:{},token:resume?.token||token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),joined:false};
  n.started=Date.now();n.deadline=resume?.deadline||n.started+(any?120000:300000);
- page('nearby');lobby();visible('nearRetry',false);visible('myDevice',false);visible('rememberRow',false);$('deviceList').replaceChildren();
+ page('nearby');lobby();visible('nearRetry',false);visible('myDevice',false);$('deviceList').replaceChildren();
  if(n.deadline<=Date.now())return expireSearch(n);
  n.expire=setTimeout(()=>expireSearch(n),n.deadline-Date.now());
  if(any){updateCountdown(n);n.clock=setInterval(()=>updateCountdown(n),1000)}
@@ -14774,7 +14961,7 @@ function processState(n,state){
  if(n.any&&state?.mode!=='any')return nearError(n,'Update discovery.mjs for Any network.');
  if(!validNearId(state?.id)||!validName(state.name)){nearError(n,'Unexpected response from the discovery service.');return}
  n.id=state.id;n.joined=true;
- label('myName',state.name);visible('myDevice',true);visible('rememberRow',!n.any&&!n.contact);$('rememberNear').checked=saved('fd5-auto')==='yes';
+ n.myName=state.name;label('myName',state.name);visible('myDevice',true);
  const p=state.pair;
  if(p&&(!validNearKey(p.key)||!validNearId(p.peer)||!validName(p.name)))return nearError(n,'Invalid connection request.');
  if(n.contact&&(!p||['declined','cancelled','expired','unavailable'].includes(p.phase))){
@@ -14798,7 +14985,7 @@ function processState(n,state){
  if(n.ignored.has(p.key))return;
  if(p.phase==='invited'&&!p.first&&!n.intent){
   if(n.any&&Date.now()>=n.deadline)return expireSearch(n);
-  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+(n.any?' wants to connect to '+state.name+'. Check their label first. Accepting can reveal your IP address.':' wants to connect. Accept only if you recognise this device.'),{buttons:true});
+  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+(n.any?' wants to connect. Check their label first. Accepting can reveal your IP address.':' wants to connect. Accept only if you recognise this device.'),{buttons:true});
   return;
  }
  if(p.phase==='invited')return;
@@ -14839,7 +15026,7 @@ function validSDP(s,remote=false){
 }
 async function createNearbyPeer(n,p){
  if(near!==n||session)return;
- const s=session={nearby:true,any:!!n.any,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
+ const s=session={nearby:true,any:!!n.any,myName:n.contact?'':n.myName,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
  const remote=!!(n.contact||n.any);
  const unavailable=remote?'Device found, but no direct connection. Try a different network or use the same Wi-Fi on both devices.':'Device found, but the local connection failed. Try Any network on both devices.';
  requestPanel('Connecting…',remote?'Looking for a direct route to '+s.name+'…':'Establishing a direct link over your Wi-Fi.',{waiting:true});
@@ -14848,7 +15035,8 @@ async function createNearbyPeer(n,p){
   const pc=s.pc=new RTCPeerConnection({iceServers:remote?[{urls:'stun:stun.cloudflare.com:3478'}]:[]});
   pc.onconnectionstatechange=pc.oniceconnectionstatechange=()=>{
    if(s!==session)return;
-   const states=[pc.connectionState,pc.iceConnectionState];clearTimeout(s.lost);
+   const states=[pc.connectionState,pc.iceConnectionState];
+   if(s.open)showConnection(s,states);clearTimeout(s.lost);
    if(states.includes('failed'))fail(s,s.open?'The direct connection was lost.':unavailable);
    else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'Connection interrupted.'),30000);
   };
@@ -14874,9 +15062,9 @@ async function confirmCode(s){
   const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.key+'|'+fps.sort().join('|'))));
   const number=(new DataView(bytes.buffer).getUint32(0)%100000000).toString().padStart(8,'0');
   if(s!==session)return;
-  s.code=number;label('matchCode',number.slice(0,4)+' '+number.slice(4));
+  s.code=number;label('receiveReminder',$('instantReceive').checked?'Instant receive is on. Only pair with someone you trust.':'You’ll approve each transfer.');label('matchCode',number.slice(0,4)+' '+number.slice(4));
   $('matchYes').disabled=false;$('matchYes').textContent='Codes match';
-  requestPanel('Verify your device',s.name+' connected. Confirm the matching code on both devices.',{code:true});
+  requestPanel('Verify your device','Pairing with '+s.name,{code:true});
   timeout(s,60000,'Verification timed out. Please connect again.');
  }catch{fail(s,'Could not verify the direct connection.')}
 }
@@ -14930,11 +15118,11 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{stopWatches();disarmMotion();if(session||near)reset()});
 if(!window.isSecureContext||!window.RTCPeerConnection||!crypto.subtle){
- label('homeNote','Open the HTTPS website in Safari to pair. A file preview cannot connect.');
+ label('homeNote','Open the HTTPS website in a browser with WebRTC. A file preview cannot connect.');
  $('show').disabled=$('join').disabled=$('find').disabled=true;
 }
 $('updateApp').onclick=async()=>{
- if((job||session||near||queue.length||items||pendingLink)&&!confirm('Refresh FlickDrop? Save received items first. The current connection and selection will be cleared.'))return;
+ if((job||session||near||queue.length||heldQueue.length||items||pendingLink)&&!confirm('Refresh FlickDrop? Save received items first. The current connection and selection will be cleared.'))return;
  $('updateApp').disabled=true;label('updateStatus','Checking for updates…');
  try{
   const reg=await navigator.serviceWorker.getRegistration();
@@ -14947,9 +15135,209 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
  .then(()=>label('offline','App cached for offline use on this device.'))
  .catch(()=>label('offline','Offline setup unavailable. Keep this page open.'));
 }else label('offline','Offline setup unavailable in this browser.');
+// App sharing never includes the current URL fragment, selected content or pairing data.
+visible('wakeRow',!!navigator.wakeLock?.request);
+const publicLink='https://tinyurl.com/Flickdrop';
+$('shortUrl').value=publicLink;
+$('shareApp').onclick=()=>{
+ disarmMotion();label('shareResult','');visible('nativeApp',typeof navigator.share==='function');
+ $('shareDialog').showModal();
+};
+$('shareClose').onclick=()=>$('shareDialog').close();
+$('shareDialog').onclose=()=>startArmedMotion();
+$('copyApp').onclick=async()=>{
+ try{await navigator.clipboard.writeText(publicLink);label('shareResult','Link copied.')}
+ catch{$('shortUrl').focus();$('shortUrl').select();label('shareResult','Select Copy to copy the highlighted link.')}
+};
+$('nativeApp').onclick=async()=>{
+ try{await navigator.share({title:'FlickDrop',url:publicLink})}
+ catch(e){if(e.name!=='AbortError')label('shareResult','Use Copy link to share this address.')}
+};
+
+function deviceIcon(name){
+ if(/^Chromebook/i.test(name))return 'laptop';
+ if(/iPad|tablet/i.test(name))return 'tablet';
+ return /iPhone|Android|phone/i.test(name)?'phone':'computer';
+}
+function selectCard(i){
+ if(job||!queue.length||!session?.open)return;
+ cursor=(i+queue.length)%queue.length;render();$('card').classList.add('deal');topOf('chosen');
+}
+function stepCard(step){if(queue.length>1)selectCard(cursor+step)}
+$('previousCard').onclick=()=>stepCard(-1);
+$('nextCard').onclick=()=>stepCard(1);
+function editQueue(i,dir){
+ if(job||i<0||i>=queue.length||i+dir<0||i+dir>=queue.length)return;
+ const list=$('queueList'),offset=list.scrollTop;
+ if(dir){
+  [queue[i],queue[i+dir]]=[queue[i+dir],queue[i]];
+  if(cursor===i)cursor+=dir;else if(cursor===i+dir)cursor=i;
+ }else{queue.splice(i,1);if(i<cursor)cursor--}
+ render();list.scrollTop=offset;notice();
+}
+function readyToAdd(){
+ return !!session?.open&&!job&&!drag&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('desk').hidden;
+}
+function editable(e){return e.target.closest?.('input,textarea,select,[contenteditable]')}
+document.addEventListener('keydown',e=>{
+ if(!readyToAdd()||editable(e)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||queue.length<2)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stepCard(e.key==='ArrowLeft'?-1:1)}
+});
+function invalidNote(obj){
+ return obj.note!==undefined&&(obj.note!==1||obj.link!==undefined||obj.batch!==undefined||obj.size<1||obj.size>MAX_NOTE);
+}
+function detectUrl(v){return /\s/u.test(v.trim())?null:safeLink(v)}
+function makeNote(v){
+ if(!v.trim()||encoder.encode(v).length>MAX_NOTE)return null;
+ const f=new File([v],'Note.txt',{type:'text/plain'});notes.set(f,v);return f;
+}
+function pasteValue(v,files=[]){
+ if(!session?.open||job)return;
+ let data=Array.from(files);
+ if(!data.length){
+  const url=detectUrl(v),entry=url?linkFile(url):makeNote(v);
+  if(!entry){
+   const msg='Choose a photo, a link or up to 64 KiB of text.';
+   if($('textDialog').open)label('textError',msg);else notice(msg,true);
+   return;
+  }
+  data=[entry];
+ }
+ if($('textDialog').open)$('textDialog').close();
+ add(data);
+}
+$('chooseText').onclick=()=>{
+ if(!readyToAdd())return;
+ disarmMotion();label('textError','');$('textInput').value='';label('textAdd','Add text');
+ $('textDialog').showModal();$('textInput').focus();
+};
+$('textClose').onclick=()=>$('textDialog').close();
+$('textDialog').onclose=()=>{$('textInput').value='';startArmedMotion()};
+$('textInput').oninput=()=>{label('textAdd',detectUrl($('textInput').value)?'Add link':'Add text');label('textError','')};
+$('textAdd').onclick=()=>pasteValue($('textInput').value);
+$('readPaste').onclick=async()=>{
+ const s=session,active=()=>s===session&&s.open&&!job&&$('textDialog').open;
+ try{
+  if(navigator.clipboard?.read){
+   const entries=await navigator.clipboard.read();
+   for(const entry of entries){
+    const type=entry.types.find(t=>photoType(t));
+    if(type){
+     const blob=await entry.getType(type);
+     if(active())pasteValue('',[new File([blob],'Clipboard.'+photoExts[type][0],{type})]);
+     return;
+    }
+   }
+   const plain=entries.find(x=>x.types.includes('text/plain'));
+   if(plain){const v=await (await plain.getType('text/plain')).text();if(active())pasteValue(v);return}
+  }
+  const text=await navigator.clipboard.readText();if(active())pasteValue(text);
+ }catch{if(active()){label('textError','Use Paste in the text box, or choose Photos.');$('textInput').focus()}}
+};
+document.addEventListener('paste',e=>{
+ const clip=e.clipboardData;if(!clip)return;
+ const files=Array.from(clip.files||[]);
+ if($('textDialog').open&&files.length){e.preventDefault();pasteValue('',files);return}
+ if(!readyToAdd()||editable(e))return;
+ const v=clip.getData('text/plain')||clip.getData('text/uri-list').split(/\r?\n/).find(s=>s&&!s.startsWith('#'))||'';
+ if(files.length||v){e.preventDefault();pasteValue(v,files)}
+});
+let dropTimeout=0;
+function hideDrop(){clearTimeout(dropTimeout);visible('dropZone',false)}
+function fileDrag(e){return Array.from(e.dataTransfer?.types||[]).includes('Files')}
+document.addEventListener('dragover',e=>{
+ if(!fileDrag(e))return;e.preventDefault();
+ if(!readyToAdd()){e.dataTransfer.dropEffect='none';return}
+ e.dataTransfer.dropEffect='copy';visible('dropZone',true);
+ clearTimeout(dropTimeout);dropTimeout=setTimeout(hideDrop,350);
+});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)hideDrop()});
+document.addEventListener('drop',e=>{
+ hideDrop();if(!fileDrag(e)&&!e.dataTransfer?.files.length)return;e.preventDefault();
+ if(readyToAdd())add(e.dataTransfer.files);
+});
+async function copyNote(v,el){
+ try{await navigator.clipboard.writeText(v);notice('Text copied.')}
+ catch{const range=document.createRange();range.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);notice('Select Copy to copy the text.')}
+}
+function saveNote(value,size,solo){
+ const row=element('div','','received noteRow'),info=element('div'),body=element('div',value,'noteBody');
+ const nav=element('nav'),copy=element('button','Copy text','soft'),rm=element('button','','round');
+ rm.setAttribute('aria-label','Remove received text');rm.append(icon('x'));
+ rm.onclick=()=>{if(arrivalRows.includes(row))hideArrival();row.remove();held-=size;items--;updateInbox();notice()};
+ info.append(element('strong','Text'),body);copy.onclick=()=>copyNote(value,body);nav.append(copy);
+ row.append(icon('text'),info,rm,nav);$('received').prepend(row);items++;held+=size;updateInbox();bounce(row);
+ if(solo){
+  hideArrival();arrivalRows=[row];visible('arrivalName',false);
+  const preview=element('div',value,'noteBody');$('arrivalPreview').append(preview);
+  $('arrivalSave').replaceChildren(icon('copy'),'Copy text');$('arrivalSave').onclick=()=>copyNote(value,preview);
+  visible('arrival',true);bounce($('arrival'));
+ }
+ return {row,isNote:true,name:'Text'};
+}
+function showConnection(s,states){
+ const offline=states.includes('disconnected');
+ if(offline===!!s.interrupted)return;
+ s.interrupted=offline;
+ $('desk').classList.toggle('interrupted',offline);
+ for(const id of ['send','sendAll'])$(id).disabled=offline;
+ if(offline){
+  disarmMotion();if(drag)returnCard();label('peer','Reconnecting…');
+  label('peerCapabilities','Keep both screens open.');
+ }else{
+  label('peer','Connected to '+(s.name||'device'));peerStatus(s);
+  if(!job)render();
+ }
+}
+function recoverUI(){
+ const n=heldQueue.length;
+ visible('recovery',n>0&&(!$('home').hidden||!!session?.open));
+ if(!n)return;
+ label('recoverTitle',n+' unsent item'+(n===1?'':'s'));
+ label('recoverInfo',session?.open?'Check the recipient before restoring. An interrupted item may already have arrived.':'Disconnected. Reconnect to restore your selection. Keep this page open.');
+ visible('restore',!!session?.open);
+}
+$('discard').onclick=()=>{heldQueue=[];recoverUI()};
+$('restore').onclick=()=>{
+ if(!readyToAdd())return;
+ const room=40-queue.length;
+ if(!room)return notice('Make room in your selection before restoring.',true);
+ const selected=heldQueue.splice(0,room);add(selected);recoverUI();
+};
+let screenLock=null,waitingForLock=false;
+const transferActive=()=>job&&['receive','sending','checking','ack'].includes(job.phase)&&!document.hidden&&$('stayAwake').checked;
+async function keepAwake(){
+ if(!transferActive()||screenLock||waitingForLock||!navigator.wakeLock?.request)return;
+ waitingForLock=true;
+ try{
+  const lock=await navigator.wakeLock.request('screen');
+  if(!transferActive()){await lock.release();return}
+  screenLock=lock;
+  lock.addEventListener('release',()=>{if(screenLock===lock)screenLock=null});
+ }catch{}finally{waitingForLock=false}
+}
+function releaseAwake(){
+ const lock=screenLock;screenLock=null;if(lock)lock.release().catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAwake();else keepAwake()});
+for(const [id,key] of [['instantReceive','instant'],['stayAwake','awake'],['soundOn','sound'],['vibration','vibrate'],['globalMode','global'],['retain','retain']]){
+ const el=$(id);el.checked=saved('fd631-'+key)!=='off';
+ el.onchange=()=>{
+  save('fd631-'+key,el.checked?null:'off');
+  if(id==='stayAwake'){if(el.checked)keepAwake();else releaseAwake()}
+  if(id==='retain'&&!el.checked){heldQueue=[];recoverUI()}
+  if(id==='globalMode'){updateScope();if(!el.checked&&(near?.any||pausedSearch?.mode==='any')&&!session?.open)reset('Any network search stopped.')}
+  if(id==='instantReceive'){if(session?.open)peerStatus(session);label('receiveReminder',el.checked?'Instant receive is on. Only pair with someone you trust.':'You’ll approve each transfer.')}
+ };
+}
+function updateScope(){
+ label('scopeHint',$('globalMode').checked?'Any network · Your temporary label is public for 2 minutes when you search.':'Nearby · Search your network only.');
+}
+updateScope();
+
 loadSharedLink();window.addEventListener('hashchange',loadSharedLink);
 if(window.isSecureContext&&window.RTCPeerConnection&&crypto.subtle&&!document.hidden){
- if(contacts.length)watchHome();else if(saved('fd5-auto')==='yes')startNearby();
+ if(contacts.length)watchHome();
 }
 })();
 </script>
