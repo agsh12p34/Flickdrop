@@ -15,7 +15,7 @@ function permittedOrigin(req,ctx){
  if(requested&&(requested===ownNetlifyOrigin(req.url)||requested===ownNetlifyOrigin(ctx?.site?.url)))return requested;
  return null;
 }
-const TYPES=['iPhone','iPad','Android','Computer'];
+const TYPES=['iPhone','iPad','Android','Computer','Chromebook'];
 const validId=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
 const validKey=s=>typeof s==='string'&&/^[a-f0-9]{16}$/.test(s);
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -50,6 +50,12 @@ export function transact(room,msg,id,now){
   if((!devices[p.a]||!devices[p.b])&&p.phase!=='answered'&&!finished(p))cleanPair(p,'expired');
  }
  const {action,key}=msg;let to=msg.to;
+ const across=msg.mode==='any';
+ // A short, opt-in directory for this deployment. Hide expired entries even
+ // when a browser was suspended. Keep an accepted handshake alive separately.
+ if(across)for(const [k,x] of Object.entries(devices)){
+  if(x.until<=now&&!Object.values(pairs).some(p=>(p.a===k||p.b===k)&&!finished(p)))delete devices[k];
+ }
  const own=()=>Object.values(pairs).find(p=>(p.a===id||p.b===id)&&!finished(p));
  const peerBusy=target=>Object.values(pairs).some(p=>(p.a===target||p.b===target)&&!finished(p));
  let d=devices[id];
@@ -65,7 +71,7 @@ export function transact(room,msg,id,now){
     }
    }
    if(Object.keys(devices).length>=20)return {status:429};
-   d=devices[id]={id,...(msg.room?{side:msg.side}:{}),name:msg.device+' '+id.slice(-4).toUpperCase(),seen:now,window:now,count:0,lastInvite:0};
+   d=devices[id]={id,...(msg.room?{side:msg.side}:{}),...(across?{until:now+120000}:{}),name:msg.device+' '+id.slice(across?-6:-4).toUpperCase(),seen:now,window:now,count:0,lastInvite:0};
   }
  }else if(!d)return {status:410};
  if(msg.room&&d.side!==msg.side)return {status:403};
@@ -86,6 +92,9 @@ export function transact(room,msg,id,now){
    return {status:409};
   // Drop old terminal pairs for these users (bounded state).
   for(const [k,p] of Object.entries(pairs))if(finished(p)&&[p.a,p.b].some(x=>x===id||x===to))delete pairs[k];
+  if(across&&(devices[to].until<=now||d.until<=now||(d.blockedBy||[]).includes(to)||
+    (d.sent||0)>=6))return {status:409};
+  if(across)d.sent=(d.sent||0)+1;
   d.lastInvite=now;
   pairs[key]={key,a:id,b:to,aName:d.name,bName:devices[to].name,phase:'invited',until:now+105000};
  }else if(!['join','poll'].includes(action)){
@@ -93,10 +102,13 @@ export function transact(room,msg,id,now){
   const p=pairs[key];
   if(!p||![p.a,p.b].includes(id))return {status:409};
   if(action==='cancel'&&!finished(p))cleanPair(p,'cancelled');
-  else if(action==='decline'&&p.phase==='invited'&&id===p.b)cleanPair(p,'declined');
+  else if(action==='decline'&&p.phase==='invited'&&id===p.b){
+   if(across&&devices[p.a])devices[p.a].blockedBy=[...(devices[p.a].blockedBy||[]),id].slice(-20);
+   cleanPair(p,'declined');
+  }
   else if(action==='accept'&&p.phase==='invited'&&id===p.b){p.phase='accepted';p.until=now+90000;}
-  else if(action==='offer'&&id===p.a&&p.phase==='accepted'&&sdpOK(msg.sdp,!!msg.room)){p.phase='offered';p.offer=msg.sdp;p.until=now+90000;}
-  else if(action==='answer'&&id===p.b&&p.phase==='offered'&&sdpOK(msg.sdp,!!msg.room)){p.phase='answered';p.answer=msg.sdp;delete p.offer;p.until=now+90000;}
+  else if(action==='offer'&&id===p.a&&p.phase==='accepted'&&sdpOK(msg.sdp,!!msg.room||msg.mode==='any')){p.phase='offered';p.offer=msg.sdp;p.until=now+90000;}
+  else if(action==='answer'&&id===p.b&&p.phase==='offered'&&sdpOK(msg.sdp,!!msg.room||msg.mode==='any')){p.phase='answered';p.answer=msg.sdp;delete p.offer;p.until=now+90000;}
   else return {status:409};
  }
  // A recipient only receives the SDP intended for its agreed session.
@@ -108,7 +120,10 @@ export function transact(room,msg,id,now){
   if(!first&&p.phase==='offered')pair.sdp=p.offer;
   if(first&&p.phase==='answered')pair.sdp=p.answer;
  }
- return {...(msg.room?{privateRoom:true}:{}),name:d.name,id,devices:Object.values(devices).filter(x=>x.id!==id&&!peerBusy(x.id)).map(({id,name})=>({id,name})),pair};
+ return {...(msg.room?{privateRoom:true}:{}),...(across?{mode:'any'}:{}),name:d.name,id,
+  devices:Object.values(devices).filter(x=>x.id!==id&&!peerBusy(x.id)&&
+    (!across||(x.until>now&&!(d.blockedBy||[]).includes(x.id)&&!(x.blockedBy||[]).includes(id))))
+    .map(({id,name})=>({id,name})),pair};
 }
 const make=(req,status,data,ctx)=>new Response(JSON.stringify(data),{status,headers:{
  'Content-Type':'application/json','Cache-Control':'no-store',
@@ -117,7 +132,7 @@ const make=(req,status,data,ctx)=>new Response(JSON.stringify(data),{status,head
 }});
 async function exchange(store,msg,group,passive=false){
   const id=hash(msg.token).slice(0,32),date=new Date().toISOString().slice(0,10);
-  const roomKey=date+'/'+hash(msg.room?'fd6-pair:'+msg.room:'flickdrop-room:'+group);
+  const roomKey=date+'/'+hash(msg.mode==='any'?'flickdrop-opt-in-v61':msg.room?'fd6-pair:'+msg.room:'flickdrop-room:'+group);
   for(let n=0;n<8;n++){
    const old=await store.getWithMetadata(roomKey,{type:'json',consistency:'strong'});
    const room=old?.data||{devices:{},pairs:{}};
@@ -126,7 +141,7 @@ async function exchange(store,msg,group,passive=false){
    if(result.status)return result;
    // Passive presence reads may reuse a recent heartbeat. A fresh visit, invite,
    // consent, description or departure always uses the conditional write below.
-   if(passive&&msg.action==='poll'&&Date.now()-lastSeen<10000)return result;
+   if((passive||msg.mode==='any'&&!result.pair)&&msg.action==='poll'&&Date.now()-lastSeen<9000)return result;
    const write=await store.setJSON(roomKey,room,old?{onlyIfMatch:old.etag}:{onlyIfNew:true});
    if(write.modified)return result;
    await new Promise(r=>setTimeout(r,15+Math.random()*60));
@@ -170,10 +185,11 @@ export function handler(store){
    return respond(200,{items});
   }
   if(!msg||!validId(msg.token)||!['join','poll','invite','accept','decline','offer','answer','leave','cancel'].includes(msg.action))return respond(400,{error:'Invalid request'});
-  const allowed=['token','action','device','key','to','sdp','room','side'];
+  const allowed=['token','action','device','key','to','sdp','room','side','mode'];
+  if('mode' in msg&&(msg.mode!=='any'||'room' in msg||'side' in msg))return respond(400,{error:'Invalid discovery mode'});
   if('room'in msg&&(typeof msg.room!=='string'||!/^[a-f0-9]{64}$/.test(msg.room)||![0,1].includes(msg.side)))return respond(400,{error:'Invalid room'});
   if(!msg.room&&'side'in msg)return respond(400,{error:'Invalid side'});if(Object.keys(msg).some(k=>!allowed.includes(k)))return respond(400,{error:'Invalid field'});
-  if('sdp'in msg&&(!['offer','answer'].includes(msg.action)||!sdpOK(msg.sdp,!!msg.room)))return respond(400,{error:'Invalid description'});
+  if('sdp'in msg&&(!['offer','answer'].includes(msg.action)||!sdpOK(msg.sdp,!!msg.room||msg.mode==='any')))return respond(400,{error:'Invalid description'});
   const result=await exchange(store,msg,group);
   return result.status?respond(result.status,{error:'Not available'}):respond(200,result);
  }

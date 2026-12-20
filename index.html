@@ -375,6 +375,21 @@ progress::-moz-progress-bar{border-radius:12px}
  .connected #peerCapabilities{font-size:11px}
  .connected #leave{padding:6px 7px;font-size:13px}
 }
+
+#anyFind{margin-top:10px}
+#switchMode,#nearRetry{margin-top:10px}
+#acrossDialog p{margin:14px 0;line-height:1.5}
+#timeLeft{color:var(--muted);font-size:12px;margin:-4px auto 12px;font-variant-numeric:tabular-nums}
+#nearby .radar{width:clamp(102px,19svh,154px);height:clamp(102px,19svh,154px)}
+#nearby .deviceName{min-width:0;overflow-wrap:anywhere}
+#nearby #nearSettings{margin-bottom:0}
+#nearby .privacyNote{margin-top:6px}
+#nearby #deviceList:not(:empty){margin-bottom:12px}
+@media(max-width:759px) and (max-height:880px){
+ #intro .art svg{max-height:clamp(125px,21svh,188px)}
+ header{padding-block:15px}
+ footer{padding-block:17px}
+}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
@@ -412,19 +427,29 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 <h1>Pair your devices</h1>
 <p>Flick photos, links and files straight to another screen.</p></div>
 <div class="homeActions"><button id="find" class="primary" data-icon="radar">Find nearby devices</button>
+<button id="anyFind" class="soft" data-icon="globe">Any network</button>
 <button id="homeLink" class="soft homeLink" data-icon="link">Prepare a link</button><div class="modeDivider"><span>Private QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
 <small class="homePrivacy">QR mode works without a discovery service.</small></div>
 <div class="note" id="homeNote" role="status"></div>
 </section>
+<dialog id="acrossDialog" aria-labelledby="acrossTitle">
+<div class="row"><h2 id="acrossTitle">Any network</h2><button class="round" id="acrossClose" data-icon="x" aria-label="Close"></button></div>
+<p>Open this option on both devices, even on different Wi-Fi or mobile data.</p>
+<p>For two minutes, anyone using this service can see your temporary device label and request a connection. Only accept a label you recognise.</p>
+<p>Connecting can reveal your IP address to the other device. Check the eight digits together before sharing. Mobile data charges may apply.</p>
+<button id="acrossStart" class="primary" data-icon="globe">Show my device</button>
+</dialog>
 <section id="nearby" class="panel" hidden>
  <div class="row"><button class="round" id="nearBack" aria-label="Stop discovery" data-icon="back"></button><span class="tag" id="nearTag">Nearby mode</span><span class="spacer"></span></div>
  <div id="nearLobby">
   <div class="radar" aria-hidden="true"><i></i><i></i><i></i><div data-icon="send"></div></div>
-  <h1>Find nearby devices</h1><p id="nearStatus" role="status">Checking the discovery service…</p>
+  <h1 id="searchTitle">Find nearby devices</h1><p id="nearStatus" role="status">Checking the discovery service…</p>
   <div id="myDevice" class="self" hidden><span class="dot"></span><span>You are <strong id="myName"></strong></span></div>
+  <small id="timeLeft" hidden></small>
   <div id="deviceList" aria-label="Available devices"></div>
   <label id="rememberRow" class="check" hidden><input id="rememberNear" type="checkbox"> Open nearby mode automatically next time</label>
   <button id="nearRetry" class="soft" hidden>Try again</button>
+  <button id="switchMode" class="soft" hidden>Try Any network</button>
   <button id="nearSettings" class="link">Discovery settings</button>
  </div>
  <div id="nearRequest" hidden>
@@ -432,10 +457,10 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
   <h1 id="requestTitle"></h1><p id="requestText"></p>
   <div id="requestButtons" class="row" hidden><button class="soft" id="nearDecline">Decline</button><button class="primary" id="nearAccept">Accept</button></div>
   <div class="spinner" id="nearWait" hidden></div>
-  <div id="checkBox" hidden><div class="matchCode" id="matchCode">•••• ••••</div><p>Compare this code with the device in front of you. Only continue if the codes match.</p><button id="matchYes" class="primary">Codes match</button></div>
+  <div id="checkBox" hidden><div class="matchCode" id="matchCode">•••• ••••</div><p>Check all eight digits on both screens, or compare by voice with the person you know. Cancel if they differ.</p><button id="matchYes" class="primary">Codes match</button></div>
   <button id="nearCancel" class="link">Cancel</button>
  </div>
- <div id="nearPrivacy" class="privacyNote" data-icon="lock">Nearby lists devices sharing your public network address. QR pairing stays entirely local.</div>
+ <div id="nearPrivacy" class="privacyNote" data-icon="lock"><span id="privacyText">Nearby lists devices sharing your public network address. QR pairing stays entirely local.</span></div>
 </section>
 <dialog id="setup"><div class="row"><h2>Discovery settings</h2><button id="setupClose" class="round" data-icon="x" aria-label="Close"></button></div>
  <p>Enter the HTTPS address of your deployed FlickDrop discovery service. This is a one-time setup. Use your own service, or a service you trust.</p>
@@ -508,7 +533,7 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.0.4</small><small class="copyright" id="copyright">c. 2027 AP</small></footer>
+<footer><span data-icon="lock">Direct transfers · No cloud uploads</span><small class="version">v6.1</small><small class="copyright" id="copyright">c. 2027 AP</small></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -531,17 +556,19 @@ FlickDrop</div><div class="headerActions"><button id="themeToggle" class="round"
  <label class="check soundCheck"><input id="autoSaved" type="checkbox"><span>Find saved devices on launch<small>Checks for up to five minutes while this page is open.</small></span></label></div>
  <div class="prefGroup"><h3 class="prefHeading">Feedback</h3><label class="check soundCheck"><input id="soundToggle" type="checkbox"><span>Sound feedback<small>Play a short tone when a file is flicked or received.</small></span></label><small id="hapticStatus"></small></div>
 </div>
+<h3>Any network</h3><p>On both devices, choose Any network and Show my device. Check the temporary label, tap one device, accept on the other and compare all eight digits before confirming on both. There is no invitation link. Other users of this service may appear. Decline unexpected requests.</p>
+<p>Discovery ends after two minutes or when you leave. A stale listing can take about 25 seconds to disappear. Netlify coordinates discovery and Cloudflare STUN helps find a direct route. Some networks block direct connections. Try the same Wi-Fi if that happens.</p>
 <h3>Find devices</h3><p>Open Nearby mode on both devices on the same trusted Wi-Fi. Tap the other device, accept the request, and compare the verification code on both screens. Discovery uses your public IP and temporary device identifiers. It may also find devices sharing an internet address; only connect to a device you recognise. Discovery pauses after five minutes. QR mode needs no discovery service.</p>
 <h3>Pair by QR</h3><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 <h3>Send either way</h3><p>Choose one or more photos or files. With v5.3 or newer on both devices, flick the whole selection up or right, or tap Send. The receiver accepts the batch once. Each file arrives separately in the inbox. Instant receive is optional for the connected device. Leave both screens awake and open.</p>
-<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.0.4 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Use Find nearby devices on the same Wi-Fi once. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
+<h3>Send a link</h3><p>Connect, choose Link, paste an HTTP or HTTPS address and flick or tap Send. On the other device, accept and tap Open link. Both devices must support links; update and reconnect if needed. FlickDrop no longer falls back to a text file. If an older sender sends a valid Link.txt, v6.1 recognises that link automatically. An iOS Shortcut can open this website with an encoded link following #send= in the address. The fragment stays on your device.</p><h3>My devices</h3><p>Connect once using Any network or Find nearby devices. Verify the codes, then tap Remember this device and approve on the other screen. Each browser keeps its own names and pairing keys. Return to the same website and browser on both devices. Tap an online device and accept on the other screen. If a network prevents a direct connection, try another network or Nearby. Edit lets you rename or forget a device. Clearing website data removes these pairings.</p>
 <h3>Physical flick</h3><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p>
 <h3>Save received photos</h3><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
-<h3>Having trouble?</h3><p>Use a home Wi-Fi network. Allow the camera and local network if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
+<h3>Having trouble?</h3><p>Use the same FlickDrop site and discovery mode on both screens. After changing networks, reconnect if the link breaks and resend unfinished items. For QR, use the same Wi-Fi and allow camera and local network access if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
 <h3>What stays private?</h3><p>The host serves the app and may log visits. QR codes include temporary network details. Scan only a device you trust. Files travel over an encrypted WebRTC connection. This app has no upload service, tracking or relay. While you drag, the other screen receives a motion cue. The name and size appear when you send, and the file follows after acceptance. The camera stops after scanning. Your own Photos or Files settings may sync saved copies.</p>
 <h3>On your Home Screen</h3><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p>
 <small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>FlickDrop 6.0.4 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 6.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13291,6 +13318,8 @@ var qrcode = function() {
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
+ computer:'M4 5h16v12H4zM2 20h20',
  radar:'M12 4a8 8 0 1 0 8 8M12 8a4 4 0 1 0 4 4M12 12l8-8M12 12h.01',
  check:'M5 12l4 4L19 6',
  edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4',
@@ -13338,7 +13367,7 @@ function page(id){
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap();
-const MAX_LINK=8192, APP_VERSION='6.0.4';
+const MAX_LINK=8192, APP_VERSION='6.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -13399,6 +13428,7 @@ function panel(step,title,hint,ids=[]){
  ['display','finder','wait','next','retry','restart','photoQR'].forEach(id=>visible(id,ids.includes(id)));
 }
 function reset(reason='',bad=false){
+ pausedSearch=null;clearTimeout(wakeTimer);
  stopWatches();closeTrust();clearTimeout(session?.trustTimer);
  const s=session;session=null;motionSession=null;disarmMotion();$('instantReceive').checked=false;hideArrival();stopNearby();stopCamera();hideGhost();
  if(s){clearTimeout(s.timer);clearTimeout(s.lost);clearTimeout(s.featureTimer);s.dc?.close();s.pc?.close()}
@@ -13408,6 +13438,9 @@ function reset(reason='',bad=false){
 function fail(s,msg){
  if(s!==session)return;
  if(s.contact){reset(msg,true);return}
+ if(s.nearby&&!s.open){
+  reset();showSearchError(s.any?'any':'local',msg);return;
+ }
  if(s.open){reset(msg+' Pair again to continue.',true);return}
  reset();page('pair');panel('Pairing paused','Let’s try again',msg,['restart']);
 }
@@ -13458,9 +13491,9 @@ function attach(s,dc){
  };
  if(dc.readyState==='open')opened();
 }
-function gather(pc){
+function gather(pc,allowPartial=false){
  return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>end(false),15000);
+   const timer=setTimeout(()=>end(allowPartial&&/^a=candidate:.* typ (host|srflx)( |$)/m.test(pc.localDescription?.sdp||'')),15000);
    function end(ok){clearTimeout(timer);pc.removeEventListener('icegatheringstatechange',check);ok?resolve():reject(Error('Wi-Fi setup timed out. Check local network access and retry.'))}
    function check(){if(pc.iceGatheringState==='complete')end(true)}
    pc.addEventListener('icegatheringstatechange',check);check();
@@ -14168,7 +14201,7 @@ function onDeviceOrientation(e){
 }
 updateMotionUI(wristDefault);
 
-let near=null;
+let near=null,searchMode='local',pausedSearch=null,wakeTimer=0;
 const saved=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
 const save=(key,value)=>{try{value===null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}};
 
@@ -14361,7 +14394,7 @@ async function watchBatch(epoch,started){
   clearTimeout(timer);if(epoch===watchEpoch)watchController=null;
  }
  if(epoch!==watchEpoch)return;
- label('savedStatus',failed?(list[0].url?'Checking again soon. Make sure the v6.0.1 service is live.':'Set up discovery under Find nearby devices.'):'Open FlickDrop on both devices to connect.');
+ label('savedStatus',failed?(list[0].url?'Checking again soon. Make sure both devices use the same FlickDrop site.':'Set up discovery under Find nearby devices.'):'Open FlickDrop on both devices to connect.');
  renderSaved();
  const delay=list.some(w=>w.peer)?3500:failed?12000:Date.now()-started<20000?3000:9000;
  watchPoll=setTimeout(()=>watchBatch(epoch,started),delay);
@@ -14482,14 +14515,22 @@ const endpointOf=value=>{
  }catch{return null}
 };
 const deviceType=()=>kind()==='Browser'?'Computer':kind();
+const searchType=n=>n.any&&/CrOS/i.test(navigator.userAgent)?'Chromebook':deviceType();
 const validNearId=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
 const validNearKey=s=>typeof s==='string'&&/^[a-f0-9]{16}$/.test(s);
-const validName=s=>typeof s==='string'&&/^(iPhone|iPad|Android|Computer) [0-9A-F]{4}$/.test(s);
+const validName=s=>typeof s==='string'&&/^(iPhone|iPad|Android|Computer|Chromebook) [0-9A-F]{4}(?:[0-9A-F]{2})?$/.test(s);
 const endpointPath='/.netlify/functions/discovery';
 const displayStatus=s=>label('nearStatus',s);
 function lobby(){
  visible('nearPrivacy',!near?.contact);
- visible('nearLobby',true);visible('nearRequest',false);label('nearTag','Nearby mode');
+ const any=searchMode==='any'&&!near?.contact;
+ visible('nearLobby',true);visible('nearRequest',false);
+ label('nearTag',any?'Any network':'Nearby mode');
+ label('searchTitle',any?'Find devices':'Find nearby devices');
+ label('privacyText',any?'Other users can see your temporary label. Leave with the back arrow.':'Nearby uses your public network address. If a device is missing, try Any network on both screens.');
+ visible('timeLeft',!!(any&&near?.deadline));
+ visible('switchMode',!near?.contact);
+ label('switchMode',any?'Use nearby mode':'Try Any network');
 }
 function requestPanel(title,description,{buttons=false,waiting=false,code=false}={}){
  visible('nearLobby',false);visible('nearRequest',true);
@@ -14499,7 +14540,7 @@ function requestPanel(title,description,{buttons=false,waiting=false,code=false}
 function stopNearby(){
  const n=near;near=null;
  if(!n)return;
- clearTimeout(n.poll);clearTimeout(n.expire);
+ clearTimeout(n.poll);clearTimeout(n.expire);clearInterval(n.clock);
  n.controller?.abort();
  leaveRoom(n);
 }
@@ -14522,7 +14563,7 @@ $('setupClose').onclick=()=>$('setup').close();
 $('setupSave').onclick=()=>{
  const url=endpointOf($('endpoint').value);
  if(!url){label('setupError','Enter a valid https://…netlify.app address.');return}
- save('fd5-endpoint',url);$('setup').close();startNearby();
+ save('fd5-endpoint',url);$('setup').close();startNearby(searchMode);
 };
 $('setupDownload').onclick=()=>{
  const url=endpointOf($('endpoint').value);
@@ -14535,32 +14576,49 @@ $('setupClear').onclick=()=>{save('fd5-endpoint',null);save('fd5-auto',null);$('
 $('rememberNear').onchange=e=>save('fd5-auto',e.target.checked?'yes':null);
 function stopAuto(){save('fd5-auto',null)}
 $('nearBack').onclick=()=>{stopAuto();reset()};
-$('nearRetry').onclick=()=>startNearby();
 $('find').onclick=()=>startNearby();
+function askAcross(){
+ if(session||near?.intent||$('acrossDialog').open)return;
+ if(near)stopNearby();
+ $('acrossDialog').showModal();
+}
+$('anyFind').onclick=askAcross;
+$('acrossClose').onclick=()=>$('acrossDialog').close();
+$('acrossDialog').onclose=()=>{
+ if(!near&&!session&&!$('nearby').hidden&&$('nearRetry').hidden)reset();
+};
+$('acrossStart').onclick=()=>{
+ $('acrossDialog').close();startNearby('any');
+};
+$('nearRetry').onclick=()=>searchMode==='any'?askAcross():startNearby();
+$('switchMode').onclick=()=>searchMode==='any'?startNearby():askAcross();
 function renderDevices(n,devices){
  const list=$('deviceList');list.replaceChildren();
  if(!Array.isArray(devices))return;
  for(const d of devices.slice(0,19)){
   if(!validNearId(d.id)||!validName(d.name)||d.id===n.id)continue;
   const button=element('button','','device');
-  const ico=element('span','','deviceIcon');ico.append(icon(d.name.startsWith('Computer')?'folder':'phone'));
-  const info=element('span','','deviceName');info.append(element('strong',d.name),element('small','Tap to request connection'));
+  const ico=element('span','','deviceIcon');ico.append(icon(/^(Computer|Chromebook)/.test(d.name)?'computer':'phone'));
+  const info=element('span','','deviceName');info.append(element('strong',d.name),element('small',n.any?'Check the label before requesting':'Tap to request connection'));
   button.append(ico,info,icon('send'));
   button.onclick=()=>{
-   if(near!==n||n.intent||session)return;
+   if(near!==n||n.intent||session||n.any&&Date.now()>=n.deadline)return;
    const key=token();n.intent={key,first:true,name:d.name,peer:d.id,phase:'sending'};
    requestPanel('Requesting connection','Waiting for '+d.name+' to accept.',{waiting:true});
    command(n,'invite',{key,to:d.id});
   };
   list.append(button);
  }
- displayStatus(list.childElementCount?'Choose the device in front of you.':'No available devices yet. Open Nearby mode on the other device on the same Wi-Fi.');
+ displayStatus(list.childElementCount?'Choose the matching device label.':n.any?'Choose Any network → Show my device on the other screen too.':'Open Find nearby devices on the other screen using the same Wi-Fi.');
 }
 function nearError(n,message){
  if(near!==n)return;
  if(n.contact){reset(message,true);return}
  if(session?.nearby)return fail(session,message);
- stopNearby();page('nearby');lobby();visible('myDevice',false);visible('rememberRow',false);
+ stopNearby();showSearchError(n.any?'any':'local',message);
+}
+function showSearchError(mode,message){
+ searchMode=mode;page('nearby');lobby();visible('myDevice',false);visible('rememberRow',false);
  $('deviceList').replaceChildren();displayStatus(message);visible('nearRetry',true);
 }
 function enqueue(n,action,fields={}){
@@ -14585,10 +14643,27 @@ async function command(n,action,fields={}){
  try{
   const state=await enqueue(n,action,fields);
   if(near===n&&n.commands===1){
+   if(n.any&&!n.intent&&!session&&Date.now()>=n.deadline){expireSearch(n);return}
    n.failures=0;n.hasPeers=!!state.devices?.length;processState(n,state);
   }
  }catch(e){
   if(near!==n)return;
+  // Wi-Fi and mobile data can belong to different discovery rooms.
+  // Re-register only an idle search. Never repeat an approval or a send.
+  if(!n.contact&&!n.intent&&!session&&n.commands===1&&Date.now()<n.deadline){
+   if(action==='poll'&&e.status===410){
+    n.joined=false;n.failures=0;n.rejoin=true;
+    $('deviceList').replaceChildren();visible('myDevice',false);
+    displayStatus('Network changed. Refreshing devices…');return;
+   }
+   if((action==='join'||action==='poll')&&(!e.status||e.status>=500)){
+    n.failures=Math.min(4,(n.failures||0)+1);n.rejoin=!n.joined;
+    $('deviceList').replaceChildren();visible('myDevice',false);
+    displayStatus('Waiting for a connection. Retrying automatically…');return;
+   }
+  }
+  if(n.any&&e.status===400&&action==='join')return nearError(n,'Any network needs the v6.1 discovery service. Check that both update files are live.');
+  if(n.any&&e.status===429)return nearError(n,'Discovery is busy. Please try again shortly.');
   // Retrying a read is safe. Never replay an invitation or approval.
   if(action==='poll'&&(!e.status||e.status>=500)&&(n.failures||0)<2){n.failures=(n.failures||0)+1;return}
   if(n.contact){reset('Saved device unavailable. Open FlickDrop on both screens and retry.',true);return}
@@ -14599,33 +14674,51 @@ async function command(n,action,fields={}){
  }finally{
   n.commands--;
   if(near===n&&!n.commands){
-   const delay=n.failures?2000*n.failures:n.intent||session?.nearby?1400:n.hasPeers||Date.now()-n.started<20000?3000:9000;
-   clearTimeout(n.poll);n.poll=setTimeout(()=>command(n,'poll'),delay);
+   const delay=n.failures?2000*n.failures:n.rejoin?180:n.intent||session?.nearby?1400:n.hasPeers||Date.now()-n.started<20000?3000:9000;
+   clearTimeout(n.poll);n.poll=setTimeout(()=>continueSearch(n),delay);
   }
  }
 }
-async function startNearby(){
- visible('nearPrivacy',true);
- reset();page('nearby');lobby();visible('nearRetry',false);visible('myDevice',false);visible('rememberRow',false);$('deviceList').replaceChildren();
+function continueSearch(n){
+ if(near!==n||n.commands||!n.url)return;
+ if(!n.contact&&!n.intent&&!session&&Date.now()>=n.deadline){expireSearch(n);return}
+ if(n.rejoin||!n.joined){
+  n.rejoin=false;command(n,'join',{device:searchType(n)});
+ }else command(n,'poll');
+}
+function expireSearch(n){
+ if(near!==n)return;
+ if(n.intent||session?.nearby){n.expire=setTimeout(()=>expireSearch(n),3000);return}
+ nearError(n,n.any?'Two-minute search ended. Tap Try again to be visible again.':'Discovery paused after five minutes. Tap Try again.');
+}
+function updateCountdown(n){
+ if(near!==n)return;
+ const seconds=Math.max(0,Math.ceil((n.deadline-Date.now())/1000));
+ label('timeLeft','Visible for '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'));
+}
+async function startNearby(mode='local',resume=null){
+ if(session?.open)return;
+ const any=mode==='any';
+ reset();searchMode=mode;
+ const n=near={any,scope:any?{mode:'any'}:{},token:resume?.token||token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),joined:false};
+ n.started=Date.now();n.deadline=resume?.deadline||n.started+(any?120000:300000);
+ page('nearby');lobby();visible('nearRetry',false);visible('myDevice',false);visible('rememberRow',false);$('deviceList').replaceChildren();
+ if(n.deadline<=Date.now())return expireSearch(n);
+ n.expire=setTimeout(()=>expireSearch(n),n.deadline-Date.now());
+ if(any){updateCountdown(n);n.clock=setInterval(()=>updateCountdown(n),1000)}
  displayStatus('Connecting to discovery service…');
- const n=near={token:token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),joined:false};
  const url=await readEndpoint();if(near!==n)return;
- if(!url){displayStatus('Nearby mode needs one-time service setup. QR pairing is ready to use.');visible('nearRetry',true);showSetup();return}
- n.url=url;
- // Bounded sessions avoid leaving discovery running unattended or exhausting a free quota.
- n.started=Date.now();
- const expireSearch=()=>{
-  if(near!==n)return;
-  if(n.intent||session?.nearby){n.expire=setTimeout(expireSearch,15000);return}
-  nearError(n,'Discovery paused after 5 minutes. Tap Try again.');
- };
- n.expire=setTimeout(expireSearch,300000);
- command(n,'join',{device:deviceType()});
+ if(!url){
+  nearError(n,'This website needs a discovery service address. Open the same Netlify site on both devices or configure it here.');
+  if(!$('setup').open)showSetup();return;
+ }
+ n.url=url;continueSearch(n);
 }
 function processState(n,state){
+ if(n.any&&state?.mode!=='any')return nearError(n,'Update the discovery service to v6.1 for Any network.');
  if(!validNearId(state?.id)||!validName(state.name)){nearError(n,'Unexpected response from the discovery service.');return}
  n.id=state.id;n.joined=true;
- label('myName',state.name);visible('myDevice',true);visible('rememberRow',true);$('rememberNear').checked=saved('fd5-auto')==='yes';
+ label('myName',state.name);visible('myDevice',true);visible('rememberRow',!n.any&&!n.contact);$('rememberNear').checked=saved('fd5-auto')==='yes';
  const p=state.pair;
  if(p&&(!validNearKey(p.key)||!validNearId(p.peer)||!validName(p.name)))return nearError(n,'Invalid connection request.');
  if(n.contact&&(!p||['declined','cancelled','expired','unavailable'].includes(p.phase))){
@@ -14648,7 +14741,8 @@ function processState(n,state){
  }
  if(n.ignored.has(p.key))return;
  if(p.phase==='invited'&&!p.first&&!n.intent){
-  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+' wants to connect. Accept only if you recognise this device.',{buttons:true});
+  if(n.any&&Date.now()>=n.deadline)return expireSearch(n);
+  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+(n.any?' wants to connect to '+state.name+'. Check their label first. Accepting can reveal your IP address.':' wants to connect. Accept only if you recognise this device.'),{buttons:true});
   return;
  }
  if(p.phase==='invited')return;
@@ -14657,7 +14751,7 @@ function processState(n,state){
  if(!p.first&&p.phase==='offered'&&!session){createNearbyPeer(n,p);return}
  if(p.first&&p.phase==='answered'&&session?.nearby&&!session.remoteApplied){
   const s=session;s.remoteApplied=true;
-  if(!validSDP(p.sdp,!!n.contact))return fail(s,'Invalid reply.');
+  if(!validSDP(p.sdp,!!n.contact||!!n.any))return fail(s,'Invalid reply.');
   s.negotiated=true;
   s.pc.setRemoteDescription({type:'answer',sdp:p.sdp}).catch(()=>fail(s,'The reply could not be applied.'));
  }
@@ -14689,28 +14783,29 @@ function validSDP(s,remote=false){
 }
 async function createNearbyPeer(n,p){
  if(near!==n||session)return;
- const s=session={nearby:true,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
- const unavailable=n.contact?'No direct route. Try a different network or Nearby on the same Wi-Fi. No files were relayed.':'Direct Wi-Fi connection failed. Try again on the same trusted network.';
- requestPanel('Connecting…',n.contact?'Finding a direct route to '+n.contact.name+'…':'Establishing a direct link over your Wi-Fi.',{waiting:true});
+ const s=session={nearby:true,any:!!n.any,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
+ const remote=!!(n.contact||n.any);
+ const unavailable=remote?'Device found, but no direct connection. Try a different network or use the same Wi-Fi on both devices.':'Device found, but the local connection failed. Try Any network on both devices.';
+ requestPanel('Connecting…',remote?'Looking for a direct route to '+s.name+'…':'Establishing a direct link over your Wi-Fi.',{waiting:true});
  timeout(s,75000,unavailable);
  try{
-  const pc=s.pc=new RTCPeerConnection({iceServers:n.contact?[{urls:'stun:stun.cloudflare.com:3478'}]:[]});
+  const pc=s.pc=new RTCPeerConnection({iceServers:remote?[{urls:'stun:stun.cloudflare.com:3478'}]:[]});
   pc.onconnectionstatechange=pc.oniceconnectionstatechange=()=>{
    if(s!==session)return;
    const states=[pc.connectionState,pc.iceConnectionState];clearTimeout(s.lost);
-   if(states.includes('failed'))fail(s,unavailable);
+   if(states.includes('failed'))fail(s,s.open?'The direct connection was lost.':unavailable);
    else if(states.includes('disconnected'))s.lost=setTimeout(()=>fail(s,'Connection interrupted.'),30000);
   };
   if(s.first)attach(s,pc.createDataChannel('flickdrop4',{ordered:true}));
   else{
-   if(!validSDP(p.sdp,!!n.contact))throw Error('Invalid offer.');
+   if(!validSDP(p.sdp,!!n.contact||!!n.any))throw Error('Invalid offer.');
    pc.ondatachannel=e=>attach(s,e.channel);
    await pc.setRemoteDescription({type:'offer',sdp:p.sdp});
   }
   await pc.setLocalDescription(await (s.first?pc.createOffer():pc.createAnswer()));
-  await gather(pc);
+  await gather(pc,remote);
   if(s!==session||near!==n)return;
-  const sdp=pc.localDescription.sdp;if(!validSDP(sdp,!!n.contact))throw Error('No usable local address. Check Wi-Fi access.');
+  const sdp=pc.localDescription.sdp;if(!validSDP(sdp,!!n.contact||!!n.any))throw Error('No usable local address. Check Wi-Fi access.');
   if(!s.first)s.negotiated=true;
   command(n,s.first?'offer':'answer',{key:s.key,sdp});
  }catch(e){if(s===session)fail(s,unavailable)}
@@ -14744,11 +14839,34 @@ function maybeVerified(s){
  if(session===s&&s.mine&&s.theirs){stopNearby();finishOpen(s)}
 }
 
+function scheduleNetworkCheck(){
+ clearTimeout(wakeTimer);
+ wakeTimer=setTimeout(()=>{
+  if(document.hidden||session)return;
+  const n=near;
+  if(n){
+   if(!n.contact&&!n.intent&&n.url&&!n.commands){
+    clearTimeout(n.poll);n.failures=0;continueSearch(n);
+   }
+  }else if(!$('home').hidden&&contacts.length&&watchers.length)watchHome(true);
+ },400);
+}
+window.addEventListener('online',scheduleNetworkCheck);
+navigator.connection?.addEventListener?.('change',scheduleNetworkCheck);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){disarmMotion();stopWatches()}
- if(!document.hidden&&!session&&!near&&!$('home').hidden)watchHome();
  if(document.hidden&&drag)returnCard();
- if(document.hidden&&near&&!session){stopNearby();page('home');}
+ if(document.hidden&&near&&!session){
+  const n=near;
+  pausedSearch=(!n.intent&&!n.contact&&n.url&&!document.querySelector('dialog[open]'))?
+   {mode:n.any?'any':'local',deadline:n.deadline,token:n.token}:null;
+  stopNearby();page('home');
+ }
+ if(!document.hidden&&!session&&!near&&!$('home').hidden){
+  const resume=pausedSearch;pausedSearch=null;
+  if(resume&&resume.deadline>Date.now())startNearby(resume.mode,resume);
+  else watchHome();
+ }
  if(!document.hidden)startArmedMotion();
  if(!document.hidden&&stream){
   $('camera').play().catch(()=>{if(stream){visible('retry',true);label('pairMsg','Camera paused. Tap Try camera again.')}});
