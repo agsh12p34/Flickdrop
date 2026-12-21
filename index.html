@@ -505,6 +505,32 @@ footer .creditLine small{margin:0;font-size:11px}
 #guide #transferPrivacy{margin:12px 0 14px}
 #guide #transferPrivacy .transferNote{font-size:14px;line-height:1.5;margin:0;text-align:left}
 #guide #transferPrivacy summary{color:var(--text);line-height:1.45}
+#roomInput{width:100%;min-width:0;color:var(--text);font:700 17px Manrope,sans-serif;text-transform:uppercase;letter-spacing:1px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:10px 12px}
+#roomJoin{width:auto;min-width:76px;min-height:50px}
+#roomValue{font-size:clamp(26px,7.5vw,36px);font-weight:800;color:var(--violet);letter-spacing:2px;margin:18px auto 0}
+#roomValue:empty,#roomValue:empty+small,#roomStatus:empty{display:none}
+#roomStatus{margin:14px auto}
+#roomServer,#searchServer,.roomInfo{display:block;font-size:12px;overflow-wrap:anywhere}
+.roomInfo{margin-top:18px;line-height:1.6;color:var(--muted)}
+#codePage h1{margin:16px auto}
+#codeHome,#stopRoom,#useSite{margin:4px auto 0;min-height:42px}
+#codeHome + .modeDivider{margin-top:8px}
+#nearLobby .refreshRow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#searchServer{color:var(--muted);margin-top:4px}
+#useSite{font-size:13px}
+#morePairing{display:flex;gap:6px;margin:8px auto 0;min-height:44px;color:var(--violet)}
+#morePairing .icon{width:17px;height:17px}
+#morePairing[aria-expanded=true] .icon{transform:rotate(180deg)}
+#pairChoices{text-align:center}
+#pairChoices .modeDivider{margin:15px 0 11px}
+#pairChoices.offlinePair .modeDivider{display:none}
+#privateStatus{margin-bottom:14px;color:var(--text);font-size:15px}
+#codeHome{min-height:50px}
+.qrHint{display:block;margin-top:10px;color:var(--muted);font-size:12px}
+#suggestCode{display:block;margin:10px auto 7px;color:var(--text);font-size:13px}
+#nearLobby.suggesting .refreshRow{gap:3px}
+#nearLobby.suggesting #codeSearch{order:-1;min-height:48px}
+@media(prefers-reduced-motion:no-preference){#morePairing .icon{transition:transform .16s ease}#pairChoices:not([hidden]){animation:deal .18s ease-out}}
 </style></head>
 <body>
 <div id="ghost" aria-hidden="true" data-icon="send">Incoming flick</div><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="g" x2="0.78" y2="1"><stop stop-color="#8874ff"/><stop offset="1" stop-color="#4b2ae9"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#g)"/><path fill="#fff" d="M11 29Q8 27 13 25L50 12Q54 11 52 16L39 52Q37 56 35 52L29 36 44 20 25 33Z"/><path fill="#dbfa75" d="M10 42l14-6-10 11zm9 8 8-10-3 13Z"/></svg>
@@ -553,8 +579,13 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 <h1>Pair your devices</h1>
 <p>Flick photos, files, links and text to another screen.</p></div>
 <div class="homeActions"><small id="privateStatus" hidden>Discovery off · QR only</small><button id="find" class="primary" data-icon="radar">Find devices</button><small id="scopeHint"></small>
-<div class="modeDivider"><span>QR pairing</span></div><div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
-</div>
+<button id="morePairing" class="link" aria-expanded="false" aria-controls="pairChoices">Other pairing options<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="pairChoices" hidden>
+<button id="codeHome" class="soft" data-icon="lock">Pair by code</button>
+<div class="modeDivider"><span>Pair by QR</span></div>
+<div class="row"><button id="show" class="soft" data-icon="qr">Show QR</button><button id="join" class="soft" data-icon="scan">Scan QR</button></div>
+<small class="qrHint">Use the same Wi-Fi. No internet needed.</small>
+</div></div>
 <div class="note" id="homeNote" role="status"></div>
 </section>
 <dialog id="acrossDialog" aria-labelledby="acrossTitle">
@@ -564,6 +595,20 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 <p>Connecting can reveal your IP address to the other device. Check the eight digits together before sharing. Mobile data charges may apply.</p>
 <button id="acrossStart" class="primary" data-icon="globe">Show my device</button>
 </dialog>
+<section class="panel" id="codePage" hidden>
+ <div class="row"><button id="codeBack" class="round" data-icon="back" aria-label="Stop pairing"></button><span class="tag">Pair by code</span><span class="spacer"></span></div>
+ <h1>Connect two devices</h1>
+ <div id="roomChoices">
+  <p>Create a code on one device. Enter it on the other.</p>
+  <button id="roomMake" class="primary">Create code</button>
+  <div class="modeDivider"><span>Already have a code?</span></div>
+  <div class="row"><input type="text" id="roomInput" aria-label="Pairing code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="XXXX XXXX" maxlength="12" enterkeyhint="go"><button class="soft" id="roomJoin">Join</button></div>
+ </div>
+ <div id="roomWaiting" hidden><div id="roomValue" dir="ltr"></div><small id="roomTimer"></small><button id="stopRoom" class="link">Start over</button></div>
+ <p id="roomStatus" role="status"></p>
+ <small id="roomServer"></small>
+ <small class="roomInfo">Uses the website’s pairing service without listing you publicly. Only share the code with someone you trust. Connecting can reveal your IP address. Compare the eight digits on both screens before sending.</small>
+</section>
 <section id="nearby" class="panel" hidden>
  <div class="row"><button class="round" id="nearBack" aria-label="Stop discovery" data-icon="back"></button><span class="tag" id="nearTag">Nearby mode</span><span class="spacer"></span></div>
  <div id="nearLobby">
@@ -580,6 +625,9 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
   
   <button id="nearRetry" class="soft" hidden>Try again</button>
   
+  <small id="suggestCode" role="status" hidden>Can’t see your device? Try pairing by code.</small><div class="refreshRow"><button class="link" id="checkNow" hidden>Check now</button><button class="link" id="codeSearch">Pair by code</button></div>
+  <small id="searchServer"></small>
+  <button class="link" id="useSite" hidden>Use website service</button>
   <button id="nearSettings" class="link">Discovery settings</button>
  </div>
  <div id="nearRequest" hidden>
@@ -662,7 +710,7 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v6.4</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v6.4.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -679,7 +727,7 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Settings &amp; help</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
 <div class="helpTopics" id="transferPrivacy">
-<p class="transferNote">Both pairing methods send files directly between devices over an encrypted connection. FlickDrop never uploads your files to a server.</p>
+<p class="transferNote">All three pairing methods send files directly between devices over an encrypted connection. FlickDrop never uploads your files to a server.</p>
 <details><summary>Sending confidential documents?</summary>
 <p>When you’re together, we recommend <b>QR pairing</b>. You can check the receiving device in person and exchange connection details without an online pairing service.</p>
 <p>Turn off <b>Online discovery</b> below on both devices to pause saved-device searches. Connect to the same trusted Wi-Fi, then scan each other’s codes in FlickDrop. Keep the codes private.</p>
@@ -699,8 +747,8 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 </div>
 <div class="helpTopics"><details><summary>Find devices</summary><p>Tap Find devices on both screens. The green “You are” label is what others see during your search. Saved nicknames are private to each browser. Any network is the default. For a local search, turn off Search any network before you tap Find devices. Nearby uses your public network address for up to five minutes.</p>
 <p>Any network makes your temporary label visible to everyone using this service for two minutes. A disconnected device can take 25 seconds to disappear. Check the label, accept only expected requests, then compare all eight digits on both devices before confirming.</p>
-<p>Netlify coordinates discovery. Any network and saved devices use Cloudflare STUN to help find a direct route. Some networks block direct transfers. Try the same Wi-Fi if that happens.</p>
-</details><details><summary>Pair by QR</summary><p>On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
+<p>Netlify coordinates discovery. Any network, code pairing and saved devices use Cloudflare STUN to help find a direct route. Some networks block direct transfers. Try the same Wi-Fi if that happens.</p>
+</details><details><summary>Both devices have labels but can’t find each other?</summary><p>Check that the search mode and service name match. Leave both screens open and tap Check now. If the list stays empty, choose Pair by code on both devices. On the home screen it’s under Other pairing options. Create a code on one and enter it on the other. Accept the request, then compare the eight digits on both screens.</p><p>Code pairing uses the website’s online service and a separate room for two devices. It also works across different networks where a direct connection is possible. The code expires in two minutes. Never share it publicly. If the service is down, local QR pairing still works on networks that allow direct connections.</p></details><details><summary>Pair by QR</summary><p>Open <b>Other pairing options</b> if needed. On one device tap <b>Show QR</b>. On the other tap <b>Scan QR</b> and allow camera access. When the reply appears, use the first device to scan it inside FlickDrop. Keep these codes private.</p>
 </details><details><summary>Send one or all</summary><p>Choose several photos or files in one go. Flick your wrist, swipe the card up, or tap Send to send the item shown. With one item, you can also swipe right. After delivery, the next card appears. Send all sends everything left together. Review &amp; reorder lets you remove items before sending.</p>
 <p>Instant receive is on by default. Turn it off under Connections to approve each item or batch. Keep both screens awake and open.</p>
 </details><details><summary>Browse and reorder</summary><p>With multiple items, swipe sideways or use the arrow keys to browse. Flick up to send the visible card. Review &amp; reorder changes the order for Send all.</p>
@@ -709,11 +757,11 @@ FlickDrop</div><div class="headerActions"><button class="round" id="shareApp" da
 </details><details><summary>Physical flick</summary><p>Allow motion when connecting, then select an item and wait for Ready. Hold your phone securely and gently tilt your wrist forward. Sensors pause when there is no selection or the app is hidden. You can turn automatic flick off above, swipe the card or tap Send.</p><small id="sensorStatus" hidden></small>
 </details><details><summary>Save received photos</summary><p>For iPhone and iPad, choose Save photos or Save to Photos beside a received photo. Touch and hold the full-size image, then use Add to Photos or Save Image in the system menu. If offered, select Share from that image menu first. The regular Share button may not include the Photos action. Download original saves the original file in Files. Move through a batch with Next and Previous. Save before closing or reloading.</p>
 </details><details><summary>Having trouble?</summary><p>Use the same FlickDrop site and discovery mode on both screens. After changing networks, reconnect if the link breaks. Resume a paused large transfer or restore the selection to start over. For QR, use the same Wi-Fi and allow camera and local network access if asked. Hold screens apart so the full white border fits in the square. If a code is hard to read, increase screen brightness and reduce glare. Guest networks may block pairing.</p>
-</details><details><summary>What information is shared?</summary><p>With Find devices, Netlify handles pairing details such as your temporary device label and network address. Any network and saved devices also use Cloudflare to find a direct connection. These services don’t receive your file names or contents.</p>
+</details><details><summary>What information is shared?</summary><p>With Find devices, Netlify handles pairing details such as your temporary device label and network address. Any network, code pairing and saved devices also use Cloudflare to find a direct connection. These services don’t receive your file names or contents.</p>
 <p>QR pairing exchanges connection details through the codes. The camera stops after scanning. The site host may still log visits when you open FlickDrop.</p>
 <p>The paired device sees a motion cue as you drag, then the file name and size when you send. With Instant receive on, it accepts files automatically. Saved copies may sync to a cloud account depending on your device settings.</p>
 </details><details><summary>On your Home Screen</summary><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p></details></div><small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>FlickDrop 6.4 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>FlickDrop 6.4.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -13515,13 +13563,13 @@ $('guide').addEventListener('close',()=>startArmedMotion());
 function page(id){
  if(id!=='home')stopWatches();
  if(id!=='desk'&&id!=='home'){visible('recovery',false);visible('partial',false)}
- ['home','nearby','pair','desk'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
+ ['home','nearby','pair','desk','codePage'].forEach(k=>visible(k,k===id));window.scrollTo(0,0);
 }
 let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='6.4';
+const MAX_LINK=8192, APP_VERSION='6.4.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -13858,6 +13906,7 @@ function reset(reason='',bad=false){
 }
 function fail(s,msg){
  if(s!==session)return;
+ if(s.byCode&&!s.open){session=null;clearTimeout(s.timer);clearTimeout(s.lost);s.dc?.close();s.pc?.close();startCode(msg);return}
  if(s.contact){reset(msg,true);return}
  if(s.nearby&&!s.open){
   reset();showSearchError(s.any?'any':'local',msg);return;
@@ -14812,11 +14861,13 @@ function trustMessage(m){
 }
 let privateMode=saved('fd64-private')==='on';
 function renderSaved(){
- const has=contacts.length>0&&!privateMode;
+ const has=contacts.length>0&&!privateMode&&navigator.onLine!==false;
  visible('savedPanel',has);visible('intro',!has);
  label('manage',editing?'Done':'Edit');
  const list=$('savedList');list.replaceChildren();
- contacts.forEach(c=>{
+ const available=new Set(watchers.filter(w=>w.peer).map(w=>w.contact));
+ const ordered=editing?contacts:[...contacts].sort((a,b)=>Number(available.has(b))-Number(available.has(a)));
+ ordered.forEach(c=>{
   const w=watchers.find(w=>w.contact===c),online=!!w?.peer;
   const b=element('button','','device'+(online?' online':''));
   b.disabled=!editing&&!online;
@@ -15088,7 +15139,103 @@ const validNearKey=s=>typeof s==='string'&&/^[a-f0-9]{16}$/.test(s);
 const validName=s=>typeof s==='string'&&/^(iPhone|iPad|Android|Computer|Chromebook) [0-9A-F]{4}(?:[0-9A-F]{2})?$/.test(s);
 const endpointPath='/.netlify/functions/discovery';
 const displayStatus=s=>label('nearStatus',s);
+// A short-lived room uses the existing two-party signalling protocol.
+// Neither the text code nor any shared content goes to the directory.
+const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function startCode(message=''){
+ if(privateMode||session?.open)return;
+ reset();page('codePage');$('roomInput').value='';
+ visible('roomChoices',true);visible('roomWaiting',false);
+ label('roomStatus',message);label('roomServer','');label('roomValue','');
+}
+$('codeHome').onclick=$('codeSearch').onclick=()=>startCode();
+$('codeBack').onclick=()=>reset();
+$('stopRoom').onclick=()=>startCode();
+$('roomMake').onclick=()=>openRoom(Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>roomAlphabet[x&31]).join(''),0);
+$('roomJoin').onclick=()=>{
+ const code=$('roomInput').value.replace(/[\s-]/g,'').toUpperCase();
+ if(code.length!==8||![...code].every(c=>roomAlphabet.includes(c))){
+  label('roomStatus','Enter all 8 characters. Codes never include I, O, 1 or 0.');$('roomInput').focus();return;
+ }
+ openRoom(code,1);
+};
+$('roomInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('roomJoin').click()}};
+async function openRoom(code,side){
+ if(near||session||privateMode||$('codePage').hidden)return;
+ const n=near={byCode:true,any:false,side,token:token()+token(),chain:Promise.resolve(),commands:0,intent:null,ignored:new Set(),joined:false,started:Date.now()};
+ n.deadline=n.started+120000;
+ visible('roomChoices',false);visible('roomWaiting',true);
+ $('roomInput').value='';label('roomValue','');label('roomStatus','Contacting the pairing service…');
+ n.expire=setTimeout(()=>{if(near===n&&!n.intent)startCode('Code expired. Create a new one on one device.')},120000);
+ try{
+  const url=await readEndpoint(true);if(near!==n)return;
+  if(!url)return startCode('No service address. Open the same FlickDrop website on both devices and check Discovery settings.');
+  n.url=url;
+  label('roomServer',new URL(url).hostname);
+  n.scope={side,room:hex(await digest(encoder.encode('FlickDrop code v1 '+code)))};
+  if(near!==n)return;
+  n.codeText=code.slice(0,4)+' '+code.slice(4);
+  continueSearch(n);
+ }catch{if(near===n)startCode('Pairing could not start. Reopen FlickDrop on both devices.')}
+}
+function roomState(n,state){
+ if(!state.privateRoom||!Array.isArray(state.devices))return nearError(n,'This service does not support pairing by code.');
+ if(n.intent||state.pair)return;
+ if(Date.now()>=n.deadline)return startCode('This code expired. Create a new code.');
+ label('roomValue',n.codeText);
+ label('roomStatus',n.side?'Looking for the other device. Check the code on both screens.':'Enter this code on the other device. Keep this screen open.');
+ function tick(){
+  if(near!==n||n.intent)return;
+  label('roomTimer','Expires in '+Math.max(0,Math.ceil((n.deadline-Date.now())/1000))+'s');
+ }
+ tick();if(!n.clock)n.clock=setInterval(tick,1000);
+ if(!n.side)return;
+ const peer=state.devices.find(d=>validNearId(d.id)&&validName(d.name)&&d.id!==n.id);
+ if(!peer)return;
+ const key=token();
+ n.intent={key,first:true,name:peer.name,peer:peer.id,phase:'sending'};
+ endRoom(n);page('nearby');visible('nearPrivacy',false);
+ requestPanel('Requesting connection','Accept on the device that showed the code.',{waiting:true});
+ command(n,'invite',{key,to:peer.id});
+}
+function endRoom(n){
+ if(!n.byCode)return;
+ clearInterval(n.clock);clearTimeout(n.expire);label('roomValue','');n.codeText='';
+ n.expire=setTimeout(()=>{if(near===n)nearError(n,'Connection request expired. Create a new code.')},95000);
+}
+function refreshNow(){
+ const n=near;
+ if(!n||n.commands||n.intent||session||!n.url||n.byCode||n.contact||Date.now()-n.lastRefresh<1800)return;
+ n.lastRefresh=Date.now();clearTimeout(n.poll);
+ displayStatus('Checking for devices…');continueSearch(n);
+}
+$('checkNow').onclick=refreshNow;
+$('useSite').onclick=()=>{
+ if(!near||near.intent||session)return;
+ save('fd5-endpoint',null);save('fd641-custom',null);
+ startNearby(searchMode);
+};
+
+function codePrompt(on){
+ visible('suggestCode',on);
+ $('codeSearch').className=on?'soft':'link';
+ $('nearLobby').classList.toggle('suggesting',on);
+}
+function promptAfterWait(n){
+ if(!n||n.byCode||n.contact)return;
+ clearTimeout(n.prompt);
+ codePrompt(false);
+ if(n.intent||session||near!==n||$('deviceList').childElementCount||n.failures||!n.joined)return;
+ n.emptySince??=n.started;
+ function show(){
+  if(near===n&&!n.intent&&!session&&!n.failures&&!$('nearLobby').hidden&&!$('deviceList').childElementCount&&navigator.onLine!==false)codePrompt(true);
+ }
+ const left=8000-(Date.now()-n.emptySince);
+ if(left<=0)show();else n.prompt=setTimeout(show,left);
+}
 function lobby(){
+ codePrompt(false);
+ visible('checkNow',!!near?.joined&&!near?.contact);visible('useSite',false);label('searchServer','');
  visible('nearPrivacy',!near?.contact);
  const any=searchMode==='any'&&!near?.contact;
  visible('nearLobby',true);visible('nearRequest',false);
@@ -15101,6 +15248,7 @@ function lobby(){
  $('switchMode').setAttribute('aria-pressed',String(any));
 }
 function requestPanel(title,description,{buttons=false,waiting=false,code=false}={}){
+ codePrompt(false);clearTimeout(near?.prompt);
  visible('nearLobby',false);visible('nearRequest',true);
  const mine=!near?.contact&&(session?.myName||near?.myName);
  label('requestName',mine||'');visible('myRequest',!!mine);
@@ -15110,19 +15258,28 @@ function requestPanel(title,description,{buttons=false,waiting=false,code=false}
 function stopNearby(){
  const n=near;near=null;
  if(!n)return;
- clearTimeout(n.poll);clearTimeout(n.expire);clearInterval(n.clock);
+ if(n.byCode){n.codeText='';label('roomValue','');label('roomTimer','')}
+ clearTimeout(n.prompt);codePrompt(false);clearTimeout(n.poll);clearTimeout(n.expire);clearInterval(n.clock);
  n.controller?.abort();
  leaveRoom(n);
 }
-async function readEndpoint(){
- const local=endpointOf(saved('fd5-endpoint')||'');
- if(local)return local;
+async function websiteService(){
  if(location.hostname.endsWith('.netlify.app'))return location.origin;
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),4500);
  try{
-  const response=await fetch('./discovery.json',{cache:'no-store',signal:AbortSignal.timeout(4500),credentials:'omit'});
+  const response=await fetch('./discovery.json',{cache:'no-store',signal:abort.signal,credentials:'omit'});
   if(response.ok){const cfg=await response.json();return endpointOf(cfg.url||'')}
- }catch{}
+ }catch{}finally{clearTimeout(timer)}
  return null;
+}
+async function readEndpoint(forCode=false,n=null){
+ const legacy=endpointOf(saved('fd5-endpoint')||'');
+ const published=await websiteService();
+ if(n)n.published=published;
+ // A deliberate current override wins for normal searches. Older local
+ // settings must not silently split the two devices across deployments.
+ if(!forCode&&legacy&&saved('fd641-custom')===legacy)return legacy;
+ return published||legacy;
 }
 function showSetup(){
  $('endpoint').value=endpointOf(saved('fd5-endpoint')||'')||near?.url||'';
@@ -15133,7 +15290,7 @@ $('setupClose').onclick=()=>$('setup').close();
 $('setupSave').onclick=()=>{
  const url=endpointOf($('endpoint').value);
  if(!url){label('setupError','Enter a valid https://…netlify.app address.');return}
- save('fd5-endpoint',url);$('setup').close();startNearby(searchMode);
+ save('fd5-endpoint',url);save('fd641-custom',url);$('setup').close();startNearby(searchMode);
 };
 $('setupDownload').onclick=()=>{
  const url=endpointOf($('endpoint').value);
@@ -15142,7 +15299,7 @@ $('setupDownload').onclick=()=>{
  const a=document.createElement('a');const link=URL.createObjectURL(blob);a.href=link;a.download='discovery.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(link),5000);label('setupError','Upload discovery.json beside index.html to configure your website.');
 };
-$('setupClear').onclick=()=>{save('fd5-endpoint',null);save('fd5-auto',null);$('endpoint').value='';label('setupError','Saved address removed.');};
+$('setupClear').onclick=()=>{save('fd5-endpoint',null);save('fd641-custom',null);save('fd5-auto',null);$('endpoint').value='';label('setupError','Saved address removed.');};
 
 function stopAuto(){save('fd5-auto',null)}
 $('nearBack').onclick=()=>{stopAuto();reset()};
@@ -15162,7 +15319,14 @@ $('acrossStart').onclick=()=>{
 $('nearRetry').onclick=()=>searchMode==='any'?askAcross():startNearby();
 $('localMode').onclick=()=>{if(searchMode!=='local'||!near)startNearby()};
 $('switchMode').onclick=()=>{if(searchMode!=='any'||!near)askAcross()};
+function showService(n){
+ if(!n.url||n.contact||n.byCode)return;
+ const diff=n.published&&n.published!==n.url;
+ label('searchServer',(diff?'Custom service · ':'Service · ')+new URL(n.url).hostname);
+ visible('useSite',!!diff);visible('checkNow',!!n.joined);
+}
 function renderDevices(n,devices){
+ showService(n);
  const list=$('deviceList');list.replaceChildren();
  if(!Array.isArray(devices))return;
  for(const d of devices.slice(0,19)){
@@ -15179,12 +15343,15 @@ function renderDevices(n,devices){
   };
   list.append(button);
  }
- displayStatus(list.childElementCount?'Choose the matching device label.':n.any?'Choose Any network → Show my device on the other screen too.':'Choose Nearby on the other device using the same Wi-Fi.');
+ if(list.childElementCount)n.emptySince=0;else if(n.emptySince===0)n.emptySince=Date.now();
+ promptAfterWait(n);
+ displayStatus(list.childElementCount?'Choose the matching device label.':n.any?'Keep Any network open on both screens.':'Choose Nearby on both screens. Different public addresses can hide devices on the same Wi-Fi.');
 }
 function nearError(n,message){
  if(near!==n)return;
  if(n.contact){reset(message,true);return}
  if(session?.nearby)return fail(session,message);
+ if(n.byCode)return startCode(message);
  stopNearby();showSearchError(n.any?'any':'local',message);
 }
 function showSearchError(mode,message){
@@ -15222,21 +15389,23 @@ async function command(n,action,fields={}){
   // Re-register only an idle search. Never repeat an approval or a send.
   if(!n.contact&&!n.intent&&!session&&n.commands===1&&Date.now()<n.deadline){
    if(action==='poll'&&e.status===410){
-    n.joined=false;n.failures=0;n.rejoin=true;
+    n.joined=false;n.failures=0;n.rejoin=true;clearTimeout(n.prompt);codePrompt(false);
     $('deviceList').replaceChildren();visible('myDevice',false);
-    displayStatus('Network changed. Refreshing devices…');return;
+    if(n.byCode)label('roomStatus','Reconnecting to the room…');else displayStatus('Network changed. Refreshing devices…');return;
    }
    if((action==='join'||action==='poll')&&(!e.status||e.status>=500)){
-    n.failures=Math.min(4,(n.failures||0)+1);n.rejoin=!n.joined;
+    codePrompt(false);n.failures=Math.min(4,(n.failures||0)+1);n.rejoin=!n.joined;
     $('deviceList').replaceChildren();visible('myDevice',false);
-    displayStatus('Waiting for a connection. Retrying automatically…');return;
+    if(n.failures>=4)return nearError(n,'The pairing service did not respond after four attempts. Check your internet connection or try again later.');
+    if(n.byCode)label('roomStatus','The service is slow. Retrying…');else displayStatus('Waiting for a connection. Retrying automatically…');return;
    }
   }
   if(n.any&&e.status===400&&action==='join')return nearError(n,'Any network needs the updated discovery service. Check that both update files are live.');
-  if(n.any&&e.status===429)return nearError(n,'Discovery is busy. Please try again shortly.');
+  if(e.status===429)return nearError(n,'Discovery is busy. Please try again shortly.');
   // Retrying a read is safe. Never replay an invitation or approval.
   if(action==='poll'&&(!e.status||e.status>=500)&&(n.failures||0)<2){n.failures=(n.failures||0)+1;return}
   if(n.contact){reset('Saved device unavailable. Open FlickDrop on both screens and retry.',true);return}
+  if(n.byCode&&e.status===409)return nearError(n,'This code is no longer available. Create a fresh code.');
   if(e.status===409&&['invite','accept','decline','cancel'].includes(action)){
    if(session?.nearby){fail(session,'That connection has expired. Please try again.');return}
    n.intent=null;lobby();notice('The other device is busy or has left. Try again.',true);
@@ -15244,14 +15413,14 @@ async function command(n,action,fields={}){
  }finally{
   n.commands--;
   if(near===n&&!n.commands){
-   const delay=n.failures?2000*n.failures:n.rejoin?180:n.intent||session?.nearby?1400:n.hasPeers||Date.now()-n.started<12000?4000:12000;
+   const delay=n.failures?2000*n.failures:n.rejoin?180:n.intent||session?.nearby?1250:n.byCode?2400:n.hasPeers?3500:Date.now()-n.started<7000?1800:Date.now()-n.started<20000?4000:12000;
    clearTimeout(n.poll);n.poll=setTimeout(()=>continueSearch(n),delay);
   }
  }
 }
 function continueSearch(n){
  if(near!==n||n.commands||!n.url)return;
- if(!n.contact&&!n.intent&&!session&&Date.now()>=n.deadline){expireSearch(n);return}
+ if(!n.contact&&!n.intent&&!session&&Date.now()>=n.deadline){if(n.byCode)return startCode('The code expired. Create a new one.');expireSearch(n);return}
  if(n.rejoin||!n.joined){
   n.rejoin=false;command(n,'join',{device:searchType(n)});
  }else command(n,'poll');
@@ -15279,18 +15448,23 @@ async function startNearby(mode='local',resume=null){
  n.expire=setTimeout(()=>expireSearch(n),n.deadline-Date.now());
  if(any){updateCountdown(n);n.clock=setInterval(()=>updateCountdown(n),1000)}
  displayStatus('Connecting to discovery service…');
- const url=await readEndpoint();if(near!==n)return;
+ const url=await readEndpoint(false,n);if(near!==n)return;
  if(!url){
   nearError(n,'This website needs a discovery service address. Open the same Netlify site on both devices or configure it here.');
   if(!$('setup').open)showSetup();return;
  }
- n.url=url;continueSearch(n);
+ n.url=url;showService(n);continueSearch(n);
 }
 function processState(n,state){
  if(n.any&&state?.mode!=='any')return nearError(n,'Update discovery.mjs for Any network.');
  if(!validNearId(state?.id)||!validName(state.name)){nearError(n,'Unexpected response from the discovery service.');return}
  n.id=state.id;n.joined=true;
  n.myName=state.name;label('myName',state.name);visible('myDevice',true);
+ if(n.byCode){
+  if(!state.privateRoom)return nearError(n,'The service did not recognise this code. Start again.');
+  if(!state.pair&&!n.intent){roomState(n,state);return}
+  if(!state.pair&&n.intent&&!session)return nearError(n,'The other device left. Create a new code.');
+ }
  const p=state.pair;
  if(p&&(!validNearKey(p.key)||!validNearId(p.peer)||!validName(p.name)))return nearError(n,'Invalid connection request.');
  if(n.contact&&(!p||['declined','cancelled','expired','unavailable'].includes(p.phase))){
@@ -15300,6 +15474,7 @@ function processState(n,state){
  if(p&&n.intent&&p.key!==n.intent.key)return;
  const terminal=p&&['declined','cancelled','expired','unavailable'].includes(p.phase);
  if(terminal){
+  if(n.byCode)return nearError(n,p.phase==='declined'?'Request declined.':'The code session ended. Create a new code.');
   if(session?.nearby)return fail(session,'The other device cancelled the connection.');
   if(n.intent){
    n.ignored.add(p.key);n.intent=null;lobby();notice(p.phase==='declined'?'Connection declined.':'Connection ended. Try again.',true);
@@ -15314,7 +15489,11 @@ function processState(n,state){
  if(n.ignored.has(p.key))return;
  if(p.phase==='invited'&&!p.first&&!n.intent){
   if(n.any&&Date.now()>=n.deadline)return expireSearch(n);
-  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+(n.any?' wants to connect. Check their label first. Accepting can reveal your IP address.':' wants to connect. Accept only if you recognise this device.'),{buttons:true});
+  if(n.byCode){
+   if(n.side||Date.now()>=n.deadline)return nearError(n,'The code expired. Start again.');
+   endRoom(n);page('nearby');visible('nearPrivacy',false);
+  }
+  n.intent=p;requestPanel('Connection request',(n.contact?.name||p.name)+(n.any||n.byCode?' wants to connect. Check their label first. Accepting can reveal your IP address.':' wants to connect. Accept only if you recognise this device.'),{buttons:true});
   return;
  }
  if(p.phase==='invited')return;
@@ -15323,27 +15502,27 @@ function processState(n,state){
  if(!p.first&&p.phase==='offered'&&!session){createNearbyPeer(n,p);return}
  if(p.first&&p.phase==='answered'&&session?.nearby&&!session.remoteApplied){
   const s=session;s.remoteApplied=true;
-  if(!validSDP(p.sdp,!!n.contact||!!n.any))return fail(s,'Invalid reply.');
+  if(!validSDP(p.sdp,!!n.contact||!!n.any||!!n.byCode))return fail(s,'Invalid reply.');
   s.negotiated=true;
   s.pc.setRemoteDescription({type:'answer',sdp:p.sdp}).catch(()=>fail(s,'The reply could not be applied.'));
  }
 }
 $('nearAccept').onclick=()=>{
  const n=near,p=n?.intent;if(!p||p.first)return;
- if(n.contact)requestMotion();
+ if(n.contact||n.byCode)requestMotion();
  requestPanel('Connecting…','Waiting for the other device to establish a direct link.',{waiting:true});
  command(n,'accept',{key:p.key});
 };
 $('nearDecline').onclick=()=>{
  const n=near,p=n?.intent;if(!p)return;
- if(n.contact){enqueue(n,'decline',{key:p.key}).catch(()=>{}).finally(()=>{if(near===n)reset('Connection declined.')});return}
+ if(n.contact||n.byCode){enqueue(n,'decline',{key:p.key}).catch(()=>{}).finally(()=>{if(near===n)reset('Connection declined.')});return}
  n.ignored.add(p.key);n.intent=null;lobby();notice('Connection declined.');
  command(n,'decline',{key:p.key});
 };
 $('nearCancel').onclick=()=>{
  const n=near,s=session,p=n?.intent;
  if(s?.nearby){fail(s,'Connection cancelled.');return}
- if(!p||n.contact)return reset();
+ if(!p||n.contact||n.byCode)return reset();
  n.ignored.add(p.key);n.intent=null;lobby();
  command(n,'cancel',{key:p.key});
 };
@@ -15355,8 +15534,8 @@ function validSDP(s,remote=false){
 }
 async function createNearbyPeer(n,p){
  if(near!==n||session)return;
- const s=session={nearby:true,any:!!n.any,myName:n.contact?'':n.myName,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
- const remote=!!(n.contact||n.any);
+ const s=session={nearby:true,byCode:!!n.byCode,any:!!n.any,myName:n.contact?'':n.myName,contact:n.contact,first:p.first,key:p.key,name:n.contact?.name||p.name,open:false,pc:null,dc:null,negotiated:false};
+ const remote=!!(n.contact||n.any||n.byCode);
  const unavailable=remote?'Device found, but no direct connection. Try a different network or use the same Wi-Fi on both devices.':'Device found, but the local connection failed. Try Any network on both devices.';
  requestPanel('Connecting…',remote?'Looking for a direct route to '+s.name+'…':'Establishing a direct link over your Wi-Fi.',{waiting:true});
  timeout(s,75000,unavailable);
@@ -15371,14 +15550,14 @@ async function createNearbyPeer(n,p){
   };
   if(s.first)attach(s,pc.createDataChannel('flickdrop4',{ordered:true}));
   else{
-   if(!validSDP(p.sdp,!!n.contact||!!n.any))throw Error('Invalid offer.');
+   if(!validSDP(p.sdp,!!n.contact||!!n.any||!!n.byCode))throw Error('Invalid offer.');
    pc.ondatachannel=e=>attach(s,e.channel);
    await pc.setRemoteDescription({type:'offer',sdp:p.sdp});
   }
   await pc.setLocalDescription(await (s.first?pc.createOffer():pc.createAnswer()));
   await gather(pc,remote);
   if(s!==session||near!==n)return;
-  const sdp=pc.localDescription.sdp;if(!validSDP(sdp,!!n.contact||!!n.any))throw Error('No usable local address. Check Wi-Fi access.');
+  const sdp=pc.localDescription.sdp;if(!validSDP(sdp,!!n.contact||!!n.any||!!n.byCode))throw Error('No usable local address. Check Wi-Fi access.');
   if(!s.first)s.negotiated=true;
   command(n,s.first?'offer':'answer',{key:s.key,sdp});
  }catch(e){if(s===session)fail(s,unavailable)}
@@ -15429,10 +15608,10 @@ navigator.connection?.addEventListener?.('change',scheduleNetworkCheck);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){disarmMotion();stopWatches()}
  if(document.hidden&&drag)returnCard();
- if(document.hidden&&near&&!session){
+ if(document.hidden&&near&&!session&&!near.byCode){
   const n=near;
   pausedSearch=(!n.intent&&!n.contact&&n.url&&!document.querySelector('dialog[open]'))?
-   {mode:n.any?'any':'local',deadline:n.deadline,token:n.token}:null;
+   {mode:n.any?'any':'local',deadline:n.deadline}:null;
   stopNearby();page('home');
  }
  if(!document.hidden&&!session&&!near&&!$('home').hidden){
@@ -15440,6 +15619,7 @@ document.addEventListener('visibilitychange',()=>{
   if(resume&&resume.deadline>Date.now())startNearby(resume.mode,resume);
   else watchHome();
  }
+ if(!document.hidden&&near?.byCode&&!session)scheduleNetworkCheck();
  if(!document.hidden)startArmedMotion();
  if(!document.hidden&&stream){
   $('camera').play().catch(()=>{if(stream){visible('retry',true);label('pairMsg','Camera paused. Tap Try camera again.')}});
@@ -15448,7 +15628,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('pagehide',()=>{discardPartial();dropOutgoing();stopWatches();disarmMotion();if(session||near)reset()});
 if(!window.isSecureContext||!window.RTCPeerConnection||!crypto.subtle){
  label('homeNote','Open the HTTPS website in a browser with WebRTC. A file preview cannot connect.');
- $('show').disabled=$('join').disabled=$('find').disabled=true;
+ $('show').disabled=$('join').disabled=$('codeHome').disabled=$('find').disabled=true;
 }
 $('updateApp').onclick=async()=>{
  if((job||partial||session||near||queue.length||heldQueue.length||items||pendingLink)&&!confirm('Refresh FlickDrop? Save received items first. The current connection and selection will be cleared.'))return;
@@ -15459,8 +15639,20 @@ $('updateApp').onclick=async()=>{
  }catch{}
  location.reload();
 };
+let expanded=false;
+function pairingOptions(){
+ const off=navigator.onLine===false,onlyQR=privateMode||off;
+ visible('privateStatus',onlyQR);
+ label('privateStatus',off?'Offline · Pair by QR':'Discovery off · QR only');
+ for(const id of ['codeHome','find','scopeHint','morePairing'])visible(id,!onlyQR);
+ visible('pairChoices',onlyQR||expanded);
+ $('morePairing').setAttribute('aria-expanded',String(onlyQR||expanded));
+ $('pairChoices').classList.toggle('offlinePair',onlyQR);
+}
+$('morePairing').onclick=()=>{expanded=!expanded;pairingOptions()};
 let cacheReady=false;
 function cacheStatus(){
+ pairingOptions();
  const offline=navigator.onLine===false;
  visible('cacheState',offline||cacheReady);
  label('cacheState',offline?'Offline · Use QR on shared Wi-Fi':cacheReady?'Ready to open offline':'');
@@ -15468,13 +15660,15 @@ function cacheStatus(){
 async function checkCache(){
  try{
   const file=await caches.match(new URL('./index.html',location.href).href);
-  cacheReady=!!file?.ok&&(await file.text()).includes('id="discoveryOn"');
+  cacheReady=!!file?.ok&&(await file.text()).includes('id="morePairing"');
  }catch{cacheReady=false}
  cacheStatus();
  label('offline',cacheReady?'App cached for offline use on this device. QR pairing needs a shared network that allows devices to communicate.':'Offline copy unconfirmed. Reopen online once, or keep this page open.');
 }
 window.addEventListener('offline',()=>{
  cacheStatus();
+ if(!session&&!near?.intent&&(!$('nearby').hidden||!$('codePage').hidden))reset('Online pairing paused. Use QR on shared Wi-Fi.');
+ 
  if(!session&&!near&&!$('home').hidden)watchHome();
 });
 window.addEventListener('online',()=>{
@@ -15689,10 +15883,10 @@ updateScope();
 function applyPrivacy(){
  $('discoveryOn').checked=!privateMode;
  for(const id of ['globalMode','autoSaved'])$(id).disabled=privateMode;
- visible('find',!privateMode);visible('scopeHint',!privateMode);visible('privateStatus',privateMode);
+ pairingOptions();
  if(privateMode){
   pausedSearch=null;stopWatches();
-  if(!session?.open&&(near||!$('nearby').hidden))reset('Discovery paused. Use QR to pair.');
+  if(!session?.open&&(near||!$('nearby').hidden||!$('codePage').hidden))reset('Discovery paused. Use QR to pair.');
  }
  renderSaved();
 }
