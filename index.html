@@ -1055,7 +1055,7 @@ body.toolbox.paperLock{overflow:hidden}
 <div id="veil" hidden></div><aside id="rail">
 <button class="kb" id="homeKit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="skmark" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#9374ff"/><stop offset=".62" stop-color="#643cef"/><stop offset="1" stop-color="#4523c1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#skmark)"/><path d="M10 18Q20 17 30 24V51Q22 45 10 45Z" fill="white"/><path d="M34 24Q44 17 54 18V45Q43 45 34 51Z" fill="#cfd1ff"/><path d="M34 38V23L47 10Q49 8 49 12V25Z" fill="#fff"/><path d="M15 25Q21 25 25 28M15 31Q20 31 25 34" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#aa96ff"/></svg>StudyKit</button>
 <div id="kNav"></div><div class="kcap">Categories</div><div id="cats"></div>
-<div id="extras"></div><div class="kfoot">v7.5.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
+<div id="extras"></div><div class="kfoot">v7.5.2 &nbsp; · &nbsp; c. 2027 AP</div></aside>
 <div id="kitPage"><div class="ktop">
 <button class="kicon mobileOnly" id="menuKit" aria-label="Categories"></button>
 <label class="ksrch"><span id="mag"></span><input id="query" placeholder="Search tools…" type="search" autocomplete="off" aria-label="Search tools"><kbd id="keyHint">Ctrl K</kbd></label>
@@ -1242,7 +1242,7 @@ FlickDrop</button><div class="headerActions"><button class="round" id="shareApp"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v7.5.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v7.5.2</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -1293,7 +1293,7 @@ FlickDrop</button><div class="headerActions"><button class="round" id="shareApp"
 <p>QR pairing exchanges connection details through the codes. The camera stops after scanning. The site host may still log visits when you open FlickDrop.</p>
 <p>The paired device sees a motion cue as you drag, then the file name and size when you send. With Instant receive on, it accepts files automatically. Saved copies may sync to a cloud account depending on your device settings.</p>
 </details><details><summary>On your Home Screen</summary><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p></details></div><small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>StudyKit 7.5.1 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>StudyKit 7.5.2 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -21366,7 +21366,7 @@ let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='7.5.1';
+const MAX_LINK=8192, APP_VERSION='7.5.2';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -25043,12 +25043,69 @@ async function readAnkiBundle(f){
    }catch{}
   }
  }catch{}
- if(count)report=pics.size+' embedded image'+(pics.size===1?'':'s')+' available. '+(pics.size<requested.size?'Some pictures could not be opened. ':'')+'External images are skipped.';
- return {rows,groups,pics,report}
+ let missing=rows.reduce((n,row)=>n+row.reduce((m,field)=>m+refImages(field).filter(name=>!pics.has(name)).length,0),0);
+ if(count)report=pics.size+' embedded image'+(pics.size===1?'':'s')+' available. '+(missing?missing+' image reference'+(missing===1?' is':'s are')+' missing or unavailable locally. Affected cards are suspended until repaired. ':'')+'External images are never fetched.';
+ // RemNote includes the parent outline inside each front field.
+ const converted=new Map(),paths=new Map();
+ let remnote=false;
+ for(const group of groups){
+  for(const row of group.rows){
+   const known=/RemNoteExport/i.test(group.path)||row.some(v=>/\brem\s*=\s*["']true["']/i.test(v));
+   const hierarchy=known?remnoteOutline(row[0]||''):null;
+   const next=hierarchy?[hierarchy.question,...row.slice(1)]:row;
+   if(hierarchy)remnote=true;
+   converted.set(row,next);
+   const path=hierarchy?hierarchy.path.join('::'):group.path;
+   if(!paths.has(path))paths.set(path,[]);
+   paths.get(path).push(next)
+  }
+ }
+ return {rows:rows.map(row=>converted.get(row)||row),groups:Array.from(paths,([path,rows])=>({path,rows})),pics,report,remnote}
+}
+// Parse into an inert template; no imported element or URL is attached to the page.
+function remnoteOutline(v){
+ const t=document.createElement('template');t.innerHTML=v;
+ const roots=[...t.content.children];if(roots.length!==1||!['UL','OL'].includes(roots[0].tagName))return null;
+ let list=roots[0],parents=[];
+ while(list){
+  const items=[...list.children];if(items.length!==1||items[0].tagName!=='LI')return null;
+  const item=items[0],nested=[...item.children].filter(el=>['UL','OL'].includes(el.tagName));
+  if(!nested.length){if(!parents.length)return null;return {path:parents,question:item.innerHTML}}
+  if(nested.length!==1)return null;
+  const own=item.cloneNode(true);for(const el of own.querySelectorAll('ul,ol'))el.remove();
+  if(own.querySelector('img,video,audio'))return null;
+  let label=stripHTML(own.innerHTML).trim();if(!label)return null;
+  // Remove only a repeated exact preceding label plus a recognised heading separator.
+  if(parents.length){
+   const prev=parents.at(-1);
+   for(const prefix of [prev+' A Level - ',prev+' - '])if(label.toLowerCase().startsWith(prefix.toLowerCase())){label=label.slice(prefix.length).trim();break}
+  }
+  if(!label)return null;
+  parents.push(label.replace(/::|\//g,'–'));list=nested[0];
+  if(parents.length>12)return null
+ }
+ return null
+}
+function readableList(v){
+ const t=document.createElement('template');t.innerHTML=v;
+ let out='';
+ function walk(node,depth){
+  if(node.nodeType===3){out+=node.nodeValue;return}
+  if(node.nodeType!==1&&node.nodeType!==11)return;
+  let tag=node.tagName;
+  if(['SCRIPT','STYLE','TEMPLATE','IFRAME','OBJECT','VIDEO','AUDIO'].includes(tag))return;
+  if(tag==='BR'){out+='\n';return}
+  if(tag==='LI'){out=out.trimEnd()+'\n'+'  '.repeat(Math.max(0,depth-1))+'• '}
+  for(const child of node.childNodes)walk(child,depth+(['UL','OL'].includes(tag)?1:0));
+  if(['LI','P','DIV','TR','UL','OL'].includes(tag))out+='\n'
+ }
+ walk(t.content,0);return out.replace(/\n{3,}/g,'\n\n').trim()
 }
 function formattedSide(v,pics){
- let images=refImages(v).map(x=>pics?.get(x)).filter(Boolean).slice(0,6);
+ let refs=refImages(v),images=refs.map(x=>pics?.get(x)).filter(Boolean).slice(0,6),missing=refs.length-images.length;
  let text=stripHTML(v.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'').replace(/<(?!\/?[a-zA-Z][\w:-]*(?:\s[^>]+)?\/?>)/g,'&lt;')).replace(/\[sound:[^\]]+\]/gi,'').trim();
+ if(/<\/?(?:ul|ol|li)(?:\s|>)/i.test(v))text=readableList(v).replace(/\[sound:[^\]]+\]/gi,'').trim();
+ if(missing)text+=(text?'\n\n':'')+'[Image missing from import. Attach a local copy.]';
  let art;
  if(images.length){
   let cols=images.length===1?1:2,rows=Math.ceil(images.length/cols),cw=InkW/cols,ch=InkH/rows;
@@ -25057,7 +25114,7 @@ function formattedSide(v,pics){
    return {src:p.src,x:cw*(i%cols)+(cw-w)/2,y:Math.floor(i/cols)*ch+(ch-h)/2,w,h}
   })}
  }
- return {text,art}
+ return {text,art,missing}
 }
 function splitImport(source,kind,separator,pack){
  if(pack)return {rows:pack.rows,html:true};
@@ -25087,7 +25144,7 @@ function inboundCards(parts,front,back,pics,swap){
   if((x.text||x.art)&&(y.text||y.art)){
    for(let side of [x,y])if(side.art)for(let im of side.art.photos)media+=im.src.length;
    need(media<100e6,'Pictures exceed the deck limit. Import smaller decks or export text only.');
-   cards.push({q:x.text,a:y.text,frontArt:x.art,backArt:y.art,due:0});need(cards.length<=30000,'Import 30,000 cards or fewer at a time.')
+   cards.push({q:x.text,a:y.text,frontArt:x.art,backArt:y.art,due:0,...(x.missing||y.missing?{suspended:true,tags:'Needs image'}:{})});need(cards.length<=30000,'Import 30,000 cards or fewer at a time.')
   }else bad++
  }
  const side=v=>parts.html?formattedSide(v,pics):{text:v.trim()};
@@ -25395,12 +25452,17 @@ function flashUI(box,fs){
     need(cards.length&&cards.length<=30000,'No complete cards found. Check the separator, choose two columns or try a different export.');
     const summary=E('p','',isBackup?'Includes saved review dates.':'These cards start a new review schedule.'+(skipped.length?' Check rows '+skipped.join(', ')+'.':''));
     const sample=E('div','studySample');
-    for(let c of cards.slice(0,4)){
-     let a=E('div'),b=E('div');a.append(E('strong','',c.q.slice(0,300)));b.append(E('span','',c.a.slice(0,300)));if(c.frontArt)a.append(artView(c.frontArt,'Front'));if(c.backArt)b.append(artView(c.backArt,'Back'));sample.append(a,b)
+    let shown=0,more=bt('Show more cards',()=>renderSample(20),'ksoft','Eye');
+    function renderSample(count){
+     for(let c of cards.slice(shown,shown+count)){
+      let a=E('div'),b=E('div');a.append(E('strong','',c.q));b.append(E('span','',c.a));if(c.frontArt)a.append(artView(c.frontArt,'Front'));if(c.backArt)b.append(artView(c.backArt,'Back'));if(c.suspended)a.append(E('small','', 'Suspended'));sample.append(a,b)
+     }
+     shown=Math.min(cards.length,shown+count);more.hidden=shown>=cards.length
     }
+    renderSample(4);
     let tree=wrap();
-    if(grouped){tree.className='importTree';tree.append(E('strong','',grouped.length+' decks with original folder paths'),E('small','','Original deck names are used. The folder path above adds a parent folder.'));for(let item of grouped.slice(0,40))tree.append(E('small','',joinFolder(folderInput.value,item.path,item.name)+' · '+item.cards.length+' cards'));if(grouped.length>40)tree.append(E('small','','and '+(grouped.length-40)+' more decks'))}
-    p.replaceChildren(E('h3','',cards.length+' cards · '+bad+' rows skipped'),summary,...(pack?.report?[E('p','',pack.report)]:[]),tree,sample,bt('Import '+cards.length+' card'+(cards.length===1?'':'s'),async()=>{
+    if(grouped){tree.className='importTree';tree.append(E('strong','',grouped.length+(grouped.length===1?' deck':' decks')+(pack?.remnote?' from RemNote topic headings':' with original folder paths')),E('small','',pack?.remnote?'Topic headings become folders and deck names. Leave the folder path blank to use them directly.':'Original deck names are used. The folder path above adds a parent folder.'));for(let item of grouped.slice(0,40))tree.append(E('small','',joinFolder(folderInput.value,item.path,item.name)+' · '+item.cards.length+' cards'));if(grouped.length>40)tree.append(E('small','','and '+(grouped.length-40)+' more decks'))}
+    p.replaceChildren(E('h3','',cards.length+' cards · '+bad+(bad===1?' row skipped':' rows skipped')),summary,...(pack?.report?[E('p','',pack.report)]:[]),tree,...(cards.some(c=>c.tags==='Needs image')?[E('p','','Cards with missing images: '+cards.filter(c=>c.tags==='Needs image').length+'. Open Browse & edit to attach the original image, then resume the card.')]:[]),sample,more,bt('Import '+cards.length+' card'+(cards.length===1?'':'s'),async()=>{
      if(busy)return;if(!n.value.trim()){msg('Name your deck first.');n.focus();return}
      busy=true;
      try{
