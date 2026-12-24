@@ -1055,7 +1055,7 @@ body.toolbox.paperLock{overflow:hidden}
 <div id="veil" hidden></div><aside id="rail">
 <button class="kb" id="homeKit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="skmark" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#9374ff"/><stop offset=".62" stop-color="#643cef"/><stop offset="1" stop-color="#4523c1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#skmark)"/><path d="M10 18Q20 17 30 24V51Q22 45 10 45Z" fill="white"/><path d="M34 24Q44 17 54 18V45Q43 45 34 51Z" fill="#cfd1ff"/><path d="M34 38V23L47 10Q49 8 49 12V25Z" fill="#fff"/><path d="M15 25Q21 25 25 28M15 31Q20 31 25 34" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#aa96ff"/></svg>StudyKit</button>
 <div id="kNav"></div><div class="kcap">Categories</div><div id="cats"></div>
-<div id="extras"></div><div class="kfoot">v7.5 &nbsp; · &nbsp; c. 2027 AP</div></aside>
+<div id="extras"></div><div class="kfoot">v7.5.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
 <div id="kitPage"><div class="ktop">
 <button class="kicon mobileOnly" id="menuKit" aria-label="Categories"></button>
 <label class="ksrch"><span id="mag"></span><input id="query" placeholder="Search tools…" type="search" autocomplete="off" aria-label="Search tools"><kbd id="keyHint">Ctrl K</kbd></label>
@@ -1242,7 +1242,7 @@ FlickDrop</button><div class="headerActions"><button class="round" id="shareApp"
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v7.5</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v7.5.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -1293,7 +1293,7 @@ FlickDrop</button><div class="headerActions"><button class="round" id="shareApp"
 <p>QR pairing exchanges connection details through the codes. The camera stops after scanning. The site host may still log visits when you open FlickDrop.</p>
 <p>The paired device sees a motion cue as you drag, then the file name and size when you send. With Instant receive on, it accepts files automatically. Saved copies may sync to a cloud account depending on your device settings.</p>
 </details><details><summary>On your Home Screen</summary><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p></details></div><small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>StudyKit 7.5 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>StudyKit 7.5.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -21366,7 +21366,7 @@ let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='7.5';
+const MAX_LINK=8192, APP_VERSION='7.5.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -25311,7 +25311,9 @@ function flashUI(box,fs){
   const [dl,sep]=input(sel('Separator','Auto','Tab','Comma','Semicolon','Vertical bar','Double colon','Dash'));
   let [folderL,folderInput]=folderField(deck?folderOf(deck):folder),preserve=E('input'),preserveL=E('label','switchPair');preserve.type='checkbox';preserve.checked=true;preserveL.append(preserve,'Preserve folders and decks from file');preserveL.hidden=true;folderL.hidden=!!deck;
   let details=E('p'),u=E('input'),backup=null,pack=null,p=wrap(),seq=0,cols=E('div','kform'),maps=E('div','kform'),options=E('details'),summary=E('summary','','Import options');
-  u.type='file';u.accept='.txt,.csv,.tsv,.md,.apkg,.json,.tab';u.setAttribute('aria-label','Deck file');
+  // Do not filter the system document picker. iOS may assign .apkg an unknown content type.
+  u.type='file';u.setAttribute('aria-label','Deck file');
+  const chooser=wrap(E('strong','','Choose an exported deck'),u,E('small','','Anki (.apkg), StudyKit backup (.json), Markdown or text. Files are checked after selection and never uploaded.'));
   let swapE=E('input'),swapL=E('label','switchPair');swapE.type='checkbox';swapL.append(swapE,'Reverse front and back');
   let [frontL,front]=input(sel('Front column','1')),[backL,back]=input(sel('Back column','2'));
   cols.append(frontL,backL);options.append(summary,dl,cols,swapL);maps.append(l,folderL,k,preserveL);
@@ -25327,7 +25329,7 @@ function flashUI(box,fs){
   function helpText(){details.textContent=help[format.value];options.hidden=format.value==='StudyKit backup';preserveL.hidden=!!deck||!pack?.groups?.some(g=>g.path&&g.path!=='Default');dl.hidden=!!pack||format.value==='RemNote'}
   function clear(){p.replaceChildren();cols.hidden=true;backup=pack=null;front.replaceChildren(new Option('1','1'));back.replaceChildren(new Option('2','2'));x.hidden=false;helpText()}
   clear();a.placeholder='Term\tDefinition';n.placeholder='Name for this deck';
-  w.replaceChildren(line(deck?button('Back',overview,'ArrowLeft'):button('Decks',home,'ArrowLeft'),E('h2','','Import cards')),maps,details,u,x,options,line(previewButton),p);
+  w.replaceChildren(line(deck?button('Back',overview,'ArrowLeft'):button('Decks',home,'ArrowLeft'),E('h2','','Import cards')),maps,details,chooser,x,options,line(previewButton),p);
   preserve.onchange=()=>{if(pack)preview()};folderInput.onchange=()=>{if(pack&&preserve.checked)preview()};
   a.oninput=()=>{u.value='';seq++;previewButton.disabled=false;clear()};format.onchange=()=>{seq++;previewButton.disabled=false;u.value='';clear()};n.oninput=()=>{if(p.querySelector('button')&&!n.value.trim())n.setCustomValidity('')};
   for(let elem of [sep,front,back,swapE])elem.onchange=()=>{if(backup||pack||a.value.trim())preview()};
@@ -25345,10 +25347,15 @@ function flashUI(box,fs){
    if(!f)return;let run=++seq;clear();a.value='';if(!deck)n.value=stem(f);previewButton.disabled=true;
    p.append(E('p','','Reading this file locally…'));
    try{
-    need(f.size<150e6,'Choose a file below 150 MB.');
-    if(/\.apkg$/i.test(f.name)){
+    need(f.size>0,'This file is empty. Download the export again.');
+    need(f.size<150e6,'Choose a file below 150 MB. For larger exports, export one subject or topic at a time.');
+    const bytes=new Uint8Array(await f.slice(0,4).arrayBuffer()),zip=bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4;
+    if(run!==seq||!p.isConnected)return;
+    if(zip||/\.(?:apkg|colpkg)$/i.test(f.name)){
+     need(zip,'This file is not a valid Anki package. Export Anki (Only Cards) again.');
      let data=await readAnkiBundle(f);if(run!==seq||!p.isConnected)return;pack=data;format.value='Anki';x.hidden=true
     }else{
+     need(/\.(?:txt|csv|tsv|md|json|tab)$/i.test(f.name)||/^text\//i.test(f.type),'Choose an Anki package (.apkg), a StudyKit JSON backup, Markdown or a text file.');
      let isBackup=/\.json$/i.test(f.name);need(isBackup||f.size<10e6,'Choose a text export below 10 MB.');const text=await f.text();if(run!==seq||!p.isConnected)return;
      if(isBackup){backup=text;format.value='StudyKit backup';x.hidden=true}
      else{a.value=text;if(/\.md$/i.test(f.name))format.value='RemNote';else if(/^#(?:separator|html):/mi.test(text))format.value='Anki';else if(format.value==='StudyKit backup')format.value='Auto'}
@@ -25356,7 +25363,7 @@ function flashUI(box,fs){
     helpText();preview()
    }catch(e){if(run===seq)p.replaceChildren(E('p','kerr',e.message||'Cannot read this export. Try a text file.'))}finally{if(run===seq)previewButton.disabled=false}
   }
-  u.onchange=()=>load(u.files[0]);if(source)load(source);
+  u.onchange=()=>{const selected=u.files[0];u.value='';if(selected)load(selected)};if(source)load(source);
   function preview(){
    try{
     let cards,bad=0,settings={},skipped=[],grouped=null,isBackup=format.value==='StudyKit backup'||a.value.trim().startsWith('{"format":"FD-deck-1"');
@@ -25469,7 +25476,7 @@ function flashUI(box,fs){
 
  if(fs.length)importer(null,fs[0]);else home()
 }
-tool(2,'flash','Flashcards','FSRS revision & deck imports','Layers','.apkg,.txt,.tsv,.csv,.md,.json,.tab',{},null,'Open',flashUI);
+tool(2,'flash','Flashcards','FSRS revision & deck imports','Layers','.apkg,.colpkg,.txt,.tsv,.csv,.md,.json,.tab',{},null,'Open',flashUI);
 
 
 function special(g,id,title,hint,sym,fn){tool(g,id,title,hint,sym,'',{},null,'Open',box=>{let w=wrap();w.classList.add('wide','kbox');box.append(w);fn(w)})}
