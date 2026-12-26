@@ -1,7 +1,7 @@
 const prefix='flickdrop:'+self.registration.scope+':';
-const cacheName=prefix+'7.5.6';
+const cacheName=prefix+'passprep-1.0';
 const root=new URL('./',self.location);
-const files=['index.html','icon.png','app.webmanifest'].map(p=>new URL(p,root).href);
+const files=['index.html','icon.png','source-reader.js','app.webmanifest'].map(p=>new URL(p,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));
