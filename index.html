@@ -677,6 +677,11 @@ body.toolbox{padding:0;display:block;background:var(--bg);overflow-x:hidden}body
 
 #kit .revisionCheckbox{flex-wrap:nowrap;align-items:center;gap:10px;font-size:14px;cursor:pointer}#kit .revisionCheckbox input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;min-height:22px;margin:0;padding:0;accent-color:#7350ed;appearance:auto;-webkit-appearance:checkbox}#kit .revisionCheckbox span{flex:1}
 
+/* Pencil-safe interaction is scoped to the drawing dialog, not the study app. */
+#kit .inkDialog,#kit .inkDialog *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#kit .inkFrame,#kit .inkFrame canvas{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+#kit .inkFrame canvas:not(:last-child){pointer-events:none}
+
 
 
 #kit :is(button,input,textarea,select):focus-visible{outline:3px solid color-mix(in srgb,var(--violet) 45%,transparent);outline-offset:3px}
@@ -1462,7 +1467,7 @@ body.toolbox.paperLock{overflow:hidden}
 <div id="veil" hidden></div><aside id="rail">
 <button class="kb" id="homeKit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="skmark" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#9374ff"/><stop offset=".62" stop-color="#643cef"/><stop offset="1" stop-color="#4523c1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#skmark)"/><path d="M10 18Q20 17 30 24V51Q22 45 10 45Z" fill="white"/><path d="M34 24Q44 17 54 18V45Q43 45 34 51Z" fill="#cfd1ff"/><path d="M34 38V23L47 10Q49 8 49 12V25Z" fill="#fff"/><path d="M15 25Q21 25 25 28M15 31Q20 31 25 34" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#aa96ff"/></svg>PassPrep</button>
 <div id="kNav"></div><div class="kcap">Categories</div><div id="cats"></div>
-<div id="extras"></div><div class="kfoot">v9.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
+<div id="extras"></div><div class="kfoot">v9.1.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
 <div id="kitPage"><div class="ktop">
 <button class="kicon mobileOnly" id="menuKit" aria-label="Categories"></button>
 <label class="ksrch"><span id="mag"></span><input id="query" placeholder="Search tools…" type="search" autocomplete="off" aria-label="Search tools"><kbd id="keyHint">Ctrl K</kbd></label>
@@ -1649,7 +1654,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v9.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v9.1.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -1665,7 +1670,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 <p id="trustNote">Save only devices you control. When you check saved devices, Netlify checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Settings &amp; help</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
-<div class="helpTopics"><details><summary>PassPrep v9.1 · Quick start</summary>
+<div class="helpTopics"><details><summary>PassPrep v9.1.1 · Quick start</summary>
 <p><b>Subjects</b> organises your existing deck folders. Choose New topic and type a path such as Biology / Module 2 / Proteins. Pick a learning date or count backwards from an exam. Tap a date after completing the session. Calendar imports are single copies, so remove old events before replacing a plan.</p>
 <p><b>Flashcards</b> lets you drag a set by its dotted handle to a folder or tap the handle to move it. During review, choose Notes &amp; PDF to write first, use your board or open a textbook. Choose one or more local textbooks with no set file size limit. Large documents still need sufficient browser memory. Save a PDF under Past papers first if you want to link it to a card.</p>
 <p><b>Medicine interviews</b> lets you write your own stations and timed follow-ups. Choose a shuffled round, tap Done after each answer and rate your recall. Recordings are temporary. Save or share them before leaving the tool.</p>
@@ -1706,7 +1711,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 <p>QR pairing exchanges connection details through the codes. The camera stops after scanning. The site host may still log visits when you open PassPrep Share.</p>
 <p>The paired device sees a motion cue as you drag, then the file name and size when you send. With Instant receive on, it accepts files automatically. Saved copies may sync to a cloud account depending on your device settings.</p>
 </details><details><summary>On your Home Screen</summary><p>In Safari, use Share and choose Add to Home Screen. Open it once online on each device. With the app cached, you can try it on Wi-Fi without internet.</p></details></div><small id="offline">Checking offline access…</small><button id="updateApp" class="soft updateApp">Refresh / check for update</button><small id="updateStatus" role="status"></small>
-<details><summary>PassPrep 9.1 · Credits</summary><pre>QR Code Generator 2.0.4
+<details><summary>PassPrep 9.1.1 · Credits</summary><pre>QR Code Generator 2.0.4
 MIT License
 
 Copyright (c) 2009 Kazuhiko Arase
@@ -21779,7 +21784,7 @@ let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='9.1';
+const MAX_LINK=8192, APP_VERSION='9.1.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -25210,6 +25215,7 @@ function markPath(x,s){
  if(!s?.p?.length)return;let p=s.p;x.save();
  x.globalCompositeOperation=s.kind==='Erase'?'destination-out':'source-over';
  x.lineWidth=s.width;x.lineCap='round';x.lineJoin='round';x.strokeStyle=s.colour;x.globalAlpha=s.kind==='Highlight'?.33:1;
+ if(p.length===2){x.fillStyle=s.colour;x.beginPath();x.arc(p[0],p[1],s.width/2,0,Math.PI*2);x.fill();x.restore();return}
  x.beginPath();x.moveTo(p[0],p[1]);
  for(let i=2;i+3<p.length;i+=2)x.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2);
  x.lineTo(p[p.length-2]+.01,p[p.length-1]);x.stroke();x.restore()
@@ -25241,21 +25247,23 @@ function attachInk(label,old,context){
  render();return {section,value:()=>art}
 }
 function inkDialog(side,art,pick,done,context){
- let a=art||{paper:read('paper','Blank'),strokes:[],photos:[]},history=[],future=[],kind='Pen',modeButtons=[],activeIndex=a.photos.length-1,images=new Map(),pointer=null,task=0,seq=0,writing=false,loading=false;
+ let a=art||{paper:read('paper','Blank'),strokes:[],photos:[]},history=[],future=[],kind='Pen',modeButtons=[],activeIndex=a.photos.length-1,images=new Map(),pointer=null,pointerType='',lastPen=-Infinity,drawMode='Pen',loading=false;
  let dia=E('dialog','inkDialog'),frame=E('div','inkFrame'),base=C(InkW,InkH),ink=C(InkW,InkH),top=C(InkW,InkH),colours=line(),actions=line(),headbar=line(),stylebar=line(),extra=line(),hint=E('span','inkHint'),upload=E('input');
  let colour=read('penColour','#1c1b31'),size=+read('penWidth',6),penOnly=!!read('stylus',false);
  if(!/^#[a-f0-9]{6}$/i.test(colour))colour='#1c1b31';
- top.setAttribute('aria-label',side+' writing area');top.setAttribute('role','img');base.setAttribute('aria-hidden','true');
+ top.setAttribute('aria-label',side+' writing area');top.setAttribute('role','img');base.setAttribute('aria-hidden','true');ink.setAttribute('aria-hidden','true');top.style.touchAction='none';
  frame.append(base,ink,top);
  upload.type='file';upload.accept='image/*';upload.multiple=true;upload.hidden=true;upload.setAttribute('aria-label',side+' images');
- let confirmDone=bt('Done',()=>{if(loading||pointer)return;done(a);dia.close()},'kprimary','Check'),undo=inkControl('Undo',()=>{if(history.length&&!pointer){future.push(a);a=history.pop();paint()}},'Undo2'),redo=inkControl('Redo',()=>{if(future.length&&!pointer){history.push(a);a=future.pop();paint()}},'Redo2');
- function save(n){history.push(a);if(history.length>60)history.shift();a=n;future=[];paint()}
- function paint(){
+ let confirmDone=bt('Done',()=>{if(loading||pointer!==null)return;done(a);dia.close()},'kprimary','Check'),undo=inkControl('Undo',()=>{if(history.length&&pointer===null){future.push(a);a=history.pop();paint()}},'Undo2'),redo=inkControl('Redo',()=>{if(future.length&&pointer===null){history.push(a);a=future.pop();paint()}},'Redo2');
+ function remember(n){history.push(a);if(history.length>60)history.shift();a=n;future=[]}
+ function save(n){if(pointer!==null)return;remember(n);paint()}
+ function paint(){inkLayer(ink,a.strokes);refreshInkUI();background()}
+ function refreshInkUI(){
   activeIndex=clamp(activeIndex,-1,a.photos.length-1);if(kind==='Move'&&activeIndex<0&&a.photos.length)activeIndex=a.photos.length-1;
-  inkLayer(ink,a.strokes);background();paper.value=a.paper;undo.disabled=!history.length;redo.disabled=!future.length;
+  paper.value=a.paper;undo.disabled=!history.length;redo.disabled=!future.length;
   extra.hidden=kind!=='Move'||!a.photos.length;
-  move.disabled=!a.photos.length;for(let [k,b] of modeButtons)b.classList.toggle('inkActive',kind===k);
-  hint.textContent=kind==='Move'?'Drag a picture. Use + or − to resize it.':penOnly?'Pencil only. Turn it off for fingers or a mouse.':'Write on the card. Your handwriting stays as ink.';
+  move.disabled=!a.photos.length;for(let [k,b] of modeButtons){b.classList.toggle('inkActive',kind===k);b.setAttribute('aria-pressed',String(kind===k))}
+  hint.textContent=kind==='Move'?'Drag a picture. Use + or − to resize it.':penOnly?'Pencil only · Fingers can use the toolbar.':'Write on the card. Tap Eraser to switch back to pen.';
  }
  function background(){
   inkBase(base,a.paper);let x=ctx(base);
@@ -25264,9 +25272,10 @@ function inkDialog(side,art,pick,done,context){
    if(kind==='Move'&&i===activeIndex){x.save();x.strokeStyle='#603adf';x.lineWidth=5;x.setLineDash([14,8]);x.strokeRect(d.x,d.y,d.w,d.h);x.restore()}
   }
  }
- function mode(s){kind=s;paint()}
- function toolButton(k,label,name){let b=bt(label,()=>mode(k),'inkMode',name);b.setAttribute('aria-label',label);modeButtons.push([k,b]);return b}
- let move=toolButton('Move','Move photo','Move'),stylus=bt('Pencil only',()=>{penOnly=!penOnly;persist('stylus',penOnly);stylus.setAttribute('aria-pressed',String(penOnly));paint()},'inkMode','PenTool');
+ function mode(s){if(pointer!==null)return;if(s==='Pen'||s==='Highlight')drawMode=s;kind=s;refreshInkUI();background()}
+ function toggleEraser(){mode(kind==='Erase'?drawMode:'Erase')}
+ function toolButton(k,label,name){let b=bt(label,()=>k==='Erase'?toggleEraser():mode(k),'inkMode',name);b.setAttribute('aria-label',label);modeButtons.push([k,b]);return b}
+ let move=toolButton('Move','Move photo','Move'),stylus=bt('Pencil only',()=>{if(pointer!==null)return;penOnly=!penOnly;persist('stylus',penOnly);stylus.setAttribute('aria-pressed',String(penOnly));refreshInkUI()},'inkMode','PenTool');
  stylus.setAttribute('aria-pressed',String(penOnly));
  let title=E('strong','',side+' of card');headbar.classList.add('inkHead');headbar.append(inkControl('Cancel drawing',()=>{if(!history.length||confirm('Discard these changes?'))dia.close()},'X'),title,undo,redo,confirmDone);
  actions.append(toolButton('Pen','Pen','Pencil'),toolButton('Highlight','Highlighter','Highlighter'),toolButton('Erase','Eraser','Eraser'),bt('Image',()=>upload.click(),'inkMode','ImagePlus'),move);
@@ -25279,12 +25288,12 @@ function inkDialog(side,art,pick,done,context){
  let paper=input(sel('Paper','Blank','Ruled','Grid','Dots'))[1];paper.onchange=()=>{persist('paper',paper.value);save({...a,paper:paper.value})};
  stylebar.classList.add('inkStyle');stylebar.append(thick,paper,stylus,inkControl('Clear ink',()=>{if(a.strokes.length)save({...a,strokes:[]})},'Trash2'));
  function alter(f){
-  let d=a.photos[activeIndex];if(!d)return;let w=clamp(d.w*f,Math.min(70,d.w),Math.min(InkW,InkH*d.w/d.h)),h=w*d.h/d.w;
+  let d=a.photos[activeIndex];if(!d||pointer!==null)return;let w=clamp(d.w*f,Math.min(70,d.w),Math.min(InkW,InkH*d.w/d.h)),h=w*d.h/d.w;
   let photos=a.photos.slice();photos[activeIndex]={...d,w,h,x:clamp(d.x+(d.w-w)/2,0,InkW-w),y:clamp(d.y+(d.h-h)/2,0,InkH-h)};save({...a,photos})
  }
  extra.append(inkControl('Shrink photo',()=>alter(.85),'Minus'),inkControl('Enlarge photo',()=>alter(1.18),'Plus'),bt('Remove photo',()=>{save({...a,photos:a.photos.filter((_,i)=>i!==activeIndex)});if(!a.photos.length)mode('Pen')},'inkMode','Trash2'));
  async function addPics(){
-  let list=Array.from(upload.files);upload.value='';if(!list.length)return;
+  let list=Array.from(upload.files);upload.value='';if(!list.length||pointer!==null)return;
   setBusy(true);
   try{need(list.length+a.photos.length<=6,'Use up to six pictures on each side.');let photos=a.photos.slice();
    for(let file of list){need(file.size<=40000000,'Use a photo under 40 MB.');let im=await loadImg(file),factor=Math.min(1,1500/im.width,1100/im.height),c=toCanvas(im,factor),x=ctx(c);
@@ -25298,30 +25307,93 @@ function inkDialog(side,art,pick,done,context){
  }
  upload.onchange=addPics;
  function setBusy(v){loading=v;confirmDone.disabled=v;top.style.pointerEvents=v?'none':'';if(v)hint.textContent='Preparing images on this device…'}
- let current,initial,origin,old,raf;
- function xy(e){let r=top.getBoundingClientRect();return [Math.round(clamp(InkW*(e.clientX-r.left)/r.width,0,InkW)),Math.round(clamp(InkH*(e.clientY-r.top)/r.height,0,InkH))]}
- function addPoint(e){let [x,y]=xy(e),p=current.p;if(!p.length||x!==p.at(-2)||y!==p.at(-1))p.push(x,y)}
- function showStroke(){raf=0;if(!current)return;let x=ctx(top);x.clearRect(0,0,InkW,InkH);if(current.kind==='Erase'){inkLayer(ink,a.strokes);markPath(ctx(ink),current)}else markPath(x,current)}
- top.onpointerdown=e=>{
-  e.preventDefault();if(pointer!==null||loading||e.button!==0||penOnly&&e.pointerType!=='pen')return;
-  if(kind==='Move'){let [x,y]=xy(e),idx=-1;for(let i=a.photos.length-1;i>=0;i--){let d=a.photos[i];if(x>=d.x&&x<=d.x+d.w&&y>=d.y&&y<=d.y+d.h){idx=i;break}}
-   if(idx<0)return;activeIndex=idx;old=a;initial=a.photos[idx];origin=[x,y];background()
-  }else{current={kind,colour,width:size*(kind==='Pen'?1:kind==='Highlight'?5:7),p:[]};addPoint(e);showStroke()}
-  pointer=e.pointerId;top.setPointerCapture(pointer)
- };
- top.onpointermove=e=>{
-  if(pointer!==e.pointerId)return;e.preventDefault();
-  if(current){for(let p of e.getCoalescedEvents?.()||[])addPoint(p);addPoint(e);if(!raf)raf=requestAnimationFrame(showStroke)}
-  else{let [x,y]=xy(e),photos=a.photos.slice();photos[activeIndex]={...initial,x:clamp(x-origin[0]+initial.x,0,InkW-initial.w),y:clamp(y-origin[1]+initial.y,0,InkH-initial.h)};a={...a,photos};background()}
- };
- function endPointer(e,cancel=false){
-  if(pointer!==e.pointerId)return;cancelAnimationFrame(raf);raf=0;pointer=null;ctx(top).clearRect(0,0,InkW,InkH);
-  if(current){if(!cancel){addPoint(e);save({...a,strokes:[...a.strokes,current]})}else paint();current=null}
-  else{let result=a;a=old;if(cancel)paint();else save(result)}
+ let current,initial,origin,old,raf=0,rect,eraseBase;
+ const stopNative=e=>{if(e.cancelable)e.preventDefault()};
+ // The canvas owns gestures while drawing; text selection and callouts must not
+ // steal the Pencil stream. Keep normal button clicks outside the canvas.
+ for(let event of ['selectstart','contextmenu','dragstart','gesturestart','gesturechange','gestureend'])dia.addEventListener(event,stopNative);
+ function penRecent(){return pointerType==='pen'||performance.now()-lastPen<220}
+ function xy(e){return [Math.round(clamp(InkW*(e.clientX-rect.left)/rect.width,0,InkW)),Math.round(clamp(InkH*(e.clientY-rect.top)/rect.height,0,InkH))]}
+ function addPoint(e){if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return;let [x,y]=xy(e),p=current.p;if(!p.length||x!==p.at(-2)||y!==p.at(-1))p.push(x,y)}
+ function restoreErase(){if(eraseBase){let x=ctx(ink);x.clearRect(0,0,InkW,InkH);x.drawImage(eraseBase,0,0)}}
+ function showStroke(){raf=0;if(!current)return;
+  if(current.kind==='Erase'){restoreErase();markPath(ctx(ink),current)}
+  else{let x=ctx(top);x.clearRect(0,0,InkW,InkH);markPath(x,current)}
  }
- top.onpointerup=e=>endPointer(e);top.onpointercancel=e=>endPointer(e,true);top.onlostpointercapture=e=>endPointer(e,true);
+ function begin(id,type,e,hardwareErase=false){
+  if(loading||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return false;
+  // A Pencil takes precedence over an accidental finger or resting palm.
+  if(pointer!==null){if(type==='pen'&&pointerType==='touch')finish(pointer,null,true);else return false}
+  if(type==='touch'&&penRecent()||penOnly&&type!=='pen')return false;
+  rect=top.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return false;
+  let strokeKind=hardwareErase?'Erase':kind;
+  if(strokeKind==='Move'){let [x,y]=xy(e),idx=-1;for(let i=a.photos.length-1;i>=0;i--){let d=a.photos[i];if(x>=d.x&&x<=d.x+d.w&&y>=d.y&&y<=d.y+d.h){idx=i;break}}
+   if(idx<0)return false;activeIndex=idx;old=a;initial=a.photos[idx];origin=[x,y];background()
+  }else{
+   if(a.strokes.length>=16000){hint.textContent='This drawing is full. Clear ink or use another card.';return false}
+   current={kind:strokeKind,colour,width:clamp(size*(strokeKind==='Pen'?1:strokeKind==='Highlight'?5:7),1,180),p:[]};
+   if(strokeKind==='Erase'){eraseBase=C(InkW,InkH);ctx(eraseBase).drawImage(ink,0,0)}
+   addPoint(e);showStroke()
+  }
+  pointer=id;pointerType=type;if(type==='pen')lastPen=performance.now();return true
+ }
+ function update(id,e,samples=[]){
+  if(pointer!==id)return;
+  if(current){for(let sample of samples)addPoint(sample);addPoint(e);if(!raf)raf=requestAnimationFrame(showStroke)}
+  else if(old&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){let [x,y]=xy(e),photos=a.photos.slice();photos[activeIndex]={...initial,x:clamp(x-origin[0]+initial.x,0,InkW-initial.w),y:clamp(y-origin[1]+initial.y,0,InkH-initial.h)};a={...a,photos};background()}
+ }
+ // Cancellation does not mean the valid samples already received should vanish.
+ // Only discard an accidental touch displaced by an actual Pencil.
+ function finish(id,e,discard=false){
+  if(pointer!==id)return;
+  cancelAnimationFrame(raf);raf=0;if(pointerType==='pen')lastPen=performance.now();
+  if(current){if(e)addPoint(e);restoreErase();if(!discard&&current.p.length){remember({...a,strokes:[...a.strokes,current]});markPath(ctx(ink),current)}current=null}
+  else if(old){let result=a;a=old;if(!discard&&result!==old)remember(result);background()}
+  old=null;initial=null;origin=null;pointer=null;pointerType='';
+  ctx(top).clearRect(0,0,InkW,InkH);if(eraseBase){eraseBase.width=1;eraseBase=null}
+  refreshInkUI();
+  if(typeof id==='number'){try{if(top.hasPointerCapture(id))top.releasePointerCapture(id)}catch{}}
+ }
+ function down(e){
+  stopNative(e);
+  let type=e.pointerType||'mouse',hardwareErase=type==='pen'&&(e.button===5||!!(e.buttons&32));
+  if(e.button!==0&&!hardwareErase)return;
+  if(begin(e.pointerId,type,e,hardwareErase)){try{top.setPointerCapture(e.pointerId)}catch{/* window listeners still finish this stroke */}}
+ }
+ function movePointer(e){
+  if(pointer!==e.pointerId)return;stopNative(e);let samples=[];try{samples=e.getCoalescedEvents?.()||[]}catch{}
+  update(e.pointerId,e,samples)
+ }
+ function up(e){if(pointer!==e.pointerId)return;stopNative(e);if(!current)update(e.pointerId,e);finish(e.pointerId,e)}
+ function cancelled(e){if(pointer===e.pointerId){stopNative(e);finish(e.pointerId,null)}}
+ top.addEventListener('pointerdown',down,{passive:false});
+ // Keep tracking even when pointer capture is unavailable or the tip leaves the page.
+ const globalEvents=[['pointermove',movePointer],['pointerup',up],['pointercancel',cancelled]];
+ for(let [event,fn] of globalEvents)window.addEventListener(event,fn,{capture:true,passive:false});
+ top.addEventListener('lostpointercapture',cancelled);
+ // Safari can expose the Pencil as a stylus Touch rather than a pen Pointer.
+ // Do not duplicate the stream when a pen Pointer is already active.
+ const touchId=t=>'touch:'+t.identifier;
+ function penTouch(t){return t.touchType==='stylus'||t.touchType===1}
+ top.addEventListener('touchstart',e=>{
+  stopNative(e);
+  if(pointerType==='pen')return;
+  for(let t of e.changedTouches){if(penTouch(t)){begin(touchId(t),'pen',t);break}
+   if(!window.PointerEvent&&pointer===null)begin(touchId(t),'touch',t)}
+ },{passive:false});
+ function touchUpdate(e){
+  if(pointer!==null&&typeof pointer==='string'){for(let t of e.changedTouches)if(touchId(t)===pointer){stopNative(e);if(e.type==='touchmove')update(pointer,t);else{if(e.type==='touchend'&&!current)update(pointer,t);finish(pointer,e.type==='touchend'?t:null)}break}}
+  if(frame.contains(e.target)||pointerType==='pen')stopNative(e)
+ }
+ for(let event of ['touchmove','touchend','touchcancel'])dia.addEventListener(event,touchUpdate,{capture:true,passive:false});
+ // A palm outside the canvas should not scroll the dialog or press a control.
+ dia.addEventListener('touchstart',e=>{if(!frame.contains(e.target)&&pointerType==='pen')stopNative(e)},{capture:true,passive:false});
+ dia.addEventListener('click',e=>{if(pointerType==='pen'&&!frame.contains(e.target)){stopNative(e);e.stopImmediatePropagation()}},true);
+ function blur(){if(pointer!==null)finish(pointer,null)}
+ window.addEventListener('blur',blur);
+ dia.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();toggleEraser()}});
  dia.append(headbar,actions,colours,stylebar,extra,frame,hint,upload);$('kit').append(dia);dia.oncancel=e=>{if(history.length&&!confirm('Discard these changes?'))e.preventDefault()};
- dia.onclose=()=>{cancelAnimationFrame(raf);images.clear();for(let c of [base,top,ink])c.width=1;dia.remove()};
+ dia.onclose=()=>{cancelAnimationFrame(raf);for(let [event,fn] of globalEvents)window.removeEventListener(event,fn,true);window.removeEventListener('blur',blur);images.clear();for(let c of [base,top,ink,eraseBase])if(c)c.width=1;dia.remove()};
  let question=context?.();
  if(question){
   dia.classList.add('withPrompt');title.textContent='Scratchpad';
