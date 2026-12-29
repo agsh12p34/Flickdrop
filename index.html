@@ -1470,7 +1470,7 @@ body.toolbox.paperLock{overflow:hidden}
 <div id="veil" hidden></div><aside id="rail">
 <button class="kb" id="homeKit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="skmark" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#9374ff"/><stop offset=".62" stop-color="#643cef"/><stop offset="1" stop-color="#4523c1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#skmark)"/><path d="M10 18Q20 17 30 24V51Q22 45 10 45Z" fill="white"/><path d="M34 24Q44 17 54 18V45Q43 45 34 51Z" fill="#cfd1ff"/><path d="M34 38V23L47 10Q49 8 49 12V25Z" fill="#fff"/><path d="M15 25Q21 25 25 28M15 31Q20 31 25 34" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#aa96ff"/></svg>PassPrep</button>
 <div id="kNav"></div><div class="kcap">Categories</div><div id="cats"></div>
-<div id="extras"></div><div class="kfoot">v9.2 &nbsp; · &nbsp; c. 2027 AP</div></aside>
+<div id="extras"></div><div class="kfoot">v9.2.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
 <div id="kitPage"><div class="ktop">
 <button class="kicon mobileOnly" id="menuKit" aria-label="Categories"></button>
 <label class="ksrch"><span id="mag"></span><input id="query" placeholder="Search tools…" type="search" autocomplete="off" aria-label="Search tools"><kbd id="keyHint">Ctrl K</kbd></label>
@@ -1651,7 +1651,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v9.2</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v9.2.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -1667,7 +1667,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 <p id="trustNote">Save only devices you control. When you check saved devices, Cloudflare checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Settings &amp; help</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
-<div class="helpTopics"><details><summary>PassPrep v9.2 · Quick start</summary>
+<div class="helpTopics"><details><summary>PassPrep v9.2.1 · Quick start</summary>
 <p><b>Subjects</b> organises your existing deck folders. Choose New topic and type a path such as Biology / Module 2 / Proteins. Pick a learning date or count backwards from an exam. Tap a date after completing the session. Calendar imports are single copies, so remove old events before replacing a plan.</p>
 <p><b>Flashcards</b> lets you drag a set by its dotted handle to a folder or tap the handle to move it. During review, choose Notes &amp; PDF to write first, use your board or open a textbook. Choose one or more local textbooks with no set file size limit. Large documents still need sufficient browser memory. Save a PDF under Past papers first if you want to link it to a card.</p>
 <p><b>Medicine interviews</b> lets you write your own stations and timed follow-ups. Choose a shuffled round, tap Done after each answer and rate your recall. Recordings are temporary. Save or share them before leaving the tool.</p>
@@ -21781,7 +21781,7 @@ let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='9.2';
+const MAX_LINK=8192, APP_VERSION='9.2.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -24097,7 +24097,7 @@ const E=(tag,cls='',txt='')=>{const n=document.createElement(tag);n.className=cl
  bt=(txt,fn,cls='ksoft',sym)=>{let b=E('button',cls);b.type='button';if(sym)b.append(I(sym,18));if(txt)b.append(txt);b.onclick=fn;return b},
  ib=(name,sym,fn,cls='kicon')=>{let b=bt('',fn,cls,sym);b.setAttribute('aria-label',name);b.title=name;return b},
  read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('kit-'+k))??f}catch{return f}},
- persist=(k,v)=>{try{localStorage.setItem('kit-'+k,JSON.stringify(v));return true}catch{msg('Storage unavailable. Export a copy before closing.');return false}},
+ persist=(k,v)=>{try{syPersistLocal(k,v);return true}catch{msg('Storage unavailable. Export a copy before closing.');return false}},
  failK=t=>{throw Error(t)},need=(cond,t='Check your values and try again.')=>{if(!cond)failK(t)},
  stem=f=>f.name.replace(/\.[^.]*$/,'').slice(0,100)||'file', txtFile=(s,n='Result.txt',type='text/plain')=>new File([s],clean(n),{type}),
  dataURL=f=>new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)}),
@@ -27690,13 +27690,46 @@ for(let [id,title,fields,gen] of [
 const SY_PREFIX='SKSync1:',SY_MAX=108*1024*1024,SY_ROUND=256*1024*1024,SY_CHUNK=12000;
 const syHashOK=h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h),
  syIdOK=id=>typeof id==='string'&&/^[0-9a-f]{16}$/.test(id),
- syKeyOK=k=>typeof k==='string'&&/^[dsptb][0-9a-f]{16}$/.test(k),
+ syKeyOK=k=>typeof k==='string'&&/^[dsptbix][0-9a-f]{16}$/.test(k),
  syDigest=async b=>strHex(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())),
  syJson=x=>new Blob([JSON.stringify(x)],{type:'application/json'}),
  syDelay=ms=>new Promise(r=>setTimeout(r,ms)),
  syMap=x=>new Map(x);
 let syRev=0,syPeer=null,syOn=false,syRound=null,syRemote=null,syPending=false,syLastLocal=-1,syLastRemote=-1,syState='Pair your own devices',syDetail='',syWhen=0,syBackoff=0,syStatusSent='',sySentAt=0;
 const studyChanged=()=>{syRev++};
+const syDeskKeys=['ppStudy','ppEPQ','ppMMI','ppResults','ppPrefs9'];
+const syDeskId=k=>String(syDeskKeys.indexOf(k)+1).padStart(16,'0');
+const syDeskName=id=>syDeskKeys.find(k=>syDeskId(k)===id);
+const syTime=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+function syStationTime(c){return Math.max(syTime(c.editedAt),syTime(c.log?.at(-1)?.[0]),syTime(c.created))}
+function syPersistLocal(k,v){
+ const isStation=k==='ppStations9',isDesk=['ppStudy','ppEPQ','ppMMI','ppResults','ppPrefs9'].includes(k);
+ if(!isStation&&!isDesk){localStorage.setItem('kit-'+k,JSON.stringify(v));return}
+ const old=read(k,null);
+ if(isStation&&Array.isArray(v)){
+  const prior=new Map((Array.isArray(old)?old:[]).map(x=>[x.id,x]));
+  for(let c of v){
+   const prev=prior.get(c.id);
+   const content=x=>{const {editedAt,...rest}=x;return JSON.stringify(rest)};
+   if(!prev||content(c)!==content(prev))c.editedAt=Math.max(Date.now(),syStationTime(prev||{})+1,syStationTime(c));
+   else if(prev.editedAt)c.editedAt=prev.editedAt;
+  }
+ }
+ const raw=JSON.stringify(v);
+ if(raw===JSON.stringify(old))return;
+ if(isDesk){
+  const times=read('syncDeskTimes',{}),next={...times,[k]:Math.max(Date.now(),syTime(times?.[k])+1)};
+  localStorage.setItem('kit-syncDeskTimes',JSON.stringify(next));
+ }
+ localStorage.setItem('kit-'+k,raw);studyChanged();
+}
+function syDeskValid(k,v){
+ if(k==='ppStudy')return !!v&&Array.isArray(v.topics)&&Array.isArray(v.pags)&&v.topics.every(t=>syIdOK(t?.id)&&typeof t.path==='string'&&t.done&&Array.isArray(t.decks)&&typeof t.rule==='string');
+ if(k==='ppEPQ')return !!v&&Array.isArray(v.refs)&&Array.isArray(v.logs)&&typeof v.draft==='string';
+ if(k==='ppMMI'||k==='ppResults')return Array.isArray(v);
+ if(k==='ppPrefs9')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>['secs','prep','count'].includes(k))&&Object.values(v).every(n=>Number.isSafeInteger(n)&&n>=0&&n<=86430);
+ return false
+}
 function syDevice(){
  let id=read('syncDevice',null);
  if(!syIdOK(id)){id=token();need(persist('syncDevice',id),'Local storage is unavailable.')}
@@ -27758,7 +27791,7 @@ function syDisable(){
 function syPulse(force=false){
  if(!syOn||!syLocal(syPeer)||syPeer!==session)return;
  try{
-  const m={t:'state',on:true,ready:sySafe()||!!syRound?.applying,id:syDevice(),rev:syRev},j=JSON.stringify(m);
+  const m={t:'state',on:true,ready:sySafe()||!!syRound?.applying,id:syDevice(),rev:syRev,desk:1},j=JSON.stringify(m);
   if(force||j!==syStatusSent||Date.now()-sySentAt>5000){sySend(m);syStatusSent=j;sySentAt=Date.now()}
  }catch{syReset(syPeer)}
 }
@@ -27770,8 +27803,22 @@ async function sySnapshot(peer,r,guard=syCheck){
  }
  async function record(k,content,assets=[]){
   need(syKeyOK(k),'Older imported item needs a normal PassPrep backup.');
-  const time=content.data.editedAt||content.data.modified||content.data.created||0;
+  const time=syTime(content.data.editedAt||content.data.modified||content.data.created||0);
   let head=await put(syJson(content));records.set(k,{k,...head,time,assets})
+ }
+ const expanded=peer!=='backup'&&syRemote?.desk===1;
+ if(expanded){
+  for(let c of read('ppStations9')){
+   need(syIdOK(c.id)&&ppValidBank([c]),'An interview station needs a desk backup before syncing.');
+   await record('i'+c.id,{kind:'interview',data:{...c,editedAt:syStationTime(c)}})
+  }
+  const times=read('syncDeskTimes',{});
+  for(let k of syDeskKeys){
+   const value=read(k,null);
+   if(value==null)continue;
+   need(syDeskValid(k,value),'Invalid local desk data. Save a desk backup.');
+   await record('x'+syDeskId(k),{kind:'desk',data:{id:syDeskId(k),key:k,value,editedAt:syTime(times?.[k])}})
+  }
  }
  for(let deck of localDecks)await record('d'+deck.id,{kind:'deck',data:deck});
  for(let board of await boardsIO('getAll'))await record('b'+board.id,{kind:'board',data:board});
@@ -27795,7 +27842,7 @@ async function sySnapshot(peer,r,guard=syCheck){
   await record('p'+p.id,{kind:'paper',data:{...paperContent(p),editedAt:p.editedAt||0,end:0},files},assets)
  }
  need(records.size<=2000,'This collection has too many folders or decks for one sync.');
- let base=Object.entries(syBases(peer)).filter(([k,h])=>syKeyOK(k)&&syHashOK(h)).slice(0,4000);
+ let base=Object.entries(syBases(peer)).filter(([k,h])=>syKeyOK(k)&&syHashOK(h)&&(expanded||!['i','x'].includes(k[0]))).slice(0,4000);
  return {records,source,shelf,skipped,deckIds:new Set(localDecks.map(d=>d.id)),manifest:{records:[...records.values()],base}}
 }
 function syReadManifest(m){
@@ -27824,7 +27871,8 @@ async function syPlan(a,b,r){
    if(prev){base.set(k,prev);retained++;continue}
    let v=x||y;base.set(k,v.h);if(!x){actions.push({k,entry:y,copy:false});ask(y)}continue
   }
-  const remoteWins=y.time>x.time||(y.time===x.time&&y.h<x.h);
+  const oneChanged=prev&&['i','x'].includes(k[0])&&((x.h===prev)!==(y.h===prev));
+  const remoteWins=oneChanged?x.h===prev:y.time>x.time||(y.time===x.time&&y.h<x.h);
   if(!prev||x.h!==prev&&y.h!==prev)conflicts++;
   if(remoteWins){actions.push({k,entry:y});ask(y)}
   base.set(k,remoteWins?y.h:x.h)
@@ -27850,7 +27898,7 @@ function syEnqueue(r,fn){
 function syBegin(id){
  if(syRound||!syOn||!syRemote?.on||!sySafe())return;
  const r=syRound={id,rev:syRev,peer:syRemote.id,remoteRev:syRemote.rev,out:Promise.resolve(),inbox:new Map(),at:Date.now()};
- syStatus('Synchronising…','Checking your local decks and subject folders.');
+ syStatus('Synchronising…','Checking your local study materials and interview stations.');
  (async()=>{
   r.snap=await sySnapshot(r.peer,r);syCheck(r);
   syEnqueue(r,()=>syPack(r,'manifest',syJson(r.snap.manifest)));
@@ -27888,7 +27936,7 @@ function syFinish(r){
  if(syRound!==r||!r.applied||r.done===undefined)return;
  sySaveBase(r.peer,r.plan.base);syWhen=Date.now();syLastLocal=r.appliedRev;syLastRemote=r.done;
  const c=r.plan.conflicts,ret=r.plan.retained;
- syRound=null;syBackoff=0;syStatus(r.snap.skipped.size?'Large papers kept local':'Up to date',r.snap.skipped.size?r.snap.skipped.size+' paper(s) over the auto-sync limit. Use subject backups to move them.':c?'Latest edit applied. No duplicate copies.':ret?'One-sided removals were left alone.':'Last synced '+new Date(syWhen).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+ syRound=null;syBackoff=0;syStatus(r.snap.skipped.size?'Large papers kept local':'Up to date',r.snap.skipped.size?r.snap.skipped.size+' paper(s) over the auto-sync limit. Use subject backups to move them.':c?'Conflicting records resolved. Check your study desk.':ret?'One-sided removals were left alone.':'Last synced '+new Date(syWhen).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
  syPulse(true);
  if(view==='home'&&inKit)queueMicrotask(()=>{if(view==='home'&&inKit&&!studySync.locked)draw('home')})
 }
@@ -27896,12 +27944,18 @@ async function syApply(r,guard=syCheck){
  const lookup=h=>r.snap.source.get(h)||r.inbox.get(h),p=r.plan;
  const next=structuredClone(r.snap.shelf),decks=[],blobs=new Map();
  const validName=x=>typeof x==='string'&&x.length<=250;
- const boards=[];
+ const boards=[],deskUpdates=new Map(),stations=[];
  function replace(list,x){let i=list.findIndex(t=>t.id===x.id);if(i<0)list.push(x);else list[i]=x}
  for(let {k,entry} of p.actions){
   const pack=JSON.parse(await lookup(entry.h).text()),d=pack?.data;guard(r);
-  need(d&&d.id===k.slice(1)&&pack.kind===({d:'deck',b:'board',s:'subject',t:'topic',p:'paper'})[k[0]],'Invalid study record.');
-  if(k[0]==='d'){
+  need(d&&d.id===k.slice(1)&&pack.kind===({d:'deck',b:'board',s:'subject',t:'topic',p:'paper',i:'interview',x:'desk'})[k[0]],'Invalid study record.');
+  if(k[0]==='i'){
+   need(!r.localRestore&&ppValidBank([d])&&syTime(d.editedAt)===entry.time,'Invalid interview station.');
+   stations.push(d)
+  }else if(k[0]==='x'){
+   need(!r.localRestore&&d.key===syDeskName(d.id)&&syDeskValid(d.key,d.value)&&syTime(d.editedAt)===entry.time,'Invalid desk record.');
+   deskUpdates.set(d.key,{value:d.value,time:entry.time})
+  }else if(k[0]==='d'){
    need(validName(d.name)&&Array.isArray(d.cards)&&d.cards.length<=30000&&d.cards.every(c=>c&&typeof c.q==='string'&&typeof c.a==='string'),'Invalid flashcard backup.');
    decks.push(d)
   }else if(k[0]==='b'){
@@ -27944,6 +27998,24 @@ async function syApply(r,guard=syCheck){
  for(let board of boards){guard(r);await boardsIO('put',board)}
  if(p.actions.some(x=>'spt'.includes(x.k[0]))){
   await shelfStore(s=>{for(let [id,file] of blobs)s.put(file,id);s.put(next,'library')},true)
+ }
+ if(stations.length||deskUpdates.size){
+  guard(r);
+  const nextValues=new Map();
+  if(stations.length){
+   const bank=read('ppStations9');
+   for(let c of stations)replace(bank,c);
+   nextValues.set('ppStations9',bank)
+  }
+  if(deskUpdates.size){
+   const times=read('syncDeskTimes',{});
+   for(let [k,{value,time}] of deskUpdates){nextValues.set(k,value);times[k]=time}
+   nextValues.set('syncDeskTimes',times)
+  }
+  const prior=new Map();
+  try{for(let [k,v] of nextValues){const key='kit-'+k;prior.set(key,localStorage.getItem(key));localStorage.setItem(key,JSON.stringify(v))}}
+  catch(e){for(let [key,v] of prior){try{if(v===null)localStorage.removeItem(key);else localStorage.setItem(key,v)}catch{}}throw Error('Could not save synced desk. Check local storage.')}
+  studyChanged()
  }
 }
 async function syMessage(s,m){
@@ -28028,7 +28100,7 @@ function syncPanel(box){
    actions.append(bt('Pair by code',()=>{syPending=studySync.pairing=true;enterShare();$('codeHome').click()}),E('small','',$('globalMode').checked?'Any network lists a temporary label publicly for two minutes when you search. Check both codes.':'Nearby searches through the pairing service.'))
  }
  const connect=line(I(linked?'Link2':'ShieldCheck',17),E('span','',connection));connect.classList.add('syConnect');
- box.replaceChildren(title,connect,status,actions,E('p','syNote','Keep both screens open. Pair again after disconnecting. Sync runs automatically from the dashboard or this screen after both approve it. While you edit or review, sync waits for you to return.'),E('p','syNote','Only enable on your own devices. The new revision plans, PAG, EPQ and interviews stay on this device. Both share their decks, review history, boards, papers, ink and topics. Papers containing a PDF over 100 MiB stay local and travel in backups. The latest saved version of each deck, board, paper or topic wins. Keep device clocks on automatic. Deletions stay local.'));
+ box.replaceChildren(title,connect,status,actions,E('p','syNote','Keep both screens open. Pair again after disconnecting. Sync runs automatically from the dashboard or this screen after both approve it. While you edit or review, sync waits for you to return.'),E('p','syNote','Only enable on your own devices. Both devices on v9.2.1 or newer sync decks, review history, boards, papers, topics, interview stations and ratings, interview settings, EPQ and references, revision plans, PAG and practice results. Older versions sync only the original study records. Video recordings stay local. PDFs over 100 MiB travel in backups. Separate stations merge; conflicting desk collections use the latest saved version. Keep clocks automatic. One-sided station removals stay local.'));
 }
 function syncUI(box){
  box.className='syRoot';const card=E('div','kbox kstack syCard');card.id='syncPanel';box.replaceChildren(card);
@@ -28366,7 +28438,7 @@ function ppBackup(){
   }catch{err.textContent='Choose an unmodified PassPrep desk JSON backup.'}
  }
 }
-const ppKeys=['ppStudy','ppEPQ','ppMMI','notes','book71','currentNote','deckfolders','activeBoard','paperFolder','agenda','plan','dates','flashReminder','ppStyle','favs','ppErrors','ppResults','ppStations9','ppPrefs9'];
+const ppKeys=['ppStudy','ppEPQ','ppMMI','notes','book71','currentNote','deckfolders','activeBoard','paperFolder','agenda','plan','dates','flashReminder','ppStyle','favs','ppErrors','ppResults','ppStations9','ppPrefs9','syncDeskTimes'];
 function ppFull(){
  if(syOn||studySync.locked)return msg('Stop study sync before making or restoring a backup.');
  const d=sheetKit('Backup & restore'),status=E('p','ppPre'),restore=E('input'),save=ppBtn('Save PassPrep backup',()=>run(),'Download');
@@ -28385,7 +28457,7 @@ function ppFull(){
     const out=new File(['PassPrep1',String(meta.size).padStart(9,'0'),meta,...parts],'PassPrep-Backup-'+dateHere()+'.passprep',{type:'application/octet-stream'});
     saveFile(out);status.textContent='Backup prepared · '+snap.records.size+' study records plus desk data. Check the saved file in Downloads.';return
    }
-   const occupied=()=>ppKeys.filter(k=>!['ppPrefs9','favs','ppStyle','flashReminder','currentNote','paperFolder','activeBoard'].includes(k)).some(k=>{
+   const occupied=()=>ppKeys.filter(k=>!['ppPrefs9','syncDeskTimes','favs','ppStyle','flashReminder','currentNote','paperFolder','activeBoard'].includes(k)).some(k=>{
     let v=read(k,null);if(Array.isArray(v))return v.length>0;if(k==='ppStudy')return !!(v?.topics?.length||v?.pags?.length);return !!v
    });
    need(!snap.records.size&&!occupied(),'This library already contains study data. Restore only into an empty library. Keep your original data.');
@@ -28402,6 +28474,7 @@ function ppFull(){
    }
    need(pos===file.size,'Unexpected backup length.');
    need(items.ppStations9==null||ppValidBank(items.ppStations9),'Invalid station data.');
+   need(items.syncDeskTimes==null||typeof items.syncDeskTimes==='object'&&!Array.isArray(items.syncDeskTimes)&&Object.entries(items.syncDeskTimes).every(([k,v])=>syDeskKeys.includes(k)&&syTime(v)===v),'Invalid desk timestamps.');
    for(let k of ['book71','ppMMI','deckfolders','agenda','plan','dates','favs'])need(items[k]==null||Array.isArray(items[k]),'Invalid backup data.');
    if(items.ppStudy)need(Array.isArray(items.ppStudy.topics)&&Array.isArray(items.ppStudy.pags),'Invalid revision plans.');
    if(items.ppEPQ)need(Array.isArray(items.ppEPQ.logs)&&Array.isArray(items.ppEPQ.refs)&&typeof items.ppEPQ.draft==='string','Invalid EPQ data.');
