@@ -1,5 +1,5 @@
 const prefix='flickdrop:'+self.registration.scope+':';
-const cacheName=prefix+'passprep-10.0-tasks';
+const cacheName=prefix+'passprep-10.1-lesson';
 const root=new URL('./',self.location);
 const files=['index.html','icon.png','source-reader.js','app.webmanifest'].map(p=>new URL(p,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{

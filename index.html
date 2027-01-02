@@ -2017,13 +2017,22 @@ body:not(.toolbox) .deviceIcon{border-radius:var(--ppIconRadius)}
 #kit .taskList10>p{padding:12px}
 #kit .taskHome10{margin-top:18px}
 @media(max-width:520px){#kit .taskRow10{gap:6px;padding:8px}#kit .taskRow10 button:not(.taskInfo10){min-width:36px;padding:7px}}
+</style><style>
+#kit .lesson101{position:fixed;top:78px;right:12px;width:clamp(300px,37vw,640px);z-index:12;max-height:calc(100dvh - 180px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:12px;box-shadow:0 6px 22px #19143310}
+#kit .lesson101 strong{margin-right:auto}
+#kit .screen101:empty{display:none}
+#kit .screen101 :is(iframe,video){border:0;width:100%;aspect-ratio:16/9;display:block;background:#111;border-radius:12px}
+#kit .chip101{position:fixed;right:16px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:15;background:var(--violet);color:var(--surface);font-variant-numeric:tabular-nums;border-radius:30px;box-shadow:0 2px 10px #20104b22}
+@media(min-width:760px){#kit.with101:not(.f93Mode) #kBody{margin-right:calc(clamp(300px,37vw,640px) + 24px);min-width:0;width:auto}#kit.with101:not(.f93Mode) .kform{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:759px){#kit .lesson101{top:64px;max-height:42dvh;width:calc(100% - 24px)}#kit.with101 #kitPage #kBody{padding-top:44dvh}}
+#kit.f93Mode .lesson101,#kit.f93Mode .chip101{display:none}
 </style></head>
 <body class="toolbox">
 <section id="kit" aria-label="PassPrep">
 <div id="veil" hidden></div><aside id="rail">
 <button class="kb" id="homeKit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><defs><linearGradient id="skmark" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#9374ff"/><stop offset=".62" stop-color="#643cef"/><stop offset="1" stop-color="#4523c1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#skmark)"/><path d="M10 18Q20 17 30 24V51Q22 45 10 45Z" fill="white"/><path d="M34 24Q44 17 54 18V45Q43 45 34 51Z" fill="#cfd1ff"/><path d="M34 38V23L47 10Q49 8 49 12V25Z" fill="#fff"/><path d="M15 25Q21 25 25 28M15 31Q20 31 25 34" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#aa96ff"/></svg>PassPrep</button>
 <div id="kNav"></div><div class="kcap">Categories</div><div id="cats"></div>
-<div id="extras"></div><div class="kfoot">v10.0 &nbsp; · &nbsp; c. 2027 AP</div></aside>
+<div id="extras"></div><div class="kfoot">v10.1 &nbsp; · &nbsp; c. 2027 AP</div></aside>
 <div id="kitPage"><div class="ktop">
 <button class="kicon mobileOnly" id="menuKit" aria-label="Categories"></button>
 <label class="ksrch"><span id="mag"></span><input id="query" placeholder="Search tools, decks and papers…" type="search" autocomplete="off" aria-label="Search tools"><kbd id="keyHint">Ctrl K</kbd></label>
@@ -2204,7 +2213,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 </section>
 <noscript>This app needs JavaScript. Open the published site in Safari.</noscript>
 </main>
-<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v10.0</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
+<footer><span data-icon="lock">Direct, encrypted transfers</span><small id="cacheState" role="status" hidden></small><div class="creditLine"><small class="version">v10.1</small><small class="copyright" id="copyright">c. 2027 AP</small></div></footer>
 <dialog id="linkDialog" aria-labelledby="linkTitle"><div class="row"><h2 id="linkTitle">Send a link</h2><button id="linkClose" class="round" data-icon="x" aria-label="Close"></button></div><p>Paste a website or app link. The receiver can open it directly.</p><label for="linkInput">Link address</label><input id="linkInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://…"><p id="linkError" role="status"></p><div class="row"><button id="linkPaste" class="soft">Paste</button><button id="linkAdd" class="primary">Add link</button></div></dialog>
 <dialog id="photoViewer" class="photoViewer" aria-labelledby="photoViewerTitle">
  <div class="row"><h2 id="photoViewerTitle">Save to Photos</h2><button id="closePhoto" class="round" data-icon="x" aria-label="Close photo viewer"></button></div>
@@ -2220,7 +2229,7 @@ PassPrep Share</button><div class="headerActions"><button class="round" id="shar
 <p id="trustNote">Save only devices you control. When you check saved devices, Cloudflare checks availability. Connecting uses Cloudflare STUN to find a direct route. Both services may see network addresses. Files go directly between devices.</p>
 <button id="trustYes" class="primary">Remember</button><button id="forget" class="link" hidden>Forget this device</button></dialog>
 <dialog id="guide"><div class="row"><h2>Settings &amp; help</h2><button class="round" aria-label="Close" data-icon="x" id="close"></button></div>
-<div class="helpTopics"><details><summary>PassPrep v10.0 · Quick start</summary><p><b>Focus</b> lets you choose two panes. Deep focus pins them. Set the delay before tapping Unlock. The countdown then finishes automatically, even after reopening. Pause, Break and Exit stay available. No other apps are locked. Use the back arrow to keep your session. When you finish, download any notes you want to keep. Save drawings as cards before exiting.</p>
+<div class="helpTopics"><details><summary>PassPrep v10.1 · Quick start</summary><p><b>Focus</b> lets you choose two panes. Deep focus pins them. Set the delay before tapping Unlock. The countdown then finishes automatically, even after reopening. Pause, Break and Exit stay available. No other apps are locked. Use the back arrow to keep your session. When you finish, download any notes you want to keep. Save drawings as cards before exiting.</p>
 <p><b>Subjects</b> organises your existing deck folders. Choose New topic and type a path such as Biology / Module 2 / Proteins. Pick a learning date or count backwards from an exam. Tap a date after completing the session. Calendar imports are single copies, so remove old events before replacing a plan.</p>
 <p><b>Flashcards</b> lets you drag a set by its dotted handle to a folder or tap the handle to move it. During review, choose Notes &amp; PDF to write first, use your board or open a textbook. Choose one or more local textbooks with no set file size limit. Large documents still need sufficient browser memory. Save a PDF under Past papers first if you want to link it to a card.</p>
 <p><b>Medicine interviews</b> lets you write your own stations and timed follow-ups. Choose a shuffled round, tap Done after each answer and rate your recall. Recordings are temporary. Save or share them before leaving the tool.</p>
@@ -22334,7 +22343,7 @@ let session=null,stream=null,scanId=0,job=null,drag=null,previewURLs=[];
 let cursor=0,heldQueue=[],sentAhead=0,queue=[],held=0,items=0,pendingLink=null;
 const links=new WeakMap(), notes=new WeakMap();
 const MAX_NOTE=65536;
-const MAX_LINK=8192, APP_VERSION='10.0';
+const MAX_LINK=8192, APP_VERSION='10.1';
 function safeLink(text){
  if(typeof text!=='string'||text.length>MAX_LINK||/[\x00-\x1f\x7f]/.test(text.trim()))return null;
  try{const u=new URL(text.trim());return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password&&new TextEncoder().encode(u.href).length<=MAX_LINK?u.href:null}catch{return null}
@@ -26450,11 +26459,11 @@ function flashUI(box,fs,route){
   let front=attachInk('Front',f.frontArt,undefined,()=>checkpoint()),backside=attachInk('Back',f.backArt,undefined,()=>checkpoint());
   x.classList.add('cardTyped');y.classList.add('cardTyped');q.placeholder=a.placeholder='Type here or use the buttons below';
   let frontShell=wrap(x,front.section),backShell=wrap(y,backside.section);frontShell.classList.add('cardSide');backShell.classList.add('cardSide');
-  const [tl,tags]=input(inp('Tags',f.tags)),[styleL,style]=input(sel('Card type','Basic','Basic and reversed','Cloze'));style.value=c?'Basic':f.style;
+  const [tl,tags]=input(inp('Tags',f.tags)),[styleL,style]=input(sel('Card type','Basic','Basic and reversed','Cloze'));if(c){style.remove(1);const prev=source101(c);if(prev&&!draft.updated){q.value=prev.source;a.value=prev.extra}style.value=draft.updated?f.style:prev?'Cloze':'Basic'}else style.value=f.style;
   tags.maxLength=300;tags.placeholder='e.g. Biology, Respiration';let audio=audioSideK(f,()=>checkpoint());
   const hide=button('Hide selection',()=>{quickCloze(q);checkpoint()},'EyeOff'),ex=E('p','','Select words on the front and tap Hide selection. Each blank makes a new card. The back is an optional explanation.');
   function setType(){hide.hidden=ex.hidden=style.value!=='Cloze';q.placeholder=hide.hidden?'Type here or use the buttons below':'Select the words you want to hide'}
-  style.onchange=()=>{setType();checkpoint()};setType();const grid=E('div','kform');grid.append(...(c?[]:[styleL]),tl);
+  style.onchange=()=>{setType();checkpoint()};setType();const grid=E('div','kform');grid.append(styleL,tl);if(c)ex.textContent='Edit this card only. Select text on the front and tap Hide selection. Other cards keep their own wording.';
   const hint=E('small','deckTags','For maths, use \\(x^2\\) or $$x^2$$.');
   let pending=Promise.resolve(),version=0,committed=false;
   function checkpoint(){if(committed)return;const v=++version;draft={...draft,updated:Date.now(),fields:{name:n.value,q:q.value,a:a.value,tags:tags.value,style:style.value,frontArt:front.value(),backArt:backside.value(),...audio.value()}};
@@ -26462,20 +26471,22 @@ function flashUI(box,fs,route){
   }
   for(const field of [n,q,a,tags])field.addEventListener('input',checkpoint);
   w.replaceChildren(resume?button('Back to cards',resume,'ArrowLeft'):deck?button('Back to deck',overview,'ArrowLeft'):back(),l,state,grid,ex,frontShell,hide,backShell,hint,audio.panel,...(c?[ppVersions(c,q,a)]:[]));
+  if(!c&&deck?.cards.length){
+   const prev=button('Browse & edit',()=>{
+    const dlg=sheetKit('Earlier cards'),[sl,search]=input(inp('Search cards')),rows=wrap();dlg.append(sl,rows);
+    const paint=()=>{rows.replaceChildren();const matches=deck.cards.map((x,i)=>({x,i})).reverse().filter(({x})=>(x.q+' '+x.a).toLowerCase().includes(search.value.toLowerCase()));let at=0;
+     function more(){for(const {x,i} of matches.slice(at,at+40))rows.append(ppRow(x.q||'Image card','Card '+(i+1),()=>{dlg.close();ppEdit(x,E('div'),saveDeck,deck,i)}));at+=40;if(at<matches.length){const b=bt('Show more',()=>{b.remove();more()});rows.append(b)}}more()};
+    search.oninput=paint;paint()
+   },'Pencil');state.before(prev)
+  }
   async function submit(more){
    if(busy)return;if(!n.value.trim())return msg('Give the deck a name.');
    if((!q.value.trim()&&!front.value())||(style.value!=='Cloze'&&!a.value.trim()&&!backside.value()))return msg('Add text, handwriting or an image to each side.');
    busy=true;d={folder,...deck,id:deck?.id||token(),name:n.value.trim(),cards:[...(deck?.cards||[])]};
    let entry={...(c||{due:0,made10:Date.now()}),q:q.value.trim(),a:a.value.trim(),frontArt:front.value(),backArt:backside.value()};Object.assign(entry,{tags:tags.value.trim(),...audio.value()});
-   if(c){if(c.q!==entry.q||c.a!==entry.a){ppHistory(c);entry.versions=c.versions}d.cards[index]=entry;}
+   if(c){if(style.value==='Cloze'){try{entry=change101(entry)}catch(e){busy=false;return msg(e.message)}}else delete entry.blank101;if(c.q!==entry.q||c.a!==entry.a){ppHistory(c);entry.versions=c.versions}d.cards[index]=entry;}
    else if(style.value==='Cloze'){
-    let groups=[...new Set([...entry.q.matchAll(/\{\{c(\d+)::([^{}]+?)\}\}/g)].map(m=>m[1]))];
-    if(!groups.length){busy=false;return msg('Select words on the front, then tap Hide selection.')}
-    for(let id of groups){
-     let text=entry.q.replace(/\{\{c(\d+)::([^{}]+?)\}\}/g,(_,n,v)=>n===id?'['+(v.split('::')[1]||'…')+']':v.split('::')[0]);
-     let answer=entry.q.replace(/\{\{c(\d+)::([^{}]+?)\}\}/g,(_,n,v)=>v.split('::')[0]);
-     d.cards.push({...entry,q:text,a:answer+(entry.a?'\n'+entry.a:'')})
-    }
+    try{d.cards.push(...cloze101(entry))}catch(e){busy=false;return msg(e.message)}
    }else{
     d.cards.push(entry);
     if(style.value==='Basic and reversed')d.cards.push({...entry,q:entry.a,a:entry.q,frontArt:entry.backArt,backArt:entry.frontArt,clipSide:entry.clipSide==='Front'?'Back':'Front'})
@@ -28185,6 +28196,57 @@ function flashStats(d,title='Deck statistics'){
  let total=logs.length,reviewed=d.cards.filter(c=>c.reviews).length;
  dia.append(E('p','',reviewed+' of '+d.cards.length+' cards seen · '+d.cards.filter(c=>c.suspended).length+' suspended'),E('h3','','Last 14 days · '+[...days.values()].reduce((a,b)=>a+b,0)+' reviews'),bars(days),ppHeat(logs),E('h3','','Next 7 days · scheduled cards'),bars(next),E('p','','The first bar includes overdue reviews. New cards are excluded.'),E('h3','','All ratings · '+total),E('p','',['Again','Hard','Good','Easy'].map((s,i)=>s+' '+byGrade[i]).join('   ·   ')))
 }
+function source101(c){
+ if(c?.blank101)return c.blank101;
+ if(!c?.q||!c.a||c.q.split('[…]').length!==2)return null;
+ const [left,right]=c.q.split('[…]'),answer=c.a.split('\n')[0];
+ if(!answer.startsWith(left)||!answer.endsWith(right)||answer.length<=left.length+right.length)return null;
+ const hidden=answer.slice(left.length,answer.length-right.length);
+ if(/[{}]/.test(hidden)||hidden.includes('::'))return null;
+ return {source:left+'{{c1::'+hidden+'}}'+right,extra:c.a.slice(answer.length+1),id:'1'}
+}
+function cloze101(entry){
+ const pattern=/\{\{c(\d+)::([^{}]+?)\}\}/g,groups=[...new Set([...entry.q.matchAll(pattern)].map(m=>m[1]))];
+ if(!groups.length||/\{\{c\d+::/.test(entry.q.replace(pattern,'')))throw Error('Select words on the front, then tap Hide selection. Avoid overlapping blanks.');
+ return groups.map(id=>({...entry,blank101:{source:entry.q,extra:entry.a,id},q:entry.q.replace(pattern,(_,n,v)=>n===id?'['+(v.split('::')[1]||'…')+']':v.split('::')[0]),a:entry.q.replace(pattern,(_,n,v)=>v.split('::')[0])+(entry.a?'\n'+entry.a:'')}));
+}
+function change101(entry){
+ const list=cloze101(entry),match=list.find(x=>x.blank101.id===entry.blank101?.id);
+ if(list.length>1&&!match)throw Error('Use one blank when converting a saved card. Create a new card for multiple blanks.');
+ return match||list[0]
+}
+function lesson101(){
+ const kit=$('kit'),tray=E('aside','lesson101'),player=E('div','screen101'),tools=wrap(),bar=line(),last=read('lastLesson101',null);
+ const [label,url]=input(inp('YouTube lesson URL',last?.id?'https://youtu.be/'+last.id+'?t='+(last.sec||0):''));
+ const file=E('input');file.type='file';file.accept='video/*';file.hidden=true;
+ let local='',timer=read('clock101',null);
+ function clear(){player.replaceChildren();if(local)URL.revokeObjectURL(local);local='';tools.hidden=false}
+ function show(on){tray.hidden=!on;kit.classList.toggle('with101',on);if(!on){player.querySelector('video')?.pause();player.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'https://www.youtube-nocookie.com')}}
+ function load(){
+  let v=f93Video(url.value);if(!v)return msg('Paste a valid YouTube video link.');
+  if(!navigator.onLine)return msg('Choose a local video while offline.');
+  clear();persist('lastLesson101',v);const frame=E('iframe');frame.title='YouTube lesson';frame.allowFullscreen=true;frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+v.id+'?enablejsapi=1&playsinline=1&rel=0&start='+v.sec;player.append(frame);tools.hidden=true
+ }
+ file.onchange=()=>{let f=file.files[0];if(!f)return;clear();local=URL.createObjectURL(f);const vid=E('video');vid.controls=true;vid.playsInline=true;vid.src=local;player.append(vid);tools.hidden=true;file.value=''};
+ bar.append(E('strong','','Lesson'),ib('Change lesson','Pencil',()=>tools.hidden=!tools.hidden),ib('Stop and close lesson','X',()=>{clear();show(false)}));
+ tools.append(label,line(ppBtn('Load video',load,'Play'),bt('Local video',()=>file.click(),'ksoft','FolderOpen')),file,ppSmall('YouTube needs internet. Choose a video from Files to study offline.'));
+ tray.append(bar,player,tools);kit.append(tray);show(false);
+ const button=ib('Lesson and timer','PanelRight',()=>show(tray.hidden));button.title='Lesson and timer';$('kTheme').before(button);
+ const chip=bt('',settings,'ksoft','Timer');chip.classList.add('chip101');kit.append(chip);
+ function remain(){return timer?.until?Math.max(0,timer.until-Date.now()):timer?.left||0}
+ function refresh(){chip.hidden=!timer;if(timer){const ms=remain();chip.textContent=ms?(timer.until?'':'Ⅱ ')+f93Time(ms):'Time up';if(!ms&&timer.until){timer={left:0};persist('clock101',timer);msg('Study timer finished.')}}}
+ function settings(){
+  const d=sheetKit('Floating timer'),[l,n]=input(num('Minutes',25,1,300));daySheet(d);
+  function set(v){timer=v;persist('clock101',timer);refresh();d.close()}
+  if(timer)d.append(line(...(remain()?[bt(timer.until?'Pause':'Resume',()=>set(timer.until?{left:remain()}:{until:Date.now()+remain()}),'ksoft')]:[]),bt('Dismiss timer',()=>set(null),'ktext')));
+  d.append(l,ppBtn(timer?'Restart timer':'Start timer',()=>{if(n.reportValidity())set({until:Date.now()+60000*Number(n.value)})},'Timer'))
+ }
+ tray.append(bt('Floating timer',settings,'ksoft','Timer'));refresh();setInterval(refresh,500);
+ window.lessonToggle101=()=>show(tray.hidden);
+ new MutationObserver(()=>{if(kit.classList.contains('f93Mode')){player.querySelector('video')?.pause();player.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'https://www.youtube-nocookie.com')}}).observe(kit,{attributes:true,attributeFilter:['class']});
+}
+
 function quickCloze(field){
  let a=field.selectionStart,b=field.selectionEnd;if(a===b){field.focus();msg('Select the part of the question to hide first.');return}
  let next=1;for(let m of field.value.matchAll(/\{\{c(\d+)::/g))next=Math.max(next,Number(m[1])+1);
@@ -29152,19 +29214,23 @@ async function ppEdit(c,card,save,deck,index){
  let d=sheetKit('Edit this card'),[f,q]=input(area('Front',c.q)),[b,a]=input(area('Back',c.a)),[tl,t]=input(inp('Tags',c.tags)),old={...c},err=E('p','kerr');
  let draft;try{draft=await cardDraftFind(deck,folderOf(deck),index)}catch{}
  if(!d.open)return;
- if(draft?.updated){q.value=draft.fields.q;a.value=draft.fields.a;t.value=draft.fields.tags}
+ const prev=source101(c),[typeL,type]=input(sel('Card type','Basic','Cloze')),hide=bt('Hide selection',()=>{quickCloze(q);change()},'ksoft','EyeOff');
+ if(draft?.updated){q.value=draft.fields.q;a.value=draft.fields.a;t.value=draft.fields.tags;type.value=draft.fields.style}else if(prev){q.value=prev.source;a.value=prev.extra;type.value='Cloze'}
+ hide.hidden=type.value!=='Cloze';type.onchange=()=>{hide.hidden=type.value!=='Cloze';change()};
  let pending=Promise.resolve(),finished=false;const state=ppSmall(draft?.updated?'Draft restored':'Changes save as a draft');
- const change=()=>{if(!draft||finished)return;draft={...draft,updated:Date.now(),fields:{...draft.fields,q:q.value,a:a.value,tags:t.value}};const snap=draft;pending=pending.catch(()=>{}).then(()=>cardDraftIO('put',snap)).then(()=>state.textContent='Draft saved locally',()=>state.textContent='Draft not saved. Copy your text.')};
+ const change=()=>{if(!draft||finished)return;draft={...draft,updated:Date.now(),fields:{...draft.fields,style:type.value,q:q.value,a:a.value,tags:t.value}};const snap=draft;pending=pending.catch(()=>{}).then(()=>cardDraftIO('put',snap)).then(()=>state.textContent='Draft saved locally',()=>state.textContent='Draft not saved. Copy your text.')};
  for(const el of [q,a,t])el.addEventListener('input',change);
- t.maxLength=300;d.append(f,b,tl,ppVersions(c,q,a),state,err,ppBtn('Save changes',async()=>{
-  if((!q.value.trim()&&!c.frontArt)||(!a.value.trim()&&!c.backArt))return err.textContent='Both sides need content.';
-  if(q.value.trim()!==c.q||a.value.trim()!==c.a)ppHistory(c);c.q=q.value.trim();c.a=a.value.trim();c.tags=t.value.trim();if(draft?.updated)Object.assign(c,{frontArt:draft.fields.frontArt,backArt:draft.fields.backArt,clip:draft.fields.clip,clipSide:draft.fields.clipSide});
+ t.maxLength=300;d.append(typeL,f,hide,b,tl,ppVersions(c,q,a),state,err,ppBtn('Save changes',async()=>{
+  let entry={q:q.value.trim(),a:a.value.trim(),blank101:c.blank101};
+  if(type.value==='Cloze'){try{entry=change101(entry)}catch(e){err.textContent=e.message;return}}else entry.blank101=undefined;
+  if((!entry.q&&!c.frontArt)||(!entry.a&&!c.backArt))return err.textContent='Both sides need content.';
+  if(entry.q!==c.q||entry.a!==c.a)ppHistory(c);Object.assign(c,entry);c.tags=t.value.trim();if(draft?.updated)Object.assign(c,{frontArt:draft.fields.frontArt,backArt:draft.fields.backArt,clip:draft.fields.clip,clipSide:draft.fields.clipSide});
   if(await save()){finished=true;await pending;if(draft)await cardDraftIO('delete',draft.id).catch(()=>{});card.querySelector('.questionSide')?.replaceWith(answerPanel(c));card.querySelector('.ans')?.replaceWith(answerPanel(c,true));d.close()}else Object.assign(c,old)
  },'Check'))
 }
 function ppDock(box,w,getDeck,saveDeck){
  let side=E('div','kbox kstack ppDock'),notes=wrap(),panel=wrap(),map=wrap(),loaded=false,tab='Answer',now=null,answers=new Map();
- let trigger=bt('Study alongside',()=>open(),'ksoft','PanelRight'),tray=line(trigger);tray.classList.add('wide');box.prepend(tray);box.append(side);side.hidden=true;
+ let trigger=bt('Study alongside',()=>open(),'ksoft','PanelRight'),tray=line(trigger,bt('Lesson & timer',()=>window.lessonToggle101(),'ksoft','Play'));tray.classList.add('wide');box.prepend(tray);box.append(side);side.hidden=true;
  const reader=ppReader(panel,async source=>{
    if(!w.querySelector('.studycard')||!now||!getDeck()?.cards.includes(now))return msg('Open a card in review first.');
    now.source=source;if(await saveDeck())msg('Source page linked. Reopen this card to view the link.')
@@ -29783,7 +29849,7 @@ const short91={
  subjects:'Topics, lessons and practicals',practicepp:'Mock exams and practice sets',epq:'Timeline, sources and logs',ref:'Harvard and Vancouver',
  interviews:'Timed stations and replay',papers:'Papers, marking and scores',lecturepp:'Audio and bookmarked notes',daily:'Sessions and reminders'
 };
-// PassPrep Focus v10.0. Resource loading is opt-in and never runs at startup.
+// PassPrep Focus v10.1. Resource loading is opt-in and never runs at startup.
 const f93Tasks={learn:'Learn',make:'Make cards',review:'Review',paper:'Past papers'};
 function f93Video(value){
  try{
@@ -29839,7 +29905,7 @@ async function f93Write(info,entry,change){
     next.cards[change.index]=entry
    }else{
     need(next.cards.length<30000,'This deck is full. Start a new deck.');
-    if(!next.cards.some(c=>c.focusKey===entry.focusKey))next.cards.push(entry)
+    const batch=Array.isArray(entry)?entry:[entry];need(next.cards.length+batch.length<=30000,'Deck full.');for(const item of batch)if(!next.cards.some(c=>c.focusKey===item.focusKey))next.cards.push(item)
    }
    stampEdit(next);store.put(next)
   }catch(e){error=e;tx.abort()}}
@@ -29876,7 +29942,7 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   session.spent+=elapsed;running=false
  }
  function leave(){freeze();if(session&&clock)save();silence();unload();clearInterval(ticker)}
- function unload(){if(clip){clip.remove();clip=null}}
+ function unload(){if(clip){if(clip.tagName==='VIDEO'){clip.pause();URL.revokeObjectURL(clip.src)}clip.remove();clip=null}}
  const pageHide=()=>{if(session&&running){pause();note('Paused while you were away. Resume when ready.')}};
  const visibility=()=>{if(document.hidden)pageHide()};
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',pageHide);window.addEventListener('kitpause',pageHide);
@@ -29911,9 +29977,9 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   const modes=E('div','f93Seg'),mHelp=ppSmall('Use saved material or open a local textbook. No internet needed after setup.');
   const mode=kind=>{resource=kind;for(const b of modes.children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
    mHelp.textContent=kind==='offline'?'Your panes stay pinned until the unlock countdown ends. You can still pause, take a break or leave.':kind==='video'?'Use a timed research window or load one optional YouTube lesson.':'Switch activities and resources freely. Save and exit to use the rest of PassPrep.';
-   urlLabel.hidden=kind!=='video'
+   urlLabel.hidden=false
   };
-  const [urlLabel,url]=input(inp('YouTube lesson URL (optional)'));url.placeholder='https://youtu.be/…';url.inputMode='url';url.maxLength=2000;
+  const [urlLabel,url]=input(inp('YouTube lesson URL (optional)'));const lastVideo=read('lastLesson101',null);if(lastVideo?.id)url.placeholder='Paste a link or use the last lesson';else url.placeholder='https://youtu.be/…';url.inputMode='url';url.maxLength=2000;
   for(const [id,name] of [['offline','Deep focus'],['video','Research'],['flex','Flexible']]){const b=bt(name,()=>mode(id),'ksoft');b.dataset.kind=id;modes.append(b)}
   mode('offline');
   const total=E('strong','f93Total'),items=[];
@@ -29953,8 +30019,8 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
    const d=ds.find(x=>x.id===deck.value),name=(title.value.trim()||d?.name||'').slice(0,160);
    if(!name){title.focus();return note('Give this session a goal or select a deck.')}
    if(!d&&plan.some(x=>x.id==='review')&&!plan.some(x=>x.id==='make'))return note('Choose an existing deck for review, or include Make cards.');
-   const video=resource==='video'&&url.value.trim()?f93Video(url.value):null;
-   if(resource==='video'&&url.value.trim()&&!video){url.focus();return note('Paste a valid HTTPS YouTube video link.')}
+   const video=url.value.trim()?f93Video(url.value):null;
+   if(url.value.trim()&&!video){url.focus();return note('Paste a valid HTTPS YouTube video link.')}
    const draft=pending&&(pending.q||pending.a);
    if(draft&&plan.some(x=>x.id==='make')&&pending.deck!==deck.value&&pending.deck&&ds.some(d=>d.id===pending.deck)&&!confirm('Move the saved text draft into the selected deck?'))return;
    session={v:1,id:token(),mode10:resource,delay10:+wait10.value||15,locked10:resource==='offline',subject:x10Root(d?folderOf(d)||d.name:folder.value||name),split10:preset?.split10||50,ref10:preset?.ref10||null,resource10:second10.value,exam10:preset?.exam10,board10:preset?.board10,title:name,plan,auto:!!auto.checked,at:0,left:plan[0].minutes*60000,spent:0,made:0,reviewed:0,ratings:[0,0,0,0],goal:+count.value,rest:+rest.value,video,notes:'',draft:draft&&plan.some(x=>x.id==='make')?{q:pending.q,a:pending.a}:{q:'',a:''},
@@ -29965,11 +30031,11 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   },'Play');
   const wait10=x10Select('Unlock delay',delays10,defaultDelay10(),v=>persist('delay10',+v)),delayLabel=x10Label('Unlock delay',wait10);
   const second10=x10Select('Second pane',[['pdf','PDF'],['map','Mind map'],['scratch','Notes & ink'],['','Single pane']],'pdf'),secondLabel=x10Label('Second pane',second10);
+  if(lastVideo?.id)urlLabel.append(bt('Use last lesson',()=>{url.value='https://youtu.be/'+lastVideo.id+'?t='+(lastVideo.sec||0);second10.value='video'},'ktext','Play'));
   left.append(ppH('Your session'),goal,modes,mHelp,urlLabel,ppForm(secondLabel,delayLabel),pick,folderLabel);
   function choices10(){
    const sel=second10.value;second10.querySelector('option[value=video]')?.remove();
-   if(resource==='video'){second10.add(new Option('YouTube lesson','video'));second10.value='video'}
-   else if(sel==='video')second10.value='pdf';
+   second10.add(new Option('YouTube lesson','video'));second10.value=resource==='video'?'video':sel;url.oninput=()=>{if(url.value.trim())second10.value='video'};
    secondLabel.hidden=items.filter(x=>x.on.checked).every(x=>x.id==='paper')
   }
   modes.addEventListener('click',choices10);tasks.addEventListener('change',()=>{secondLabel.hidden=items.filter(x=>x.on.checked).every(x=>x.id==='paper')});choices10();
@@ -30062,17 +30128,22 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   const [front,q]=input(area('Question',session.draft.q)),[back,a]=input(area('Answer',session.draft.a));
   q.placeholder='Ask one clear question';a.placeholder='Write the key points';q.maxLength=a.maxLength=20000;
   const hint=ppSmall('Text drafts save locally. Save the card to keep drawings and images.');
-  q.oninput=a.oninput=()=>{session.draft={q:q.value,a:a.value};if(save())hint.textContent='Text draft saved on this device.'};
+  const [typeL,type]=input(sel('Card type','Basic','Cloze'));type.value=session.draft.cloze||/\{\{c\d+::/.test(q.value)?'Cloze':'Basic';
+  const hide=bt('Hide selection',()=>{quickCloze(q);q.oninput()},'ksoft','EyeOff');
+  function display(){hide.hidden=type.value!=='Cloze';a.placeholder=hide.hidden?'Write the key points':'Optional explanation';q.placeholder=hide.hidden?'Ask one clear question':'Select text and tap Hide selection'}
+  display();type.onchange=()=>{display();q.oninput()};
+  q.oninput=a.oninput=()=>{session.draft={q:q.value,a:a.value,cloze:type.value==='Cloze'};if(save())hint.textContent='Text draft saved on this device.'};
   makeFront=attachInk('Question',null);makeBack=attachInk('Answer',null);
   const add=ppBtn('Save & add next',async()=>{
    if(writing)return;
-   if((!q.value.trim()&&!makeFront.value())||(!a.value.trim()&&!makeBack.value()))return note('Complete both sides of the card.');
+   if((!q.value.trim()&&!makeFront.value())||(type.value!=='Cloze'&&!a.value.trim()&&!makeBack.value()))return note('Complete both sides of the card.');
    const card={made10:Date.now(),q:q.value.trim(),a:a.value.trim(),frontArt:makeFront.value(),backArt:makeBack.value(),due:0,focusKey:session.id+'-'+session.made};
    if(resourceTab==='pdf'&&session.ref10&&reader?.current?.())card.source=reader.current();
    writing=add.disabled=q.disabled=a.disabled=true;
    try{
-    deckData=await f93Write(session.deck,card);session.deck.fresh=false;session.made++;
-    session.draft={q:'',a:''};q.value=a.value='';let f=attachInk('Question',null),b=attachInk('Answer',null);
+    const batch=type.value==='Cloze'?cloze101(card).map((c,i)=>({...c,focusKey:card.focusKey+'-'+i})):[card];
+    deckData=await f93Write(session.deck,batch);session.deck.fresh=false;session.made+=batch.length;
+    session.draft={q:'',a:'',cloze:type.value==='Cloze'};q.value=a.value='';let f=attachInk('Question',null),b=attachInk('Answer',null);
     makeFront.section.replaceWith(f.section);makeBack.section.replaceWith(b.section);makeFront=f;makeBack=b;
     if(save())note(session.made===session.goal?'Card target reached. You can review or take a break.':'Saved to '+session.deck.name+'.');
     drawTime();hint.textContent='Text drafts save locally. Save the card to keep drawings and images.'
@@ -30083,7 +30154,25 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
     if((a.value+'\n'+text).length>20000)return note('These notes are too long for one card.');
     a.value=[a.value,text].filter(Boolean).join('\n');a.oninput();a.focus()
    },'ktext','NotebookPen');
-  pane.append(title,detail,front,makeFront.section,back,makeBack.section,line(add,capture),hint);
+  function earlier(){
+   if(!deckData?.cards.length)return note('Save a card first.');
+   const list=sheetKit('Browse & edit'),[l,search]=input(inp('Search cards')),rows=wrap();daySheet(list);list.append(l,rows);
+   function paint(){rows.replaceChildren();const values=deckData.cards.map((c,i)=>({c,i})).reverse().filter(({c})=>(c.q+' '+c.a).toLowerCase().includes(search.value.toLowerCase()));let at=0;
+    function more(){const batch=values.slice(at,at+40);at+=40;for(const {c,i} of batch)rows.append(ppRow(c.q||'Image card','Card '+(i+1),()=>edit(c,i)));if(at<values.length){const b=bt('Show more',()=>{b.remove();more()});rows.append(b)}}more()}
+   search.oninput=paint;paint();
+   function edit(c,i){
+    const prev101=source101(c),original=JSON.stringify(c),d=sheetKit('Edit card'),[fl,f]=input(area('Front',prev101?.source||c.q)),[bl,b]=input(area('Back',prev101?.extra??c.a)),[tl,t]=input(sel('Card type','Basic','Cloze')),err=E('p','kerr');
+    t.value=prev101?'Cloze':'Basic';const blank=bt('Hide selection',()=>quickCloze(f),'ksoft','EyeOff');t.onchange=()=>blank.hidden=t.value!=='Cloze';t.onchange();
+    d.append(tl,fl,blank,bl,err,ppBtn('Save changes',async()=>{
+     if(writing)return;writing=true;
+     try{let next={...c,q:f.value.trim(),a:b.value.trim(),versions:[...(c.versions||[])]};if(t.value==='Cloze')next=change101(next);else delete next.blank101;
+      need((next.q||next.frontArt)&&(next.a||next.backArt),'Complete both sides.');let prev={...c,versions:[...(c.versions||[])]};ppHistory(prev);next.versions=prev.versions;
+      deckData=await f93Write(session.deck,next,{index:i,original});d.close();list.close();note('Changes saved.')
+     }catch(e){err.textContent=e.message}finally{writing=false}
+    },'Check'))
+   }
+  }
+  pane.append(line(title,bt('Browse & edit',earlier,'ksoft','Pencil')),detail,typeL,front,hide,makeFront.section,back,makeBack.section,line(add,capture),hint);
   for(const el of [q,a])el.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();add.click()}};
   return pane
  }
@@ -30143,7 +30232,7 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   main.classList.toggle('f93Paper',id==='paper');drawTime();window.scrollTo(0,0)
  }
  function selectResource(id){
-  if(resourceTab==='video'&&id!=='video')unload();
+  
   resourceTab=id;session.resource10=id;save();if(split)split.hidden=!id;aside.hidden=!id;desk.classList.toggle('f93Split',!!id);
   for(let b of track.children)b.setAttribute('aria-pressed',String(b.dataset.page===id));
   for(let el of aside.children)el.hidden=el.dataset.page!==id;
@@ -30166,12 +30255,13 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
     const load=ppBtn('Load video',()=>{
      const v=f93Video(val.value);if(!v)return note('Check that the link goes to a YouTube video.');
      if(navigator.onLine===false)return note('You’re offline. Reconnect to load this lesson.');
-     unload();session.video=v;save();note('');
+     unload();session.video=v;persist('lastLesson101',v);save();note('');
      clip=E('iframe');clip.title='Selected YouTube lesson';clip.referrerPolicy='strict-origin-when-cross-origin';clip.allow='encrypted-media; picture-in-picture; fullscreen';clip.allowFullscreen=true;
      clip.src='https://www.youtube-nocookie.com/embed/'+v.id+'?playsinline=1&rel=0&start='+v.sec;
      holder.replaceChildren(clip)
     },'Play');
-    panel.append(holder,l,line(load,bt('Unload',unload,'ksoft','X')),notice,ppSmall('Some creators disable embedding. Switching resources or taking a break unloads the player.'))
+    const local=E('input');local.type='file';local.accept='video/*';local.hidden=true;local.onchange=()=>{const f=local.files[0];if(!f)return;unload();clip=E('video');clip.src=URL.createObjectURL(f);clip.controls=true;clip.playsInline=true;clip.style.width='100%';holder.append(clip);local.value=''};
+    panel.append(holder,l,local,line(load,bt('Local video',()=>local.click(),'ksoft','FolderOpen'),bt('Unload',unload,'ksoft','X')),notice,ppSmall('Some creators disable embedding. Switching panes keeps the player loaded. Pause before switching. A break unloads it.'))
    }
   }
  }
@@ -30230,7 +30320,7 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   });
   bar.append(top,progress);desk=E('div','f93Desk');main=E('section','f93Main');aside=E('aside','f93Side');aside.hidden=true;
   track=E('div','f93Resources');
-  for(let [id,name,sym] of [...(session.video||session.mode10==='video'?[['video','Lesson','Play']]:[]),['pdf','PDF','BookOpen'],['map','Mind map','Waypoints'],['scratch','Notes','NotebookPen']]){
+  for(let [id,name,sym] of [['video','Lesson','Play'],['pdf','PDF','BookOpen'],['map','Mind map','Waypoints'],['scratch','Notes','NotebookPen']]){
    let b=bt(name,()=>selectResource(resourceTab===id?'':id),'ksoft',sym);b.dataset.page=id;b.setAttribute('aria-pressed','false');track.append(b)
   }
   split=E('input','x10Split');split.type='range';split.min=34;split.max=66;split.value=session.split10||50;split.hidden=true;split.setAttribute('aria-label','Adjust study pane width');
@@ -30265,7 +30355,7 @@ special(2,'focus93','Focus','Choose a task, set a timer and study with fewer dis
   host.append(bar,status,desk,breakView);showTask();
   if(session.plan[session.at].id!=='paper'){
     let id=session.resource10??(session.video?'video':session.locked10?'pdf':'');
-    if(id==='video'&&!session.video&&session.mode10!=='video')id='pdf';if(id)selectResource(id)
+    if(id)selectResource(id)
    }
    protect10();research10();
   if(start)run();else note('Your saved session is paused. Tap Resume when ready.');
@@ -31167,7 +31257,7 @@ function draw(id){
 
  }else if(id==='sync'){syncUI(kMain);
  }else if(id==='privacy'){
-  kMain.append(head('Your files stay yours'),bt('Backup & restore',ppFull,'ksoft','HardDrive'),wrap(E('p','','Design projects, workspace bookmarks and Focus drafts stay local. Export designs separately. Activity totals are in study backups and can sync if enabled in Study activity on both devices. Loading an optional lesson connects to YouTube and shares your IP address and the site origin. If you enable reference lookup, the DOI goes to Crossref or the website URL is requested directly. Your study notes stay here. Opening a hosted site downloads the app. After caching, the tools also work offline.'),E('p','','Favourites, recent tool names and saved study material stay in this browser profile. Clearing site data removes them. Back up your decks before switching devices or clearing storage.'),E('p','','Share is separate. Code and device discovery use an online pairing service. QR needs a local route. Only share with a device you recognise. An existing connection stays active when you return to Tools.'),bt('Clear recent tools',()=>{recent=[];persist('recent',recent);msg('History cleared')}),bt('Clear saved toolbox data',async()=>{if(confirm('Delete local papers, marks, topics, decks, whiteboards, study notes, tasks, history and favourites on this browser? Export anything you want to keep first.')){if(studySync.locked)return msg('Wait until sync finishes.');if(typeof session!=='undefined'&&session)reset();resetScanner();await clearStudy();try{await boardsIO('clear');await shelfClear()}catch{msg('Could not clear the boards or papers.');return}for(const k of ['recent','favs','plan','notes','book71','currentNote','dates','agenda','syncBases','syncDevice','deckfolders','activeBoard','paperFolder','flashReminder','ppStudy','ppEPQ','ppMMI','ppLook','ppStyle','ppTimer','ppErrors','ppResults','ppStations9','ppPrefs9','fold9','solid91','focus93','focusDraft93','focusLog93'])try{localStorage.removeItem('kit-'+k)}catch{}recent=[];favs=[];msg('Toolbox cleared')}})))
+  kMain.append(head('Your files stay yours'),bt('Backup & restore',ppFull,'ksoft','HardDrive'),wrap(E('p','','Design projects, workspace bookmarks and Focus drafts stay local. Export designs separately. Activity totals are in study backups and can sync if enabled in Study activity on both devices. Loading an optional lesson connects to YouTube and shares your IP address and the site origin. If you enable reference lookup, the DOI goes to Crossref or the website URL is requested directly. Your study notes stay here. Opening a hosted site downloads the app. After caching, the tools also work offline.'),E('p','','Favourites, recent tool names and saved study material stay in this browser profile. Clearing site data removes them. Back up your decks before switching devices or clearing storage.'),E('p','','Share is separate. Code and device discovery use an online pairing service. QR needs a local route. Only share with a device you recognise. An existing connection stays active when you return to Tools.'),bt('Clear recent tools',()=>{recent=[];persist('recent',recent);msg('History cleared')}),bt('Clear saved toolbox data',async()=>{if(confirm('Delete local papers, marks, topics, decks, whiteboards, study notes, tasks, history and favourites on this browser? Export anything you want to keep first.')){if(studySync.locked)return msg('Wait until sync finishes.');if(typeof session!=='undefined'&&session)reset();resetScanner();await clearStudy();try{await boardsIO('clear');await shelfClear()}catch{msg('Could not clear the boards or papers.');return}for(const k of ['recent','favs','plan','notes','book71','currentNote','dates','agenda','syncBases','syncDevice','deckfolders','activeBoard','paperFolder','flashReminder','ppStudy','ppEPQ','ppMMI','ppLook','ppStyle','ppTimer','ppErrors','ppResults','ppStations9','ppPrefs9','fold9','solid91','focus93','focusDraft93','focusLog93','clock101','lastLesson101'])try{localStorage.removeItem('kit-'+k)}catch{}recent=[];favs=[];msg('Toolbox cleared')}})))
  }else if(id==='match'){
   kMain.append(head(pending.length===1?pending[0].name:pending.length+' files selected',bt('Clear',()=>go('home'))),line(bt('Send originals',()=>sendTools(pending),'kprimary','Send'),bt('Choose again',()=>$('loadAny').click())));
   rowset('Matching tools',tools.filter(t=>pending.every(f=>fits(t,f))&&t.accept!=='*'));rowset('File tools',tools.filter(t=>t.accept==='*'))
@@ -31306,7 +31396,7 @@ document.addEventListener('dragover',e=>{if(inKit&&fileDrag(e)){e.preventDefault
 window.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('kover')});
 document.addEventListener('drop',e=>{document.body.classList.remove('kover');if(inKit&&fileDrag(e)){e.preventDefault();if(active?.special&&active.accept&&fits(active,e.dataTransfer.files[0]||{name:''})){openTool(active,Array.from(e.dataTransfer.files))}else if(!active?.special)dropFiles(e.dataTransfer.files)}});
 $('studySyncOpen').onclick=()=>{if(job||studySync.locked)return notice('Wait for the current transfer to finish.');kitMode(true);go('sync')};
-draw('home');dayTitle();
+draw('home');dayTitle();lesson101();
 if(new URLSearchParams(location.search).get('study')==='subjects')openTool(byID.get('subjects'),[],location.hash.slice(1));
 if(new URLSearchParams(location.search).get('study')==='flashcards')openTool(byID.get('flash'));
 
